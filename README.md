@@ -958,16 +958,6 @@ redis-cli ping  # Should return PONG
 ## 📄 License
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
-
----
-
-## 📞 Support
-
-- **Documentation**: See `/docs` folder
-- **Issues**: GitHub Issues
-- **Discussions**: GitHub Discussions
-- **Email**: support@staysense.ai
-
 ---
 
 ## 🙏 Acknowledgments
