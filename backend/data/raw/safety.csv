@@ -1,0 +1,268 @@
+area,city,country,crime_rate,safety_score,night_safety,female_safety_rating,theft_risk,violent_crime,local_behavior,warning_areas
+Sukhumvit,Bangkok,Thailand,moderate,7.2,moderate,6,moderate,low,Friendly and service-focused. Tourist area well-managed.,Avoid isolated sois 1-3 AM except main areas
+Silom,Bangkok,Thailand,moderate,7.0,moderate,6.5,moderate,low,Nightlife culture. Personal space understanding important.,Red light district precautions needed
+Khao San Road,Bangkok,Thailand,high,6.5,moderate,5,high,medium,Very young backpacker crowd. Party atmosphere expected.,Petty theft common. Watch belongings closely.
+Riverside,Bangkok,Thailand,low,8.1,good,8,low,low,Mixed peaceful tourists and locals. Riverside relaxation.,Very safe after dark
+Thonburi,Bangkok,Thailand,moderate,7.3,ok,7,moderate,low,Local community. Authentic Bangkok experience.,Safe general area but less tourist infrastructure
+Bedok,Singapore,Singapore,low,9.1,excellent,9,very low,very low,Organized orderly Asian culture. Respect for rules.,Extremely safe. Singapore's safety standards.
+Orchard,Singapore,Singapore,low,9.0,excellent,9,very low,very low,Premium shopping culture. Affluent area.,Excellent security and policing.
+Kallang,Singapore,Singapore,low,8.9,excellent,8.8,very low,very low,Mixed residential and business.,Very safe generally.
+Geylang,Singapore,Singapore,moderate,7.5,moderate,6.5,moderate,low,Night market culture. Red light district.,Petty theft possible. Generally safe but less recommended for solo females.
+Sentosa,Singapore,Singapore,very low,9.3,excellent,9.5,very low,very low,Isolated island resort. Managed tourism area.,One of Singapore's safest areas.
+Marais,Paris,France,low,8.2,good,8,low,low,Artistic community. LGBTQ+ friendly. Bohemian atmosphere.,Safe area. Good street presence.
+Latin Quarter,Paris,France,moderate,7.5,ok,7,moderate,low,Student area. Counter-culture elements. Youthful energy.,Pickpockets on metro and quiet streets late night
+Pigalle,Paris,France,high,6.8,moderate,5.5,high,medium,Red light district. Nightlife heavy. Party scene.,Sex work and adult entertainment. Harassment risk late night.
+Champs-Élysées,Paris,France,moderate,8.0,good,7.5,moderate,low,Premium shopping. Tourism hub. Well-lit and busy.,Pickpockets common during day. Safe at night due to crowds.
+Montmartre,Paris,France,moderate,7.6,ok,7,moderate,low,Artistic heritage. Tourist draws. Romantic atmosphere.,Petty theft by street artists. Avoid isolated areas late night.
+Charlottenburg,Berlin,Germany,low,8.4,good,8.5,low,low,Wealthy residential. Palace museum area. German precision.,Very safe orderly area.
+Kreuzberg,Berlin,Germany,moderate,7.1,ok,6.8,moderate,low,Alternative culture. Nightlife district. Counterculture headquarters.,Some drug activity. Generally safe but caution advised.
+Prenzlauer Berg,Berlin,Germany,low,8.3,good,8,low,low,Trendy artistic area. Young professional crowd.,Very safe after dark.
+Friedrichshain,Berlin,Germany,moderate,7.2,ok,7,moderate,medium,Nightlife and club district. Electronic music culture.,Some late-night incidents. Party crowd. Generally safe in managed areas.
+Mitte,Berlin,Germany,moderate,7.8,good,7.5,moderate,low,Central historic district. Government buildings. Mix of nightlife.,Safe but crowded. Pickpockets possible.
+Sagrada Familia,Barcelona,Spain,low,8.0,good,7.8,low,low,Religious tourism district. Spiritual seekers. Quiet mornings.,Safe area. Good infrastructure.
+Gothic Quarter,Barcelona,Spain,moderate,7.4,ok,6.8,moderate,low,Medieval history. Narrow streets. Tourist hub.,Pickpockets in crowds. Avoid isolated cobblestone streets late night.
+Montjuic,Barcelona,Spain,low,8.2,good,8,low,low,Museum and cultural center. Hills above city.,Very safe cultural area.
+La Rambla,Barcelona,Spain,high,6.9,moderate,5.5,high,low,Tourist promenade. Performers. Nightlife hub.,Severe pickpocket activity. Known criminal area. Avoid late night with valuables.
+Eixample,Barcelona,Spain,low,8.1,good,7.8,low,low,Modern planned district. Shopping. Dining.,Very safe upscale area.
+Amalfi Coast,Positano,Italy,low,8.8,excellent,9,very low,very low,Exclusive resort area. Wealthy tourists.,Extremely safe. Isolated and controlled.
+Trevi Fountain,Rome,Italy,moderate,7.3,ok,6.5,high,low,Major tourist attraction. Crowded. Street vendors.,Significant pickpocket activity especially in crowds.
+Trastevere,Rome,Italy,moderate,7.5,ok,7,moderate,low,Bohemian riverside district. Nightlife. Young travelers.,Some late-night issues but generally ok. Avoid isolated streets alone at night.
+Spanish Steps,Rome,Italy,high,6.8,moderate,5,high,low,Iconic tourist spot. Very crowded. Vendors and scams.,Pickpockets and scams rampant. Avoid carrying valuables.
+Vatican City,Rome,Italy,low,8.4,good,8.5,low,very low,Religious pilgrimage site. Holy site. Orderly.,Extremely safe. Religious and official security presence.
+Sultanahmet,Istanbul,Turkey,moderate,7.2,ok,6,moderate,low,Historic tourism district. Blue Mosque area.,Some tourist scams. Generally safe for tourists. Caution with valuables.
+Beyoglu,Istanbul,Turkey,moderate,7.1,ok,6.5,moderate,low,Nightlife and cultural district. Main European side.,Petty crime. Some late-night incidents. Party district.
+Grand Bazaar,Istanbul,Turkey,high,6.5,moderate,5,high,low,Massive market. Crowded tourist hub. Sensory overload.,Pickpockets and vendor scams common. Very crowded and chaotic.
+Galata,Istanbul,Turkey,moderate,7.0,ok,6,moderate,medium,Nightlife district. Tower area. Underground culture.,Some urban issues. Caution at night. Generally ok in main areas.
+Kadıköy,Istanbul,Turkey,low,7.8,good,7.5,low,low,Residential Asian side. Market district. Local life.,Safe walkable neighborhood.
+Taj Mahal Area,Agra,India,moderate,6.5,moderate,4.5,high,medium,Religious tourism hub. Crowded pilgrimage site.,Significant petty theft. Vendor harassment. Aggressive touts. Caution for solo females strongly advised.
+Sadar Bazaar,Agra,India,high,5.8,low,3,very high,medium,Dense market area. Local shopping. Chaotic.,High crime and theft. Avoid at night. Significant harassment risks.
+Fatehpuri Sikri,Agra,India,moderate,6.8,moderate,5,moderate,low,Historic tourism site. Ghost city day trip.,Generally safe during day with group. Isolated after dark.
+Rajendra Nagar,Delhi,India,moderate,6.2,moderate,4,high,medium,Residential area. Young professionals. Mixed safety.,Petty theft common. Variable safety by street.
+Greater Kailash,Delhi,India,moderate,7.0,ok,5.5,moderate,low,Upscale residential. Shopping hub. Nightlife.,Well-populated but petty theft possible. Harassment concerns for solo females.
+New Delhi Hutments,Delhi,India,high,5.5,low,3,very high,medium,Crowded poor areas. Slum regions. Avoid recommended.,High crime. Very unsafe especially for females alone at night. Extreme caution.
+Candolim,Goa,India,low,8.1,good,8,low,low,Beach resort area. Tourist enclave. Relaxed atmosphere.,Safe tourist beach area.
+Panjim,Goa,India,moderate,7.3,ok,7,moderate,low,Capital city. Mixed residential and tourism.,Some petty crime. Generally acceptable. Caution at night.
+Fort Aguada,Goa,India,low,8.0,good,8,low,low,Historic fort and beach area. Tourism site.,Safe historical and beach area.
+Colaba,Mumbai,India,moderate,6.9,ok,6,moderate,low,Upscale district. Business hub. Coastal promenade.,Some petty theft. Generally manageable. Caution at night when area quieter.
+Bandra,Mumbai,India,moderate,7.1,ok,6.5,moderate,low,Trendy residential. Nightlife. Young professionals.,Caution required. Some petty crime. Mixed nightlife scene safety.
+Dharavi,Mumbai,India,high,5.2,low,2,very high,high,Massive slum. Local experience. Poverty reality.,Not recommended for tourists. High crime. Extremely unsafe. Severe harassment risk for solo travelers.
+Ginza,Tokyo,Japan,very low,9.2,excellent,9.5,very low,very low,Premium shopping district. Designed precision.,One of world's safest areas. Excellent police presence.
+Shibuya,Tokyo,Japan,low,9.0,excellent,9,very low,very low,Entertainment district. Organized crowds. Young culture.,Very safe despite crowds. Excellent urban organization.
+Shinjuku,Tokyo,Japan,low,8.8,excellent,8.5,very low,very low,Major business district. Nightlife. Controlled chaos.,Very safe. Red light district separated from main areas. Well-managed.
+Asakusa,Tokyo,Japan,low,9.1,excellent,9.2,very low,very low,Historic temple area. Tourism hub. Respectful atmosphere.,Extremely safe cultural tourism area.
+Harajuku,Tokyo,Japan,low,9.0,excellent,9,very low,very low,Youth fashion hub. Organized youth culture. Trendy.,Very safe. Young people culture area.
+Gion,Kyoto,Japan,low,9.0,excellent,9.2,very low,very low,Historic geisha district. Preserved heritage. Respectful.,Extremely safe. Historic preservation and tourism management.
+Higashiyama,Kyoto,Japan,low,9.0,excellent,9.1,very low,very low,Temple district. Historic buildings. Cultural immersion.,Very safe preserved heritage area.
+Arashiyama,Kyoto,Japan,low,9.0,excellent,9,very low,very low,Bamboo grove. Nature. Tourist destination.,Very safe cultural nature district.
+Myeongdong,Seoul,South Korea,low,8.9,excellent,9,very low,very low,Shopping and entertainment. Young crowd. Modern infrastructure.,Very safe modern commercial area.
+Gangnam,Seoul,South Korea,low,8.8,excellent,8.5,very low,very low,Affluent residential. Business. Modern prosperity.,Very safe upscale area.
+Hongdae,Seoul,South Korea,low,8.7,excellent,8.5,very low,very low,Artistic community. Young professionals. Nightlife.,Very safe cultural area with police presence.
+Itaewon,Seoul,South Korea,moderate,7.5,good,7,low,low,International district. Nightlife. Expat community.,Generally safe but some petty theft possible. Less organized than other Seoul areas.
+Insadong,Seoul,South Korea,low,8.9,excellent,9,very low,very low,Cultural antique district. Heritage area. Respectful.,Very safe preserved heritage shopping area.
+Old Quarter,Hanoi,Vietnam,moderate,6.8,ok,5.5,moderate,low,Historic tourism hub. Crowded. Bikes. Sensory experience.,Petty theft and vendor scams. Caution on bike traffic. Overwhelming for first timers.
+Hoan Kiem Lake,Hanoi,Vietnam,low,7.5,good,7,low,low,Historic and peaceful. Lake walk. Cultural center.,Safe area. Good police presence. Peaceful.
+French Quarter,Hanoi,Vietnam,moderate,7.2,ok,6.5,moderate,low,Colonial heritage. Restaurants. Boutiques.,Some petty theft. Generally ok. Tourism management visible.
+Tay Ho (West Lake),Hanoi,Vietnam,low,8.0,good,8,low,low,Upscale residential. Expatriate area. Peaceful.,Safe upscale area. Less crowded.
+Ba Dinh,Hanoi,Vietnam,moderate,7.1,ok,6.5,moderate,low,Political center. Mausoleum. Formal area.,Generally safe during day. Some evening concerns.
+District 1,Ho Chi Minh City,Vietnam,low,8.1,good,8,low,low,Central business. International hotels. Modern area.,Very safe tourist and business district.
+District 3,Ho Chi Minh City,Vietnam,moderate,7.4,ok,7,moderate,low,Residential and restaurants. Backpacker hub.,Some petty crime. Generally acceptable. Caution at night.
+Cholon,Ho Chi Minh City,Vietnam,moderate,6.9,ok,5.5,moderate,low,Chinese market. Dense shopping. Chaotic.,Crowded and chaotic. Some theft risk. Less tourist infrastructure.
+Riverside,Ho Chi Minh City,Vietnam,low,8.2,good,8.5,low,low,Upscale residential. Modern. Relaxed atmosphere.,Safe upscale area with good restaurants.
+Thao Dien,Ho Chi Minh City,Vietnam,low,8.0,good,8,low,low,Expatriate enclave. Quiet residential. International.,Safe quiet upscale neighborhood.
+Central Market,Phnom Penh,Cambodia,high,5.8,low,3,very high,medium,Crowded market. Tourist hub. Chaotic atmosphere.,High theft risk. Very crowded. Multiple warnings. Exercise extreme caution.
+Riverfront,Phnom Penh,Cambodia,low,7.6,good,7.5,low,low,Upscale riverside area. Restaurants. Peaceful vibe.,Safe upscale tourist area.
+Siem Reap City,Siem Reap,Cambodia,moderate,7.2,ok,7,moderate,low,Tourism hub. Temples. Young travelers.,Some petty theft. Generally managed tourism. Evening concerns in bar areas.
+Angkor Park,Siem Reap,Cambodia,low,8.3,good,8.5,low,very low,Temple complex. Heritage site. Managed tourism.,Very safe heritage site with guide systems and security.
+Patong Beach,Phuket,Thailand,moderate,6.9,ok,5.5,moderate,medium,Beach resort. Nightlife. Entertainment hub.,Petty theft. Some nightlife incidents. Party scene safety concerns.
+Kata Beach,Phuket,Thailand,low,7.8,good,7.5,low,low,Quieter beach. Families. Relaxed vibe.,Safer beach alternative to Patong.
+Karon Beach,Phuket,Thailand,low,7.9,good,7.8,low,low,Peaceful long beach. Families. Relaxation.,Safe family beach area.
+Old Phuket,Phuket,Thailand,moderate,7.1,ok,6.5,moderate,low,Historic architecture. Local culture. Restaurants.,Some petty theft. Generally ok with caution.
+Kamala Beach,Phuket,Thailand,low,7.7,good,7.5,low,low,Family beach. Traditional atmosphere. Quiet.,Safe family beach.
+Krabi Town,Krabi,Thailand,moderate,7.0,ok,6.5,moderate,low,Local town. Market. Authentic Thai.,Some petty crime. Generally acceptable if cautious.
+Railay Beach,Krabi,Thailand,low,8.1,good,8,low,low,Isolated beach. Climbing destination. Adventure.,Safe adventure destination. Limited access increases security.
+Ao Nang Beach,Krabi,Thailand,moderate,7.3,ok,7,moderate,low,Beach town. Relaxation. Family friendly.,Some petty theft. Generally acceptable with awareness.
+Emerald Pool,Krabi,Thailand,low,8.2,excellent,8.5,very low,very low,Natural attraction. Swimming hole. Day trip.,Very safe natural attraction with managed access.
+Ao Phra Nang,Krabi,Thailand,moderate,7.4,ok,7,moderate,low,Beach and rock formation. Tourism., Generally ok. Some petty crime during high season.
+Chiang Mai Old City,Chiang Mai,Thailand,low,8.1,good,8,low,low,Historic walled city. Temples. Cultural hub.,Very safe cultural tourism area.
+Chiang Mai Sunday Market,Chiang Mai,Thailand,moderate,7.0,ok,6.5,moderate,low,Walking street market. Crowded. Tourism.,Some petty theft in crowds. Generally ok with awareness.
+Chiang Mai University Area,Chiang Mai,Thailand,low,7.9,good,7.8,low,low,College atmosphere. Restaurants. Young crowd.,Safe university area.
+Chiang Mai Night Bazaar,Chiang Mai,Thailand,moderate,7.1,ok,6.5,moderate,medium,Evening market. Shopping. Restaurants.,Some petty theft. Generally ok in managed areas.
+Nimmanhaemin,Chiang Mai,Thailand,low,8.0,good,8,low,low,Trendy area. Cafes. Young professionals.,Very safe trendy neighborhood.
+Bur Dubai,Dubai,UAE,low,8.7,excellent,8.8,low,very low,Historic district. Heritage. Grand Souks.,Safe managed commercial area.
+Downtown Dubai,Dubai,UAE,very low,9.1,excellent,9.2,very low,very low,Modern luxury. Burj Khalifa. Premium shopping.,Extremely safe. World-class security.
+Dubai Marina,Dubai,UAE,very low,9.0,excellent,9,very low,very low,Waterfront luxury. International community.,Very safe premium residential area.
+Palm Jumeirah,Dubai,UAE,very low,9.2,excellent,9.3,very low,very low,Island luxury. Exclusive resort.,Extremely safe isolated luxury area.
+Jumeirah,Dubai,UAE,very low,9.0,excellent,9,very low,very low,Beach residential. International community.,Very safe premium beach neighborhood.
+Sheikh Zayed Road,Dubai,UAE,low,8.9,good,8.8,very low,very low,Main highway. Business district.,Very safe main commercial route.
+Abu Dhabi Corniche,Abu Dhabi,UAE,very low,9.2,excellent,9.3,very low,very low,Waterfront. Peaceful. Traditional culture.,Extremely safe cultural and waterfront area.
+Al Manara,Abu Dhabi,UAE,low,8.8,excellent,9,very low,very low,Upscale residential. International.,Very safe upscale area.
+Old Town Doha,Doha,Qatar,moderate,7.6,good,7.5,low,low,Historic souks. Heritage. Traditional atmosphere.,Safe cultural and historic area.
+West Bay,Doha,Qatar,very low,9.0,excellent,9.1,very low,very low,Modern skyline. Business district. Gleaming buildings.,Extremely safe modern business area.
+Souq Waqif,Doha,Qatar,moderate,7.7,good,7.6,low,low,Traditional market. Shopping. Heritage.,Safe managed market area.
+Tel Aviv Beach,Tel Aviv,Israel,low,8.3,good,8.2,low,low,Beach culture. Secular community. Modern.,Safe beach and cultural area.
+Florentin,Tel Aviv,Israel,low,8.1,good,8,low,low,Artistic community. Graffiti. Bohemian.,Safe artistic neighborhood.
+Rabin Square,Tel Aviv,Israel,low,8.2,good,8.1,low,low,Central plaza. Political center. Cultural hub.,Safe public gathering space.
+Old City,Jerusalem,Israel,moderate,6.9,ok,6,moderate,low,Historic religious sites. Tensions. Sacred.,Some communal tensions. Generally peaceful. Multiple religions coexist.
+West Jerusalem,Jerusalem,Israel,low,8.1,good,8,low,low,Israeli Jewish majority. Modern. City center.,Safe modern city area.
+Mount of Olives,Jerusalem,Israel,moderate,7.0,ok,6.5,moderate,low,Religious pilgrimage. Isolated. Sacred.,Some areas require caution. Generally managed tourism.
+Khan el-Khalili,Cairo,Egypt,high,5.9,low,3.5,very high,medium,Massive bazaar. Overwhelming. Chaos.,Severe pickpocket activity. Aggressive vendors. Not recommended for solo tourists especially females.
+Nile Corniche,Cairo,Egypt,moderate,7.2,ok,6.5,moderate,low,Riverside walk. Tourist hub. Polluted.,Some petty theft. Caution with belongings. Generally manageable with awareness.
+Downtown Cairo,Cairo,Egypt,moderate,6.8,ok,5.5,moderate,medium,Business and commercial hub. Chaotic.,Some theft and harassment. Dense and overwhelming.
+Giza Plateau,Cairo,Egypt,moderate,7.3,ok,6.8,moderate,low,Pyramid tourism. Managed site. Historic.,Some vendor or guide harassment. Generally managed tourism access.
+Islamic Cairo,Cairo,Egypt,moderate,6.7,ok,5.5,moderate,low,Historic mosques. Religious areas. Dense.,Overwhelming and some safety concerns. Not highly recommended for solo travelers.
+Medina,Marrakech,Morocco,moderate,6.8,ok,5.5,moderate,medium,Historic walled city. Bazaar. Disorienting.,Maze-like. Some vendor harassment. Petty theft possible. Can feel unsafe alone.
+Jemaa el-Fnaa,Marrakech,Morocco,high,6.2,low,4,high,low,Central square. Performers. Tourists. Chaos.,Pickpockets and scams common. Very crowded. Caution essential.
+Gueliz,Marrakech,Morocco,low,8.0,good,8,low,low,Modern new town. French colonial. Peaceful.,Safe modern neighborhood.
+Palmeraie,Marrakech,Morocco,low,8.1,good,8,low,low,Palm grove district. Luxury resorts. Peaceful.,Safe upscale area with resorts.
+Kasbah,Marrakech,Morocco,moderate,7.1,ok,6.5,moderate,low,Historic fortress area. Heritage. Peaceful.,Generally ok. Some areas require local guidance.
+South Beach,Miami,USA,moderate,7.3,ok,7,moderate,low,Beach culture. Tourism. Nightlife hub.,Some petty theft and party-related incidents. Tourism management visible. Generally ok with awareness.
+Downtown Miami,Miami,USA,moderate,7.1,ok,6.5,moderate,low,Business district. Urban exploration.,Some urban crime. Caution at night. Generally ok in managed areas.
+Wynwood,Miami,USA,moderate,7.2,ok,7,moderate,low,Artistic community. Graffiti artwork. Trendy bars.,Some petty crime. Generally ok in commercial areas. Night caution.
+Art Deco District,Miami,USA,low,8.2,good,8,low,low,Historic preservation. Historic buildings. Tourism.,Very safe historic tourism area.
+Coral Gables,Miami,USA,low,8.3,good,8.2,low,very low,Luxurious upscale area. Mediterranean architecture.,Very safe upscale residential neighborhood.
+Midtown,Manhattan,New York,USA,low,8.0,good,7.8,low,low,Theater district. Business. Tourist hub.,Generally safe busy commercial area with police presence.
+Times Square,Manhattan,New York,USA,low,8.1,good,7.9,low,low,Tourism icon. Extremely crowded. Dazzling.,Safe extremely crowded tourist area. Pickpockets possible in crowds.
+Central Park,Manhattan,New York,USA,moderate,7.4,ok,7,moderate,low,Urban park. Recreation. Dog walking.,Generally ok during day. Use caution at night. Some muggings reported.
+Upper East Side,Manhattan,New York,USA,low,8.5,good,8.5,low,very low,Affluent residential. Museums. Culture.,Very safe upscale neighborhood.
+Greenwich Village,Manhattan,New York,USA,low,8.2,good,8,low,low,Bohemian community. Cafes. Nightlife.,Very safe artistic neighborhood.
+SoHo,Manhattan,New York,USA,low,8.3,good,8.2,low,low,Artist district. Shopping. Galleries.,Very safe commercial artistic area.
+Lower East Side,Manhattan,New York,USA,moderate,7.5,ok,7,moderate,low,Mix of residential and nightlife. Diverse.,Some petty crime. Generally ok with caution. Young crowd.
+Brooklyn Heights,Brooklyn,New York,USA,low,8.4,good,8.3,low,very low,Historic brownstones. Overlooking Manhattan.,Very safe historic residential area.
+Williamsburg,Brooklyn,New York,USA,low,8.3,good,8,low,low,Artistic community. Restaurants. Nightlife.,Very safe artistic neighborhood with vibrant scene.
+Santa Monica,Los Angeles,USA,low,8.1,good,8,low,low,Beach culture. Pier. Tourism.,Generally safe beach tourism area.
+Griffith Observatory,Los Angeles,USA,low,8.2,good,8,low,low,Historic observatory. City views. Cultural.,Safe popular cultural attraction.
+Downtown Los Angeles,Los Angeles,USA,moderate,7.0,ok,6.5,moderate,low,Business and arts district. Urban exploration.,Some urban concerns. Generally ok in managed areas with awareness.
+Hollywood,Los Angeles,USA,moderate,7.3,ok,7,moderate,low,Entertainment district. Tourism. Nightlife.,Some petty theft possible. Tourist area managed. Caution at night.
+Venice Beach,Los Angeles,USA,moderate,7.2,ok">6.8,moderate,low,Beach boardwalk. Performers. Beach culture.,Some petty theft. Generally ok in busy areas. Caution in quieter spots.
+Sunset Boulevard,Los Angeles,USA,moderate,7.4,ok,7,moderate,low,Music venues. Nightlife. Entertainment.,Some petty crime. Generally ok in managed areas with caution at night.
+Financial District,San Francisco,USA,moderate,7.5,ok,7,moderate,low,Business hub. Urban. Daytime busy.,Some petty crime. Generally ok during business hours. Caution at night.
+Chinatown,San Francisco,USA,moderate,7.2,ok,6.8,moderate,low,Historic Asian district. Crowded. Authentic.,Some petty theft in shops. Generally managed tourism. Caution at night.
+Mission District,San Francisco,USA,moderate,7.3,ok,7,moderate,low,Artistic community. Restaurants. Vibrant.,Some crime. Generally ok in commercial areas. Caution in quieter streets at night.
+Haight-Ashbury,San Francisco,USA,low,8.0,good,7.8,low,low,Historic 1960s district. Bohemian. Peaceful.,Safe historic neighborhood.
+Golden Gate Bridge,San Francisco,USA,low,8.3,good,8.2,low,very low,Iconic bridge. Scenic. Popular attraction.,Very safe iconic landmark.
+Nob Hill,San Francisco,USA,low,8.4,good,8.3,low,very low,Upscale residential. Cable cars. Historic.,Very safe upscale neighborhood.
+Fremont Street,Las Vegas,USA,high,6.5,low,4.5,high,medium,Downtown old Vegas. Vintage charm. Older casinos.,High petty theft and some violent crime. Significant caution advised.
+The Strip,Las Vegas,USA,moderate,7.6,ok,7,moderate,low,Casino corridor. Resort chain. Tourism center.,Some petty theft and party incidents. Heavy police presence. Managed tourism area.
+Bellagio Area,Las Vegas,USA,low,8.3,good,8,low,low,Luxury casino corridor. Premium area.,Very safe premium casino resort area.
+Downtown Boston,Boston,USA,moderate,7.4,ok,7,moderate,lo,Business district. Government center. Urban.,Some petty crime. Generally ok in business areas. Evening caution.
+Beacon Hill,Boston,USA,low,8.5,good,8.4,low,very low,Historic residential. Brownstones. Charming.,Very safe historic neighborhood.
+Back Bay,Boston,USA,low,8.4,good,8.3,low,low,Cultural district. Museums. Art.,Very safe cultural area.
+Harvard Square,Cambridge,USA,low,8.3,good,8.1,low,low,College area. Bookstores. Intellectual.,Very safe college town atmosphere.
+Downtown Chicago,Chicago,USA,moderate,7.5,ok,7,moderate,lo,Business and shopping district. Urban.,Some petty crime. Generally ok with awareness. Heavy police presence.
+Millennium Park,Chicago,USA,low,8.3,good,8.2,low,low,Public art and gathering space.,Very safe popular public gathering area.
+Lincoln Park,Chicago,USA,low,8.4,good,8.3,low,very low,Neighborhood and park. Upscale residential.,Very safe upscale residential neighborhood.
+Bucktown,Chicago,USA,low,8.2,good,8,low,low,Artistic community. Restaurants. Galleries.,Very safe artistic neighborhood.
+Pike Place Market,Seattle,USA,moderate,7.6,ok,7.5,moderate,lo,Historic public market. Crowded. Tourism.,Some petty theft. Generally managed tourism. Evening caution.
+Capitol Hill,Seattle,USA,low,8.1,good,8,low,ll,Artistic community. Nightlife. Bohemian.,Very safe artistic neighborhood.
+Belltown,Seattle,USA,moderate,7.3,ok,7,moderate,lo,Urban waterfront. Nightlife. Mixed.,Some petty crime. Generally ok in managed areas. Evening caution.
+6th Street,Austin,USA,moderate,7.4,ok,7,moderate,lo,Live music corridor. Nightlife. Bars.,Some petty crime and party incidents. Generally ok in managed music areas.
+Lady Bird Lake,Austin,USA,low,8.2,good,8,low,lo,Urban waterfront. Recreational. Peaceful.,Very safe recreational area and park.
+Downtown Denver,Denver,USA,moderate,7.3,ok,7,moderate,lo,Business and shopping district. Urban.,Some petty crime. Generally ok in business areas with awareness.
+LoDo,Denver,USA,moderate,7.4,ok,7,moderate,lo,Historic warehouse district. Nightlife. Restaurants.,Some petty crime. Generally ok in managed commercial areas.
+Cherry Creek,Denver,USA,low,8.3,good,8.1,low,lo,Upscale shopping and residential.,Very safe upscale commercial district.
+Downtown Vancouver,Vancouver,Canada,moderate,7.5,ok,7,moderate,lo,Business district. Urban. Daytime busy.,Some petty crime. Generally ok. Evening caution in quieter areas.
+Gastown,Vancouver,Canada,low,8.1,good,8,low,lo,Historic neighborhood. Cobblestone streets. tourism.,Very safe historic tourism area.
+Stanley Park,Vancouver,Canada,low,8.4,good,8.3,low,lo,Urban park. Recreational. Peaceful waterfront.,Very safe recreational parkland.
+Granville Island,Vancouver,Canada,low,8.2,good">8.1,low,lo,Public market. Arts. Community.,Very safe public market and arts area.
+Downtown Toronto,Toronto,Canada,moderate,7.6,ok,7,moderate,lo,Business and shopping district. Urban.,Some petty crime. Generally managed downtown with police. Ok with awareness.
+Entertainment District,Toronto,Canada,moderate,7.4,ok,7,moderate,medium,Nightlife and entertainment. Bars and clubs.,Some party-related incidents. Generally ok in managed areas.
+St. Lawrence Neighborhood,Toronto,Canada,low,8.2,good,8,low,lo,Historic residential. Market. Charming.,Very safe historic neighborhood.
+Distillery District,Toronto,Canada,low,8.3,good,8.2,low,lo,Artisan community. Pedestrian village. Arts.,Very safe artistic pedestrian area.
+Beacon Hill Park,Toronto,Canada,low,8.3,good,8.2,low,lo,Large park. Recreational. Green space.,Very safe large urban park.
+Old Montreal,Montreal,Canada,low,8.2,good,8,lo,lo,Historic district. Cobblestone. Charming.,Very safe historic tourism area.
+Downtown Montreal,Montreal,Canada,moderate,7.5,ok,7,moderate,lo,Business and shopping. Underground mall.,Some petty crime. Generally ok with standard precautions.
+Gay Village,Montreal,Canada,low,8.1,good,8,low,lo,LGBTQ+ community. Inclusive. Nightlife.,Very safe vibrant community district.
+Condo,Mexico City,Mexico,moderate,6.8,ok,5,moderate,medium,Growing business district. Modern development.,Some urban crime. Caution advised. Generally ok in main areas.
+Roma,Mexico City,Mexico,low,8.1,good,8,low,lo,Upscale residential. Restaurants. Elegant.,Very safe upscale neighborhood.
+Polanco,Mexico City,Mexico,low,8.3,good,8.2,low,very lo,Luxury district. Shopping. Dining.,Very safe luxurious neighborhood.
+Coyoacan,Mexico City,Mexico,low,8.1,good,8,low,lo,Artistic community. Historic center. Bohemian.,Very safe artistic historic neighborhood.
+Zona Rosa,Mexico City,Mexico,moderate,7.1,ok,6.5,moderate,lo,Commercial and dining district. Mixed.,Some petty theft. Generally ok with awareness.
+Cancun Beach,Cancun,Mexico,moderate,7.3,ok,7,moderate,lo,Beach resort zone. Vacation. Nightlife.,Some petty theft and party incidents. Tourism management visible. Generally ok.
+Cancun Downtown,Cancun,Mexico,moderate,6.9,ok,6,moderate,medium,Local city center. Less tourism. Real Cancun.,Some crime. Less recommended for tourists. Caution essential.
+Playa del Carmen Downtown,Playa del Carmen,Mexico,moderate,7.2,ok,6.8,moderate,lo,Beach town center. Mix of tourism and local.,Some petty theft. Generally ok in main areas.
+Ipanema,Rio de Janeiro,Brazil,moderate,7.0,ok,6,moderate,lo,Upscale beach neighborhood. Cosmopolitan. Nightlife.,Some petty theft. Generally ok but precautions essential. Gangs and violence possible.
+Copacabana,Rio de Janeiro,Brazil,moderate,7.1,ok,6,moderate,lo,Famous beach. Tourism hub. Crowded.,Some petty theft. Popular but not always safe. Caution at night.
+Leblon,Rio de Janeiro,Brazil,low,8.1,good,8,low,lo,Affluent beach neighborhood. Quiet. Upscale.,Very safe upscale beach neighborhood.
+Christ the Redeemer,Rio de Janeiro,Brazil,moderate,7.3,ok,7,moderate,lo,Mountain statue. Tourist attraction. Managed.,Generally ok at major attraction. Managed access. Caution around area.
+Lapa,Rio de Janeiro,Brazil,moderate,6.9,ok,5.5,moderate,medium,Historic nightlife district. Bohemian. Bars.,Some petty theft and party incidents. Evening caution essential.
+Downtown Sao Paulo,Sao Paulo,Brazil,moderate,6.8,ok,5.5,moderate,medium,Business district. Urban jungle. Chaotic.,Some urban crime. Generally ok in managed business areas but caution essential.
+Vila Madalena,Sao Paulo,Brazil,low,8.0,good,7.8,low,lo,Artistic community. Galleries. Nightlife.,Very safe artistic neighborhood.
+Brooklin,Sao Paulo,Brazil,low,8.2,good,8,low,lo,Upscale residential. Modern. Peaceful.,Very safe upscale residential area.
+Puerto Madero,Buenos Aires,Argentina,low,8.2,good,8,low,lo,Waterfront development. Modern. Upscale.,Very safe modern waterfront area.
+La Boca,Buenos Aires,Argentina,moderate,7.1,ok,6.5,moderate,lo,Historic neighborhood. Colorful. Tourism.,Some petty theft. Generally managed tourism. Evening caution.
+San Telmo,Buenos Aires,Argentina,low,8.1,good,8,low,lo,Historic neighborhood. Antiques. Bohemian.,Very safe historic neighborhood.
+Palermo,Buenos Aires,Argentina,low,8.2,good,8,low,lo,Upscale residential. Restaurants. Shopping.,Very safe upscale neighborhood.
+Recoleta,Buenos Aires,Argentina,low,8.4,good,8.3,low,very lo,Affluent neighborhood. Culture. Elegant.,Very safe affluent cultural neighborhood.
+Downtown Lima,Lima,Peru,moderate,6.9,ok,5.5,moderate,medium,Business district. Urban. Mixed.,Some urban crime. Caution essential. Generally ok in managed areas.
+Barranco,Lima,Peru,low,8.1,good,8,low,lo,Artistic community. Bohemian. Clifftop.,Very safe artistic neighborhood.
+Miraflores,Lima,Peru,low,8.2,good,8,low,lo,Upscale coastal. Modern. Dining.,Very safe upscale coastal neighborhood.
+Plaza Mayor,Cusco,Peru,moderate,7.1,ok,6.8,moderate,lo,Old town. Tourism hub. Historic plaza.,Generally ok but crowded. Some petty theft. Altitude consideration.
+San Blas,Cusco,Peru,low,8.1,good,8,low,lo,Historic neighborhood. Quaint. Colonial.,Very safe historic neighborhood.
+Lastarria,Santiago,Chile,low,8.1,good,8,low,lo,Artistic community. Galleries. Cafes.,Very safe artistic neighborhood.
+Las Condes,Santiago,Chile,low,8.3,good,8.1,low,very lo,Upscale commercial and residential.,Very safe upscale neighborhood.
+Providencia,Santiago,Chile,low,8.2,good,8,low,lo,Modern affluent residential.,Very safe upscale residential area.
+Downtown Johannesburg,Johannesburg,South Africa,high,5.5,low,2.5,very high,very high,Business district. Avoid strongly. Dangerous.,High crime. Strongly not recommended. Extreme caution. Avoid especially at night.
+Sandton,Johannesburg,South Africa,low,8.4,good,8.3,low,very lo,Upscale business district. Secure gated.,Very safe upscale secured area.
+Rosebank,Johannesburg,South Africa,low,8.2,good,8,low,lo,Trendy commercial and residential.,Very safe trendy neighborhood.
+V&A Waterfront,Cape Town,South Africa,low,8.5,good,8.4,low,very lo,Waterfront shopping. Tourism. Safe area.,Very safe popular tourist waterfront.
+Camps Bay,Cape Town,South Africa,low,8.4,good,8.3,low,very lo,Upscale beach neighborhood. Peaceful.,Very safe upscale beach neighborhood.
+Constantia,Cape Town,South Africa,low,8.6,good,8.5,low,very lo,Wine region. Affluent. Peaceful.,Very safe affluent peaceful area.
+Table Mountain,Cape Town,South Africa,low,8.4,good,8.3,low,very lo,Mountain attraction. Cable car. Scenic.,Very safe popular mountain attraction.
+Clifton Beach,Cape Town,South Africa,low,8.5,good,8.4,low,very lo,Upscale beach. Peaceful. Exclusive.,Very safe exclusive upscale beach.
+Westlake,Cape Town,South Africa,low,8.3,good,8.2,low,lo,Suburban peaceful area. Lake.,Very safe suburban area.
+Downtown Nairobi,Nairobi,Kenya,high,5.6,low,3,very high,very high,Business center. Avoid strongly. Robberies.,High crime with violent incidents. Avoid especially at night. Extreme danger.
+Westlands,Nairobi,Kenya,moderate,7.2,ok,6.5,moderate,lo,Upscale residential. Diplomatic. Managed.,Some crime but better than downtown. Professional area. Moderate caution.
+Karen,Nairobi,Kenya,low,8.1,good,8,low,lo,Affluent suburb. Quiet. Peaceful.,Very safe quiet affluent suburb.
+Langata,Nairobi,Kenya,low,8.2,good,8,low,lo,Upscale suburb. Peaceful. Residential.,Very safe upscale suburb.
+Osu,Accra,Ghana,low,8.2,good,8,low,lo,Upscale residential. International. Peaceful.,Very safe upscale international neighborhood.
+Labadi Beach,Accra,Ghana,moderate,7.3,ok,7,moderate,lo,Beach area. Tourism. Relaxation.,Some petty theft possible. Generally ok with awareness.
+Downtown Accra,Accra,Ghana,moderate,6.9,ok,6,moderate,medium,Business center. Crowded. Urban.,Some urban crime. Mixed safety. Caution needed.
+Circular Road,Accra,Ghana,low,8.0,good,7.9,low,lo,Historic residential. Charming. Peaceful.,Very safe historic residential area.
+Darling Harbour,Sydney,Australia,low,8.5,good,8.4,low,very lo,Waterfront tourism. Entertainment. Safe.,Very safe popular waterfront area.
+The Rocks,Sydney,Australia,low,8.4,good,8.3,low,lo,Historic neighborhood. Cobblestone. Pubs.,Very safe historic tourism area.
+Bondi Beach,Sydney,Australia,low,8.3,good,8.2,low,lo,Famous beach. Vibrant. Tourism hub.,Very safe famous beach area.
+Double Bay,Sydney,Australia,low,8.5,good,8.4,low,very lo,Upscale waterfront. Peaceful. Elegant.,Very safe upscale waterfront area.
+Manly Beach,Sydney,Australia,low,8.3,good,8.2,low,lo,Beach suburb. Ferry accessible. Peaceful.,Very safe beach submarine community.
+Downtown Melbourne,Melbourne,Australia,moderate,7.6,ok,7.5,moderate,lo,Business and shopping. Urban. Busy.,Some petty crime. Generally managed downtown. Ok with awareness.
+South Melbourne,Melbourne,Australia,low,8.2,good,8,low,lo,Arts district. Markets. Bohemian.,Very safe arts and markets neighborhood.
+South Yarra,Melbourne,Australia,low,8.2,good,8,low,lo,Dining and shopping. Upscale. Peaceful.,Very safe upscale commercial area.
+St. Kilda Beach,Melbourne,Australia,moderate,7.4,ok,7,moderate,lo,Beach suburb. Nightlife. Pier.,Some petty theft and party incidents. Generally ok in managed areas. Evening caution.
+Brisbane City Center,Brisbane,Australia,moderate,7.5,ok,7,moderate,lo,Business district. River. Urban.,Some petty crime. Generally ok in daytime with awareness. Evening caution.
+South Bank,Brisbane,Australia,low,8.3,good,8.2,low,lo,Cultural precinct. Parks. Riverside.,Very safe cultural riverside area.
+Fortitude Valley,Brisbane,Australia,moderate,7.4,ok,7,moderate,lo,Entertainment district. Nightlife. Restaurants.,Some petty theft and party incidents. Generally ok in managed areas.
+Taman Negara,Perth,Australia,low,8.4,good,8.3,low,very lo,Beach resort area. Peaceful. Upscale.,Very safe upscale beach resort area.
+Downtown Perth,Perth,Australia,moderate,7.5,ok,7,moderate,lo,Business district. River. Urban.,Some petty crime. Generally ok in managed downtown. Evening caution.
+Fremantle,Perth,Australia,low,8.2,good,8,low,lo,Historic port. Arts. Tourism.,Very safe historic arts area.
+Downtown Auckland,Auckland,New Zealand,moderate,7.6,ok,7.5,moderate,lo,Business and shopping. Urban. Busy.,Some petty crime. Generally managed downtown. Ok with awareness.
+Parnell,Auckland,New Zealand,low,8.2,good,8,low,lo,Residential and dining. Upscale. Peaceful.,Very safe upscale neighborhood.
+Mission Bay,Auckland,New Zealand,low,8.3,good,8.2,low,lo,Beach suburb. Relaxation. Waterfront.,Very safe beach suburb.
+Devonport,Auckland,New Zealand,low,8.4,good,8.3,low,very lo,Historic suburb. Quiet. Island area.,Very safe historic quiet suburb.
+Downtown Wellington,Wellington,New Zealand,moderate,7.6,ok,7.5,moderate,lo,Business and dining. Urban. Busy.,Some petty crime. Generally managed downtown. Ok with awareness.
+Lambton Quay,Wellington,New Zealand,low,8.2,good,8,low,lo,Commercial district. Shopping. Offices.,Very safe commercial area.
+Cuba Street,Wellington,New Zealand,low,8.1,good,8,low,lo,Bohemian street. Cafes. Arts.,Very safe bohemian arts street.
+Nadi,Fiji,Fiji,moderate,7.2,ok,7,moderate,lo,Beach resort area. Tourism. Relaxation.,Some petty theft. Generally ok in managed resorts and main areas.
+Suva,Fiji,Fiji,moderate,6.8,ok,6,moderate,medium,Capital city. Urban. Mixed.,Some urban crime. Generally ok in main areas with caution.
+Denarau,Fiji,Fiji,low,8.2,good,8,low,lo,Resort island. Vacation paradise. Isolated.,Very safe resort island area.
+Seminyak,Bali,Indonesia,moderate,7.3,ok,7,moderate,lo,Beach resort. Nightlife. Tourism hub.,Some petty theft and party incidents. Generally ok in managed areas. Evening caution.
+Ubud,Bali,Indonesia,low,8.1,good,8,low,lo,Cultural heartland. Arts. Peaceful.,Very safe cultural arts area.
+Sanur,Bali,Indonesia,low,8.0,good,7.9,low,lo,Beach town. Relaxation. Family friendly.,Very safe beach town.
+Canggu,Bali,Indonesia,moderate,7.2,ok,7,moderate,lo,Beach area. Café culture. Mixed.,Some petty theft. Generally ok in main areas. Evening caution.
+Kuta,Bali,Indonesia,moderate,6.9,ok,6,moderate,medium,Main beach resort. Crowded. Party scene.,Petty theft common. Party-related incidents. Caution advised in nightlife areas.
+Denpasar,Bali,Indonesia,moderate,6.8,ok,5.5,moderate,medium,Capital city. Local. Urban.,Some urban crime. Less recommended for tourists. Mixed safety.
+Legian,Bali,Indonesia,moderate,7.0,ok,6.5,moderate,lo,Beach area. Nightlife. tourism.,Some petty theft and party incidents. Generally ok with caution.
+Jimbaran,Bali,Indonesia,low,8.0,good,7.8,low,lo,Beach area. Fishing village. Peaceful.,Very safe peaceful beach area.
+Downtown Jakarta,Jakarta,Indonesia,moderate,6.7,ok,5,moderate,medium,Business center. Congested. Urban chaos.,Some urban crime. Not recommended for tourists. Extreme caution if visiting.
+Senayan,Jakarta,Indonesia,moderate,7.2,ok,6.5,moderate,lo,Business and sports. Modern. Mixed.,Some crime. Generally ok in main business areas with precautions.
+Menteng,Jakarta,Indonesia,moderate,7.0,ok,6.5,moderate,lo,Diplomatic residential. Mixed. Managed.,Some crime concerns. Generally ok in managed diplomatic area.
+South Jakarta,Jakarta,Indonesia,low,7.8,good,7.5,low,lo,Affluent residential. Shopping. Modern.,Very safe affluent area.
+Bukit Bintang,Kuala Lumpur,Malaysia,moderate,7.3,ok,7,moderate,lo,Shopping and nightlife. Mixed. Urban.,Some petty theft and party incidents. Generally ok in managed areas. Evening caution.
+KLCC,Kuala Lumpur,Malaysia,low,8.2,good,8,low,lo,Business district. Petronas towers. Modern.,Very safe modern business district.
+Ampang,Kuala Lumpur,Malaysia,low,8.1,good,8,low,lo,Residential suburb. Peaceful. Clean.,Very safe peaceful suburb.
+Chow Kit,Kuala Lumpur,Malaysia,moderate,6.9,ok,6,moderate,lo,Market area. Local. Crowded.,Some petty theft in markets. Generally ok with awareness in main areas.
+Petaling Jaya,Kuala Lumpur,Malaysia,low,8.0,good,7.9,low,lo,Residential and commercial. Mixed. Developed.,Very safe developed suburb.
+Shah Alam,Kuala Lumpur,Malaysia,low,8.0,good,7.9,low,lo,New capital suburb. Planned. Modern.,Very safe planned modern area.
+Georgetown,Penang,Malaysia,moderate,7.3,ok,7,moderate,lo,Historic UNESCO site. Narrow streets. Charming.,Some petty theft in congested areas. Generally ok with awareness of surroundings.
+Batu Ferringhi,Penang,Malaysia,low,8.1,good,8,low,lo,Beach resort. Tourism. Peaceful.,Very safe beach resort area.
+Tiong Bahru,Singapore,Singapore,low,8.8,excellent,8.7,very low,very low,Historic residential. Conservation. Charming.,Very safe historic conservation area.
+Tanjong Pagar,Singapore,Singapore,low,8.9,excellent,8.9,very low,very lo,Trendy commercial and residential.,Very safe trendy upscale area.
+Arlington Heights,Chicago,USA,low,8.6,good,8.5,low,very lo,Suburb. Family. Peaceful.,Extremely safe suburb with family community.

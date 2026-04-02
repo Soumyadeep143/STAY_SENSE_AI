@@ -1,0 +1,772 @@
+/* ==================== TAB NAVIGATION ==================== */
+
+.tab-navigation {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-bottom: 2px solid #e5e7eb;
+    overflow-x: auto;
+}
+
+.tab-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b7280;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    color: #3b82f6;
+}
+
+.tab-button.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+}
+
+
+/* ==================== SYSTEM STATS ==================== */
+
+.system-stats {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.system-stats h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-content strong {
+    display: block;
+    font-size: 1.5rem;
+    color: #1f2937;
+}
+
+.stat-content p {
+    margin: 0.25rem 0 0;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.stats-loader,
+.stats-error {
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+
+/* ==================== LOCATION BROWSER ==================== */
+
+.location-browser {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.location-browser h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.location-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.selector-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.selector-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.selector-group select {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.selector-group select:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.areas-section {
+    margin-top: 1.5rem;
+}
+
+.section-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.75rem;
+}
+
+.areas-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.area-button {
+    padding: 0.75rem;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.area-button:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+.view-city-btn {
+    padding: 0.75rem 1.5rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.view-city-btn:hover {
+    background: #2563eb;
+}
+
+
+/* ==================== CITY RECOMMENDATIONS ==================== */
+
+.city-recommendations,
+.area-details {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.city-recommendations h2,
+.area-details h2 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.city-recommendations h3,
+.area-details h3 {
+    color: #374151;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.filter-section {
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.filter-section h4,
+.filter-section h5 {
+    margin-top: 0;
+    color: #374151;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label,
+.filter-group.checkbox label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.filter-group.checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+.filter-group.checkbox input {
+    margin: 0;
+    margin-right: 0.5rem;
+    width: auto;
+}
+
+.safety-grid,
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.safety-item,
+.overview-item {
+    padding: 1rem;
+    background: #f3f4f6;
+    border-radius: 6px;
+}
+
+.safety-item .label,
+.overview-item strong {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.safety-item .value,
+.overview-item {
+    color: #1f2937;
+}
+
+.hotels-list,
+.hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.recommendation-card,
+.hotel-card {
+    padding: 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.recommendation-card:hover,
+.hotel-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.recommendation-card h4,
+.hotel-card h4 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+.card-header h4 {
+    margin: 0;
+}
+
+.rating {
+    font-weight: 600;
+    color: #f59e0b;
+}
+
+.card-body {
+    font-size: 0.95rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.info-row .label {
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.info-row .price {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.empty-section,
+.empty-message {
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 1.05rem;
+}
+
+
+/* ==================== HOTEL COMPARISON ==================== */
+
+.hotel-comparison {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hotel-comparison h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.hotel-selection {
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.hotel-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.hotel-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.hotel-checkbox input {
+    margin: 0;
+    cursor: pointer;
+}
+
+.compare-btn {
+    padding: 0.75rem 1.5rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.compare-btn:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+.compare-btn:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+.comparison-results {
+    margin-top: 1.5rem;
+}
+
+.comparison-results h4 {
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.comparison-table {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-table th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: #374151;
+}
+
+.comparison-table tr:hover {
+    background: #f9fafb;
+}
+
+.comparison-insights {
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.insight {
+    padding: 1rem;
+    background: white;
+    border-radius: 6px;
+    border-left: 3px solid #3b82f6;
+}
+
+.insight strong {
+    color: #374151;
+}
+
+
+/* ==================== ADVANCED FILTERS ==================== */
+
+.advanced-filters {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.advanced-filters h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.filters-container {
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.advanced-filters .filter-section {
+    margin-bottom: 1.5rem;
+}
+
+.advanced-filters .filter-section:last-child {
+    margin-bottom: 0;
+}
+
+.filter-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin: 0;
+    cursor: pointer;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+}
+
+.search-btn,
+.reset-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.search-btn {
+    background: #3b82f6;
+    color: white;
+}
+
+.search-btn:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+.search-btn:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.reset-btn:hover:not(:disabled) {
+    background: #d1d5db;
+}
+
+.reset-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-message {
+    padding: 1rem;
+    background: #fee2e2;
+    border-left: 3px solid #ef4444;
+    border-radius: 6px;
+    color: #991b1b;
+    margin-bottom: 1rem;
+}
+
+.city-recs-placeholder,
+.area-details-placeholder {
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 1.05rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.search-results-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+}
+
+.results-summary {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.result-card {
+    padding: 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.result-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.result-card h4 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.result-card p {
+    margin: 0.5rem 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+
+/* ==================== API WARNING ==================== */
+
+.api-warning {
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    padding: 1rem;
+    color: #92400e;
+    margin-top: 1rem;
+}
+
+
+/* ==================== TAB CONTENT ==================== */
+
+.tab-content {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+    .tab-navigation {
+        flex-wrap: wrap;
+    }
+    .location-selectors {
+        grid-template-columns: 1fr;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .comparison-table {
+        font-size: 0.85rem;
+    }
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.75rem;
+    }
+}
+
+
+/* ==================== NO RESULTS SECTION ==================== */
+
+.no-results-section {
+    padding: 2rem;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    margin-top: 2rem;
+}
+
+.no-results-section p {
+    font-size: 1.1rem;
+    color: #92400e;
+    margin-top: 0;
+}
+
+.suggestions {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.suggestions h4 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.suggestions ul {
+    list-style-position: inside;
+    color: #374151;
+    line-height: 1.8;
+}
+
+.suggestions li {
+    margin-bottom: 0.5rem;
+}
+
+.search-results-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.search-results-section h3 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.results-summary {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 1rem 0;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.result-card {
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.result-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+}
+
+.result-card h4 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+.result-card p {
+    margin: 0.5rem 0;
+    color: #6b7280;
+}

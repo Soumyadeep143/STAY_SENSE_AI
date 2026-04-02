@@ -1,0 +1,291 @@
+hotel_name,city,country,area,price_usd,rating,room_type,amenities,english_friendly,solo_female_safe,family_friendly,business_friendly
+The Grand Plaza,Bangkok,Thailand,Sukhumvit,45,8.2,luxury,Pool Pool WiFi Restaurant,Excellent,Yes,Yes,No
+Riverside Retreat,Bangkok,Thailand,Riverside,28,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Budget Stay Bangkok,Bangkok,Thailand,Khao San Road,12,6.8,budget,WiFi,Basic,No,Yes,No
+Marina Bay Sands,Singapore,Singapore,Downtown,320,9.2,ultra-luxury,Pool WiFi Gym SPA,Excellent,Yes,Yes,Yes
+Claymore House,Singapore,Singapore,Orchard,85,8.8,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Tropical Inn,Singapore,Singapore,Geylang,35,7.3,budget,WiFi Restaurant,Good,No,Yes,No
+Le Marais Boutique,Paris,France,Marais,120,8.9,luxury,WiFi Restaurant SPA,Excellent,Yes,Yes,Yes
+Latin Quarter Hostel,Paris,France,Latin Quarter,25,7.2,budget,WiFi Commons,Good,Yes,No,No
+Champs Deluxe,Paris,France,Champs-Élysées,200,9.0,ultra-luxury,Pool WiFi Gym,Excellent,Yes,Yes,Yes
+Hotel Charlottenburg,Berlin,Germany,Charlottenburg,75,8.5,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Kreuzberg Artist Hub,Berlin,Germany,Kreuzberg,30,7.1,budget,WiFi Commons,Good,Yes,No,No
+Mitte Modern,Berlin,Germany,Mitte,95,8.3,mid-range,WiFi Restaurant Gym,Excellent,Yes,Yes,Yes
+Sagrada Familia Resort,Barcelona,Spain,Sagrada Familia,110,8.7,luxury,Pool WiFi SPA,Excellent,Yes,Yes,Yes
+Gothic Quarter Historic,Barcelona,Spain,Gothic Quarter,40,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+La Rambla Grand,Barcelona,Spain,La Rambla,180,8.5,luxury,Pool WiFi Gym,Excellent,Yes,Yes,Yes
+Positano Exclusive,Positano,Italy,Amalfi Coast,450,9.3,ultra-luxury,Pool WiFi SPA Gym,Excellent,Yes,Yes,Yes
+Trevi Fountain Central,Rome,Italy,Trevi Fountain,95,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Trastevere Bohemian,Rome,Italy,Trastevere,65,8.1,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Vatican Pilgrimage,Rome,Italy,Vatican City,120,8.9,luxury,WiFi Restaurant Gym,Excellent,Yes,Yes,Yes
+Sultanahmet Heritage,Istanbul,Turkey,Sultanahmet,55,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Beyoglu Nightlife,Istanbul,Turkey,Beyoglu,40,7.3,mid-range,WiFi Restaurant Bar,Good,No,No,Yes
+Grand Bazaar Express,Istanbul,Turkey,Grand Bazaar,30,6.8,budget,WiFi,Basic,No,No,No
+Kadikoy Local,Istanbul,Turkey,Kadıköy,45,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Taj Mahal Gateway,Agra,India,Taj Mahal Area,35,7.2,mid-range,WiFi Restaurant,Good,No,Yes,No
+Agra Palace,Agra,India,Sadar Bazaar,50,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Delhi Executive,Delhi,India,Greater Kailash,80,8.4,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Delhi Budget,Delhi,India,Rajendra Nagar,20,6.5,budget,WiFi,Basic,No,No,No
+New Delhi Premium,Delhi,India,New Delhi Hutments,120,8.7,luxury,WiFi Pool Gym,Excellent,No,Yes,Yes
+Candolim Beach Resort,Goa,India,Candolim,55,8.3,mid-range,Pool WiFi Restaurant,Good,Yes,Yes,Yes
+Panjim Heritage,Goa,India,Panjim,40,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Fort Aguada Historic,Goa,India,Fort Aguada,65,8.0,mid-range,WiFi Restaurant Beach,Good,Yes,Yes,Yes
+Colaba Upscale,Mumbai,India,Colaba,95,8.2,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Bandra Modern,Mumbai,India,Bandra,85,7.9,mid-range,WiFi Restaurant Gym,Good,Yes,Yes,Yes
+Dharavi Experience,Mumbai,India,Dharavi,120,6.2,budget,WiFi,Basic,No,No,No
+Ginza Premium,Tokyo,Japan,Ginza,280,9.4,ultra-luxury,Pool WiFi SPA Restaurant,Excellent,Yes,Yes,Yes
+Shibuya Modern,Tokyo,Japan,Shibuya,95,9.1,luxury,WiFi Restaurant Gym,Excellent,Yes,Yes,Yes
+Shinjuku Urban,Tokyo,Japan,Shinjuku,75,8.9,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Asakusa Traditional,Tokyo,Japan,Asakusa,65,9.0,mid-range,WiFi Restaurant Temple,Excellent,Yes,Yes,Yes
+Harajuku Youth,Tokyo,Japan,Harajuku,70,8.8,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Gion Geisha,Kyoto,Japan,Gion,180,9.3,luxury,WiFi Restaurant SPA,Excellent,Yes,Yes,Yes
+Higashiyama Temple,Kyoto,Japan,Higashiyama,90,9.0,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Arashiyama Bamboo,Kyoto,Japan,Arashiyama,110,9.1,luxury,WiFi Restaurant Nature,Excellent,Yes,Yes,Yes
+Myeongdong Shopping,Seoul,South Korea,Myeongdong,85,8.9,mid-range,WiFi Restaurant Gym,Excellent,Yes,Yes,Yes
+Gangnam Style,Seoul,South Korea,Gangnam,120,8.8,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Hongdae Creative,Seoul,South Korea,Hongdae,65,8.7,mid-range,WiFi Restaurant Arts,Excellent,Yes,Yes,Yes
+Itaewon International,Seoul,South Korea,Itaewon,75,7.8,mid-range,WiFi Restaurant Gym,Good,Yes,Yes,Yes
+Insadong Culture,Seoul,South Korea,Insadong,95,8.9,luxury,WiFi Restaurant Arts,Excellent,Yes,Yes,Yes
+Old Quarter Hanoi,Hanoi,Vietnam,Old Quarter,20,7.0,budget,WiFi,Good,Yes,No,No
+Hoan Kiem Lake,Hanoi,Vietnam,Hoan Kiem Lake,45,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+French Quarter Charm,Hanoi,Vietnam,French Quarter,50,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Tay Ho Upscale,Hanoi,Vietnam,Tay Ho,80,8.3,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Ba Dinh Political,Hanoi,Vietnam,Ba Dinh,40,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+District 1 Central,Ho Chi Minh City,Vietnam,District 1,70,8.4,mid-range,WiFi Pool Restaurant,Good,Yes,Yes,Yes
+District 3 Backpack,Ho Chi Minh City,Vietnam,District 3,35,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Cholon Market,Ho Chi Minh City,Vietnam,Cholon,25,7.0,budget,WiFi,Basic,No,No,No
+Riverside Relax,Ho Chi Minh City,Vietnam,Riverside,90,8.5,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Thao Dien Expat,Ho Chi Minh City,Vietnam,Thao Dien,85,8.3,mid-range,WiFi Restaurant Gym,Good,Yes,Yes,Yes
+Central Market,Phnom Penh,Cambodia,Central Market,30,6.1,budget,WiFi,Basic,No,No,No
+Riverfront Upscale,Phnom Penh,Cambodia,Riverfront,75,8.0,mid-range,WiFi Pool Restaurant,Good,Yes,Yes,Yes
+Siem Reap City,Siem Reap,Cambodia,Siem Reap City,40,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Angkor Heritage,Siem Reap,Cambodia,Angkor Park,85,8.6,luxury,WiFi Pool Restaurant,Good,Yes,Yes,Yes
+Patong Beach Resort,Phuket,Thailand,Patong Beach,60,7.2,mid-range,Pool WiFi Restaurant,Good,No,Yes,Yes
+Kata Quiet,Phuket,Thailand,Kata Beach,55,8.1,mid-range,WiFi Restaurant Beach,Good,Yes,Yes,Yes
+Karon Family,Phuket,Thailand,Karon Beach,50,8.2,mid-range,WiFi Pool Restaurant,Good,Yes,Yes,Yes
+Old Phuket Town,Phuket,Thailand,Old Phuket,40,7.3,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Kamala Beach,Phuket,Thailand,Kamala Beach,45,8.0,mid-range,WiFi Restaurant Beach,Good,Yes,Yes,Yes
+Krabi Town Central,Krabi,Thailand,Krabi Town,35,7.3,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Railay Adventure,Krabi,Thailand,Railay Beach,80,8.4,luxury,WiFi Restaurant Climbing,Good,Yes,Yes,Yes
+Ao Nang Beach,Krabi,Thailand,Ao Nang Beach,50,7.6,mid-range,WiFi Restaurant Beach,Good,Yes,Yes,Yes
+Emerald Pool,Krabi,Thailand,Emerald Pool,60,8.5,mid-range,WiFi Restaurant Pool,Good,Yes,Yes,Yes
+Ao Phra Nang,Krabi,Thailand,Ao Phra Nang,70,7.7,mid-range,WiFi Restaurant Beach,Good,Yes,Yes,Yes
+Chiang Mai Cultural,Chiang Mai,Thailand,Chiang Mai Old City,35,8.3,mid-range,WiFi Restaurant Temple,Good,Yes,Yes,Yes
+Chiang Mai Market,Chiang Mai,Thailand,Chiang Mai Sunday Market,30,7.3,budget,WiFi,Basic,Yes,No,No
+Chiang Mai University,Chiang Mai,Thailand,Chiang Mai University Area,40,8.1,mid-range,WiFi Restaurant Cafes,Good,Yes,Yes,Yes
+Chiang Mai Night,Chiang Mai,Thailand,Chiang Mai Night Bazaar,35,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Nimmanhaemin Trendy,Chiang Mai,Thailand,Nimmanhaemin,50,8.3,mid-range,WiFi Restaurant Cafes,Good,Yes,Yes,Yes
+Bur Dubai Heritage,Dubai,UAE,Bur Dubai,120,8.9,luxury,WiFi Restaurant Souks,Excellent,Yes,Yes,Yes
+Downtown Dubai,Dubai,UAE,Downtown Dubai,200,9.2,ultra-luxury,Pool WiFi SPA,Excellent,Yes,Yes,Yes
+Dubai Marina,Dubai,UAE,Dubai Marina,250,9.1,ultra-luxury,Pool WiFi Gym,Excellent,Yes,Yes,Yes
+Palm Jumeirah,Dubai,UAE,Palm Jumeirah,350,9.3,ultra-luxury,Pool WiFi SPA,Excellent,Yes,Yes,Yes
+Jumeirah Beach,Dubai,UAE,Jumeirah,180,9.2,luxury,Pool WiFi Beach,Excellent,Yes,Yes,Yes
+Sheikh Zayed,Dubai,UAE,Sheikh Zayed Road,150,9.1,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Abu Dhabi Corniche,Abu Dhabi,UAE,Abu Dhabi Corniche,180,9.3,luxury,Pool WiFi SPA,Excellent,Yes,Yes,Yes
+Al Manara Upscale,Abu Dhabi,UAE,Al Manara,160,8.9,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Old Town Doha,Doha,Qatar,Old Town Doha,100,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+West Bay Modern,Doha,Qatar,West Bay,200,9.1,ultra-luxury,Pool WiFi Restaurant,Excellent,Yes,Yes,Yes
+Souq Waqif,Doha,Qatar,Souq Waqif,110,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Tel Aviv Beach,Tel Aviv,Israel,Tel Aviv Beach,100,8.5,mid-range,Pool WiFi Restaurant,Excellent,Yes,Yes,Yes
+Florentin Arts,Tel Aviv,Israel,Florentin,85,8.3,mid-range,WiFi Restaurant Arts,Good,Yes,Yes,Yes
+Rabin Square,Tel Aviv,Israel,Rabin Square,90,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Old City Jerusalem,Jerusalem,Israel,Old City,70,7.2,mid-range,WiFi Restaurant,Good,No,Yes,No
+West Jerusalem,Jerusalem,Israel,West Jerusalem,95,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Mount of Olives,Jerusalem,Israel,Mount of Olives,80,7.3,mid-range,WiFi Restaurant,Good,No,Yes,No
+Khan el-Khalili,Cairo,Egypt,Khan el-Khalili,40,6.2,mid-range,WiFi,Basic,No,Yes,No
+Nile Corniche,Cairo,Egypt,Nile Corniche,70,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Cairo,Cairo,Egypt,Downtown Cairo,50,7.1,mid-range,WiFi Restaurant,Good,No,Yes,Yes
+Giza Plateau,Cairo,Egypt,Giza Plateau,65,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Islamic Cairo,Cairo,Egypt,Islamic Cairo,45,7.0,mid-range,WiFi Restaurant,Basic,No,Yes,No
+Medina Marrakech,Marrakech,Morocco,Medina,50,7.1,mid-range,WiFi Restaurant,Good,No,Yes,No
+Jemaa el-Fnaa,Marrakech,Morocco,Jemaa el-Fnaa,60,6.5,mid-range,WiFi,Basic,No,No,No
+Gueliz Modern,Marrakech,Morocco,Gueliz,75,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Palmeraie Resort,Marrakech,Morocco,Palmeraie,120,8.4,luxury,Pool WiFi SPA,Good,Yes,Yes,Yes
+Kasbah Heritage,Marrakech,Morocco,Kasbah,85,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+South Beach Miami,Miami,USA,South Beach,110,7.6,mid-range,Pool WiFi Restaurant,Excellent,Yes,Yes,Yes
+Downtown Miami,Miami,USA,Downtown Miami,90,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Wynwood Arts,Miami,USA,Wynwood,75,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Art Deco,Miami,USA,Art Deco District,125,8.5,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Coral Gables,Miami,USA,Coral Gables,140,8.6,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Midtown Manhattan,Manhattan,New York,Midtown,180,8.3,luxury,WiFi Gym Restaurant,Excellent,Yes,Yes,Yes
+Times Square,Manhattan,New York,Times Square,200,8.4,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Central Park,Manhattan,New York,Central Park,170,8.2,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Upper East Side,Manhattan,New York,Upper East Side,195,8.7,luxury,WiFi Gym Restaurant,Excellent,Yes,Yes,Yes
+Greenwich Village,Manhattan,New York,Greenwich Village,160,8.4,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+SoHo,Manhattan,New York,SoHo,170,8.5,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Lower East Side,Manhattan,New York,Lower East Side,140,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Brooklyn Heights,Brooklyn,New York,Brooklyn Heights,150,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Williamsburg,Brooklyn,New York,Williamsburg,145,8.5,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Santa Monica,Los Angeles,USA,Santa Monica,120,8.3,mid-range,Pool WiFi Beach,Good,Yes,Yes,Yes
+Griffith Park,Los Angeles,USA,Griffith Observatory,110,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown LA,Los Angeles,USA,Downtown Los Angeles,85,7.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Hollywood,Los Angeles,USA,Hollywood,130,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Venice Beach,Los Angeles,USA,Venice Beach,100,7.5,mid-range,Pool WiFi Beach,Good,Yes,Yes,No
+Sunset Boulevard,Los Angeles,USA,Sunset Boulevard,115,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Financial District,San Francisco,USA,Financial District,160,7.8,mid-range,WiFi Gym Restaurant,Excellent,Yes,Yes,Yes
+Chinatown SF,San Francisco,USA,Chinatown,95,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Mission District,San Francisco,USA,Mission District,105,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Haight-Ashbury,San Francisco,USA,Haight-Ashbury,110,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Golden Gate,San Francisco,USA,Golden Gate Bridge,125,8.5,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Nob Hill,San Francisco,USA,Nob Hill,155,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Fremont Street,Las Vegas,USA,Fremont Street,50,6.8,mid-range,Casino WiFi,Good,No,No,Yes
+The Strip,Las Vegas,USA,The Strip,120,7.9,mid-range,Pool WiFi Casino,Good,Yes,Yes,Yes
+Bellagio,Las Vegas,USA,Bellagio Area,200,8.5,luxury,Pool WiFi SPA,Excellent,Yes,Yes,Yes
+Downtown Boston,Boston,USA,Downtown Boston,120,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Beacon Hill,Boston,USA,Beacon Hill,155,8.7,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Back Bay,Boston,USA,Back Bay,145,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Harvard Square,Cambridge,USA,Harvard Square,130,8.5,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Downtown Chicago,Chicago,USA,Downtown Chicago,110,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Millennium Park,Chicago,USA,Millennium Park,130,8.5,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Lincoln Park,Chicago,USA,Lincoln Park,140,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Bucktown,Chicago,USA,Bucktown,105,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Pike Place,Seattle,USA,Pike Place Market,115,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Capitol Hill,Seattle,USA,Capitol Hill,120,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Belltown,Seattle,USA,Belltown,125,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+6th Street,Austin,USA,6th Street,85,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Lady Bird Lake,Austin,USA,Lady Bird Lake,95,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Denver,Denver,USA,Downtown Denver,100,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+LoDo,Denver,USA,LoDo,105,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Cherry Creek,Denver,USA,Cherry Creek,135,8.5,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Downtown Vancouver,Vancouver,Canada,Downtown Vancouver,110,7.8,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Gastown,Vancouver,Canada,Gastown,120,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Stanley Park,Vancouver,Canada,Stanley Park,130,8.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Granville Island,Vancouver,Canada,Granville Island,115,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Toronto,Toronto,Canada,Downtown Toronto,120,8.0,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Entertainment,Toronto,Canada,Entertainment District,100,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+St. Lawrence,Toronto,Canada,St. Lawrence Neighborhood,125,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Distillery District,Toronto,Canada,Distillery District,130,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Beacon Hill,Toronto,Canada,Beacon Hill Park,140,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Old Montreal,Montreal,Canada,Old Montreal,115,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Montreal,Montreal,Canada,Downtown Montreal,105,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Gay Village,Montreal,Canada,Gay Village,100,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Condesa,Mexico City,Mexico,Condo,95,7.1,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Roma,Mexico City,Mexico,Roma,110,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Polanco,Mexico City,Mexico,Polanco,150,8.5,luxury,Pool WiFi Restaurant,Excellent,Yes,Yes,Yes
+Coyoacan,Mexico City,Mexico,Coyoacan,100,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Zona Rosa,Mexico City,Mexico,Zona Rosa,90,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Cancun Beach,Cancun,Mexico,Cancun Beach,120,7.6,mid-range,Pool WiFi Restaurant,Good,Yes,Yes,Yes
+Cancun Downtown,Cancun,Mexico,Cancun Downtown,65,6.2,budget,WiFi,Basic,No,No,No
+Playa del Carmen,Playa del Carmen,Mexico,Playa del Carmen Downtown,100,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Ipanema,Rio de Janeiro,Brazil,Ipanema,110,7.3,mid-range,WiFi Restaurant,Good,No,Yes,Yes
+Copacabana,Rio de Janeiro,Brazil,Copacabana,100,7.4,mid-range,WiFi Restaurant,Good,No,Yes,Yes
+Leblon,Rio de Janeiro,Brazil,Leblon,125,8.3,luxury,Pool WiFi Restaurant,Excellent,Yes,Yes,Yes
+Christ Redeemer,Rio de Janeiro,Brazil,Christ the Redeemer,140,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Lapa,Rio de Janeiro,Brazil,Lapa,85,7.2,mid-range,WiFi Restaurant,Good,No,No,Yes
+Downtown Sao Paulo,Sao Paulo,Brazil,Downtown Sao Paulo,95,7.1,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Vila Madalena,Sao Paulo,Brazil,Vila Madalena,115,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Brooklin,Sao Paulo,Brazil,Brooklin,120,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Puerto Madero,Buenos Aires,Argentina,Puerto Madero,130,8.4,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+La Boca,Buenos Aires,Argentina,La Boca,90,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+San Telmo,Buenos Aires,Argentina,San Telmo,110,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Palermo,Buenos Aires,Argentina,Palermo,125,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Recoleta,Buenos Aires,Argentina,Recoleta,145,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Downtown Lima,Lima,Peru,Downtown Lima,75,7.2,mid-range,WiFi Restaurant,Good,No,Yes,Yes
+Barranco,Lima,Peru,Barranco,95,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Miraflores,Lima,Peru,Miraflores,110,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Plaza Mayor,Cusco,Peru,Plaza Mayor,80,7.4,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+San Blas,Cusco,Peru,San Blas,100,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Lastarria,Santiago,Chile,Lastarria,110,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Las Condes,Santiago,Chile,Las Condes,140,8.5,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Providencia,Santiago,Chile,Providencia,130,8.4,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Sandton,Johannesburg,South Africa,Sandton,150,8.6,luxury,WiFi Pool Restaurant,Excellent,Yes,Yes,Yes
+Rosebank,Johannesburg,South Africa,Rosebank,130,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+V&A Waterfront,Cape Town,South Africa,V&A Waterfront,160,8.7,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Camps Bay,Cape Town,South Africa,Camps Bay,155,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Constantia,Cape Town,South Africa,Constantia,180,8.8,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Table Mountain,Cape Town,South Africa,Table Mountain,165,8.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Clifton Beach,Cape Town,South Africa,Clifton Beach,190,8.7,luxury,Pool WiFi Beach,Excellent,Yes,Yes,Yes
+Westlake,Cape Town,South Africa,Westlake,140,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Westlands,Nairobi,Kenya,Westlands,95,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Karen,Nairobi,Kenya,Karen,110,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Langata,Nairobi,Kenya,Langata,115,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+OSU,Accra,Ghana,Osu,85,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Labadi Beach,Accra,Ghana,Labadi Beach,75,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Circular Road,Accra,Ghana,Circular Road,80,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Darling Harbour,Sydney,Australia,Darling Harbour,160,8.7,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+The Rocks,Sydney,Australia,The Rocks,155,8.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Bondi Beach,Sydney,Australia,Bondi Beach,145,8.5,mid-range,Pool WiFi Beach,Good,Yes,Yes,Yes
+Double Bay,Sydney,Australia,Double Bay,170,8.7,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Manly Beach,Sydney,Australia,Manly Beach,150,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Melbourne,Melbourne,Australia,Downtown Melbourne,135,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+South Melbourne,Melbourne,Australia,South Melbourne,125,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+South Yarra,Melbourne,Australia,South Yarra,130,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+St. Kilda,Melbourne,Australia,St. Kilda Beach,120,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,No
+Brisbane City,Brisbane,Australia,Brisbane City Center,115,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+South Bank,Brisbane,Australia,South Bank,135,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Fortitude Valley,Brisbane,Australia,Fortitude Valley,120,7.7,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Taman Negara,Perth,Australia,Taman Negara,160,8.6,luxury,Pool WiFi Beach,Excellent,Yes,Yes,Yes
+Downtown Perth,Perth,Australia,Downtown Perth,125,7.8,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Fremantle,Perth,Australia,Fremantle,115,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Downtown Auckland,Auckland,New Zealand,Downtown Auckland,130,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Parnell,Auckland,New Zealand,Parnell,140,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Mission Bay,Auckland,New Zealand,Mission Bay,150,8.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Devonport,Auckland,New Zealand,Devonport,160,8.6,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Downtown Wellington,Wellington,New Zealand,Downtown Wellington,125,8.0,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Lambton Quay,Wellington,New Zealand,Lambton Quay,130,8.4,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Cuba Street,Wellington,New Zealand,Cuba Street,120,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Nadi,Fiji,Fiji,Nadi,85,7.5,mid-range,Pool WiFi Resort,Good,Yes,Yes,Yes
+Denarau,Fiji,Fiji,Denarau,130,8.4,luxury,Pool WiFi Resort,Good,Yes,Yes,Yes
+Seminyak,Bali,Indonesia,Seminyak,65,7.6,mid-range,Pool WiFi Restaurant,Good,Yes,Yes,Yes
+Ubud,Bali,Indonesia,Ubud,50,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Sanur,Bali,Indonesia,Sanur,55,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Canggu,Bali,Indonesia,Canggu,70,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Kuta,Bali,Indonesia,Kuta,50,6.2,budget,WiFi Restaurant,Basic,No,No,Yes
+Denpasar,Bali,Indonesia,Denpasar,40,7.1,budget,WiFi,Basic,No,No,No
+Legian,Bali,Indonesia,Legian,55,7.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Jimbaran,Bali,Indonesia,Jimbaran,75,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Senayan,Jakarta,Indonesia,Senayan,85,7.5,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Menteng,Jakarta,Indonesia,Menteng,80,7.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+South Jakarta,Jakarta,Indonesia,South Jakarta,110,8.1,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Bukit Bintang,Kuala Lumpur,Malaysia,Bukit Bintang,75,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+KLCC,Kuala Lumpur,Malaysia,KLCC,100,8.4,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Ampang,Kuala Lumpur,Malaysia,Ampang,85,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Chow Kit,Kuala Lumpur,Malaysia,Chow Kit,30,6.2,budget,WiFi,Basic,No,No,No
+Petaling Jaya,Kuala Lumpur,Malaysia,Petaling Jaya,80,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Shah Alam,Kuala Lumpur,Malaysia,Shah Alam,75,8.2,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Georgetown,Penang,Malaysia,Georgetown,70,7.6,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Batu Ferringhi,Penang,Malaysia,Batu Ferringhi,95,8.3,mid-range,WiFi Restaurant,Good,Yes,Yes,Yes
+Tiong Bahru,Singapore,Singapore,Tiong Bahru,110,8.9,mid-range,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Tanjong Pagar,Singapore,Singapore,Tanjong Pagar,130,9.1,luxury,WiFi Restaurant,Excellent,Yes,Yes,Yes
+Penang Beach,Penang,Malaysia,75,8.1,mid-range
+Brunei Riverside,Bandar Seri Begawan,Brunei,85,7.8,mid-range
+Bangkok Sukhumvit Plaza,Bangkok,Thailand,60,8.1,mid-range
+Bangkok Old Town,Bangkok,Thailand,25,7.3,budget
+Pattaya Beachfront,Pattaya,Thailand,80,8.0,mid-range
+Hua Hin Coastal,Hua Hin,Thailand,50,7.9,mid-range
+Hua Hin Budget,Hua Hin,Thailand,15,6.8,budget
+Krabi Emerald Pool,Krabi,Thailand,95,8.2,mid-range
+Krabi Budget Huts,Krabi,Thailand,18,7.0,budget
+Langkawi Island Paradise,Langkawi,Malaysia,140,8.4,mid-range
+Ipoh Heritage,Ipoh,Malaysia,60,8.0,mid-range
+Georgetown Historic,Georgetown,Malaysia,70,8.1,mid-range
+Melaka Portuguese Town,Melaka,Malaysia,65,8.0,mid-range
+Sandakan Riverside,Sandakan,Malaysia,55,7.8,mid-range
+Kota Kinabalu Summit View,Kota Kinabalu,Malaysia,90,8.2,mid-range
+Lombok Beach Resort,Lombok,Indonesia,75,8.2,mid-range
+Ubud Culture Center,Ubud,Indonesia,85,8.3,mid-range
+Seminyak Beach Club,Seminyak,Indonesia,140,8.4,mid-range
+Yogyakarta Heritage,Yogyakarta,Indonesia,50,8.0,mid-range
+Bandung Mountain View,Bandung,Indonesia,60,7.9,mid-range
+Surabaya Port City,Surabaya,Indonesia,70,7.8,mid-range
+Bali Sunset Villa,Bali,Indonesia,95,8.2,mid-range
+Chiang Rai Golden Temple,Chiang Rai,Thailand,65,8.1,mid-range
+Mae Hong Son Mountain,Mae Hong Son,Thailand,55,7.9,mid-range
+Sukhothai Historical,Sukhothai,Thailand,50,8.0,mid-range
+Ayutthaya Ancient,Ayutthaya,Thailand,45,7.9,mid-range
+Hua Rai Resort,Hua Rai,Thailand,70,8.0,mid-range
+Udon Thani Urban,Udon Thani,Thailand,45,7.8,mid-range
+Nakhon Ratchasima Business,Nakhon Ratchasima,Thailand,40,7.7,mid-range
+Ban Khon Kaen,Khon Kaen,Thailand,50,7.9,mid-range
+Yasothon Budget Guest,Yasothon,Thailand,25,7.2,budget
+Surin Eco Lodge,Surin,Thailand,60,8.0,mid-range
+Si Sa Ket Community,Si Sa Ket,Thailand,30,7.5,budget
+Buriram Ancient City,Buriram,Thailand,35,7.6,budget
+Chaiyaphum Nature Resort,Chaiyaphum,Thailand,55,7.9,mid-range
+Nong Bua Lamphu Quiet,Nong Bua Lamphu,Thailand,28,7.4,budget
+Maha Sarakham Gentle,Maha Sarakham,Thailand,32,7.5,budget
+Amnat Charoen Village,Amnat Charoen,Thailand,25,7.2,budget
+Kalasin Rural Retreat,Kalasin,Thailand,30,7.4,budget
+Sakon Nakhon Peaceful,Sakon Nakhon,Thailand,35,7.6,budget
+Nakhon Phanom River View,Nakhon Phanom,Thailand,40,7.7,budget
+Mukdahan Mekong,Mukdahan,Thailand,38,7.6,budget

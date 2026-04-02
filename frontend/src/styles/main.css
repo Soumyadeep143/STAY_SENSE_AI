@@ -1,0 +1,517 @@
+﻿:root {
+    color-scheme: light;
+    font-family: Inter, system-ui, sans-serif;
+    background: #f8fafc;
+    color: #111827;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hero {
+    padding: 3rem 1.5rem;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: white;
+}
+
+.hero .eyebrow {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.05;
+}
+
+.hero p {
+    margin: 1.25rem 0 0;
+    max-width: 42rem;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.container {
+    width: min(1200px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+.search-bar {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field-group label {
+    font-weight: 700;
+}
+
+.field-group input {
+    padding: 0.9rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+}
+
+button {
+    align-self: start;
+    padding: 0.95rem 1.25rem;
+    border: none;
+    border-radius: 0.85rem;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+    background: #1d4ed8;
+}
+
+.toast {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.9rem;
+}
+
+.toast.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.results {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.summary-panel {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.panel-card {
+    padding: 1.25rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.06);
+}
+
+.cards-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.result-card {
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+}
+
+.tag {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    margin-top: 0.75rem;
+    background: #f8fafc;
+}
+
+.behavior-tag {
+    color: #1e40af;
+}
+
+.language-tag {
+    color: #064e3b;
+}
+
+.safety-tag {
+    color: #7c2d12;
+}
+
+
+/* Map Styles */
+
+.map-and-cards-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .map-and-cards-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+.map-section {
+    flex: 1;
+}
+
+.hotel-map-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.map-header {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.map-header h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.125rem;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.map-container {
+    flex: 1;
+    min-height: 500px;
+    width: 100%;
+}
+
+
+/* Hotel Markers */
+
+.hotel-marker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.marker-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.hotel-marker:hover .marker-pin {
+    transform: scale(1.15);
+}
+
+.marker-safety {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.marker-label {
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.hotel-marker:hover .marker-label {
+    opacity: 1;
+}
+
+
+/* Info Window Styles */
+
+.info-window {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.info-window h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.info-window p {
+    margin: 0.25rem 0;
+    color: #4b5563;
+}
+
+.safety-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: white;
+}
+
+.safety-1,
+.safety-2,
+.safety-3 {
+    background-color: #ef4444;
+}
+
+.safety-4,
+.safety-5 {
+    background-color: #f59e0b;
+}
+
+.safety-6,
+.safety-7 {
+    background-color: #3b82f6;
+}
+
+.safety-8,
+.safety-9,
+.safety-10 {
+    background-color: #10b981;
+}
+
+
+/* Map Error State */
+
+.map-error {
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid #fee2e2;
+    background-color: #fef2f2;
+    color: #991b1b;
+    text-align: center;
+}
+
+.map-error code {
+    display: block;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+
+/* Agent Metadata */
+
+.agent-metadata {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.agent-badge {
+    color: white;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+
+/* Context Grid */
+
+.context-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.context-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 0.95em;
+}
+
+
+/* Info Section */
+
+.info-section {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 12px;
+}
+
+.info-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2em;
+    color: #333;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.feature {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.feature .icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.feature h3 {
+    margin: 0.75rem 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.feature p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+
+/* Panel Card Primary */
+
+.panel-card.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.panel-card.primary h2 {
+    color: white;
+}
+
+.panel-card.primary p {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+
+/* Toast Info */
+
+.toast.info {
+    background: #dbeafe;
+    color: #1e40af;
+    border-left: 4px solid #3b82f6;
+}
+
+
+/* Footer */
+
+.footer {
+    background: linear-gradient(135deg, #191e38 0%, #1e3a5f 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.95em;
+}
+
+.footer p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .map-header {
+        padding: 1rem;
+    }
+    .legend {
+        grid-template-columns: 1fr;
+    }
+    .map-container {
+        min-height: 400px;
+    }
+    .marker-pin {
+        width: 40px;
+        height: 40px;
+    }
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .info-section {
+        padding: 1rem;
+    }
+}

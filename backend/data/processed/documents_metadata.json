@@ -1,0 +1,2032 @@
+[
+  {
+    "id": "",
+    "name": "",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "area": "Sukhumvit"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "area": "Riverside"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "area": "Khao San Road"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "area": "Downtown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "area": "Orchard"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "area": "Geylang"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Paris",
+    "country": "France",
+    "area": "Marais"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Paris",
+    "country": "France",
+    "area": "Latin Quarter"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Paris",
+    "country": "France",
+    "area": "Champs-\u00c9lys\u00e9es"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Berlin",
+    "country": "Germany",
+    "area": "Charlottenburg"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Berlin",
+    "country": "Germany",
+    "area": "Kreuzberg"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Berlin",
+    "country": "Germany",
+    "area": "Mitte"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Barcelona",
+    "country": "Spain",
+    "area": "Sagrada Familia"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Barcelona",
+    "country": "Spain",
+    "area": "Gothic Quarter"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Barcelona",
+    "country": "Spain",
+    "area": "La Rambla"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Positano",
+    "country": "Italy",
+    "area": "Amalfi Coast"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rome",
+    "country": "Italy",
+    "area": "Trevi Fountain"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rome",
+    "country": "Italy",
+    "area": "Trastevere"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rome",
+    "country": "Italy",
+    "area": "Vatican City"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "area": "Sultanahmet"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "area": "Beyoglu"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "area": "Grand Bazaar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "area": "Kad\u0131k\u00f6y"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Agra",
+    "country": "India",
+    "area": "Taj Mahal Area"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Agra",
+    "country": "India",
+    "area": "Sadar Bazaar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Delhi",
+    "country": "India",
+    "area": "Greater Kailash"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Delhi",
+    "country": "India",
+    "area": "Rajendra Nagar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Delhi",
+    "country": "India",
+    "area": "New Delhi Hutments"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Goa",
+    "country": "India",
+    "area": "Candolim"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Goa",
+    "country": "India",
+    "area": "Panjim"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Goa",
+    "country": "India",
+    "area": "Fort Aguada"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mumbai",
+    "country": "India",
+    "area": "Colaba"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mumbai",
+    "country": "India",
+    "area": "Bandra"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mumbai",
+    "country": "India",
+    "area": "Dharavi"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tokyo",
+    "country": "Japan",
+    "area": "Ginza"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tokyo",
+    "country": "Japan",
+    "area": "Shibuya"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tokyo",
+    "country": "Japan",
+    "area": "Shinjuku"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tokyo",
+    "country": "Japan",
+    "area": "Asakusa"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tokyo",
+    "country": "Japan",
+    "area": "Harajuku"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kyoto",
+    "country": "Japan",
+    "area": "Gion"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kyoto",
+    "country": "Japan",
+    "area": "Higashiyama"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kyoto",
+    "country": "Japan",
+    "area": "Arashiyama"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seoul",
+    "country": "South Korea",
+    "area": "Myeongdong"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seoul",
+    "country": "South Korea",
+    "area": "Gangnam"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seoul",
+    "country": "South Korea",
+    "area": "Hongdae"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seoul",
+    "country": "South Korea",
+    "area": "Itaewon"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seoul",
+    "country": "South Korea",
+    "area": "Insadong"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "area": "Old Quarter"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "area": "Hoan Kiem Lake"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "area": "French Quarter"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "area": "Tay Ho"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "area": "Ba Dinh"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "area": "District 1"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "area": "District 3"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "area": "Cholon"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "area": "Riverside"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "area": "Thao Dien"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phnom Penh",
+    "country": "Cambodia",
+    "area": "Central Market"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phnom Penh",
+    "country": "Cambodia",
+    "area": "Riverfront"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Siem Reap",
+    "country": "Cambodia",
+    "area": "Siem Reap City"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Siem Reap",
+    "country": "Cambodia",
+    "area": "Angkor Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phuket",
+    "country": "Thailand",
+    "area": "Patong Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phuket",
+    "country": "Thailand",
+    "area": "Kata Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phuket",
+    "country": "Thailand",
+    "area": "Karon Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phuket",
+    "country": "Thailand",
+    "area": "Old Phuket"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Phuket",
+    "country": "Thailand",
+    "area": "Kamala Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "Krabi Town"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "Railay Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "Ao Nang Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "Emerald Pool"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "Ao Phra Nang"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Mai",
+    "country": "Thailand",
+    "area": "Chiang Mai Old City"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Mai",
+    "country": "Thailand",
+    "area": "Chiang Mai Sunday Market"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Mai",
+    "country": "Thailand",
+    "area": "Chiang Mai University Area"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Mai",
+    "country": "Thailand",
+    "area": "Chiang Mai Night Bazaar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Mai",
+    "country": "Thailand",
+    "area": "Nimmanhaemin"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Bur Dubai"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Downtown Dubai"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Dubai Marina"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Palm Jumeirah"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Jumeirah"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Dubai",
+    "country": "UAE",
+    "area": "Sheikh Zayed Road"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Abu Dhabi",
+    "country": "UAE",
+    "area": "Abu Dhabi Corniche"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Abu Dhabi",
+    "country": "UAE",
+    "area": "Al Manara"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Doha",
+    "country": "Qatar",
+    "area": "Old Town Doha"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Doha",
+    "country": "Qatar",
+    "area": "West Bay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Doha",
+    "country": "Qatar",
+    "area": "Souq Waqif"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tel Aviv",
+    "country": "Israel",
+    "area": "Tel Aviv Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tel Aviv",
+    "country": "Israel",
+    "area": "Florentin"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Tel Aviv",
+    "country": "Israel",
+    "area": "Rabin Square"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jerusalem",
+    "country": "Israel",
+    "area": "Old City"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jerusalem",
+    "country": "Israel",
+    "area": "West Jerusalem"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jerusalem",
+    "country": "Israel",
+    "area": "Mount of Olives"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cairo",
+    "country": "Egypt",
+    "area": "Khan el-Khalili"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cairo",
+    "country": "Egypt",
+    "area": "Nile Corniche"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cairo",
+    "country": "Egypt",
+    "area": "Downtown Cairo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cairo",
+    "country": "Egypt",
+    "area": "Giza Plateau"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cairo",
+    "country": "Egypt",
+    "area": "Islamic Cairo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Marrakech",
+    "country": "Morocco",
+    "area": "Medina"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Marrakech",
+    "country": "Morocco",
+    "area": "Jemaa el-Fnaa"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Marrakech",
+    "country": "Morocco",
+    "area": "Gueliz"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Marrakech",
+    "country": "Morocco",
+    "area": "Palmeraie"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Marrakech",
+    "country": "Morocco",
+    "area": "Kasbah"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Miami",
+    "country": "USA",
+    "area": "South Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Miami",
+    "country": "USA",
+    "area": "Downtown Miami"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Miami",
+    "country": "USA",
+    "area": "Wynwood"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Miami",
+    "country": "USA",
+    "area": "Art Deco District"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Miami",
+    "country": "USA",
+    "area": "Coral Gables"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Midtown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Times Square"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Central Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Upper East Side"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Greenwich Village"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "SoHo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Manhattan",
+    "country": "New York",
+    "area": "Lower East Side"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Brooklyn",
+    "country": "New York",
+    "area": "Brooklyn Heights"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Brooklyn",
+    "country": "New York",
+    "area": "Williamsburg"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Santa Monica"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Griffith Observatory"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Downtown Los Angeles"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Hollywood"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Venice Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Los Angeles",
+    "country": "USA",
+    "area": "Sunset Boulevard"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Financial District"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Chinatown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Mission District"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Haight-Ashbury"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Golden Gate Bridge"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "San Francisco",
+    "country": "USA",
+    "area": "Nob Hill"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Las Vegas",
+    "country": "USA",
+    "area": "Fremont Street"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Las Vegas",
+    "country": "USA",
+    "area": "The Strip"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Las Vegas",
+    "country": "USA",
+    "area": "Bellagio Area"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Boston",
+    "country": "USA",
+    "area": "Downtown Boston"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Boston",
+    "country": "USA",
+    "area": "Beacon Hill"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Boston",
+    "country": "USA",
+    "area": "Back Bay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cambridge",
+    "country": "USA",
+    "area": "Harvard Square"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chicago",
+    "country": "USA",
+    "area": "Downtown Chicago"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chicago",
+    "country": "USA",
+    "area": "Millennium Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chicago",
+    "country": "USA",
+    "area": "Lincoln Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chicago",
+    "country": "USA",
+    "area": "Bucktown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seattle",
+    "country": "USA",
+    "area": "Pike Place Market"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seattle",
+    "country": "USA",
+    "area": "Capitol Hill"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seattle",
+    "country": "USA",
+    "area": "Belltown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Austin",
+    "country": "USA",
+    "area": "6th Street"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Austin",
+    "country": "USA",
+    "area": "Lady Bird Lake"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Denver",
+    "country": "USA",
+    "area": "Downtown Denver"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Denver",
+    "country": "USA",
+    "area": "LoDo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Denver",
+    "country": "USA",
+    "area": "Cherry Creek"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Vancouver",
+    "country": "Canada",
+    "area": "Downtown Vancouver"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Vancouver",
+    "country": "Canada",
+    "area": "Gastown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Vancouver",
+    "country": "Canada",
+    "area": "Stanley Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Vancouver",
+    "country": "Canada",
+    "area": "Granville Island"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Toronto",
+    "country": "Canada",
+    "area": "Downtown Toronto"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Toronto",
+    "country": "Canada",
+    "area": "Entertainment District"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Toronto",
+    "country": "Canada",
+    "area": "St. Lawrence Neighborhood"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Toronto",
+    "country": "Canada",
+    "area": "Distillery District"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Toronto",
+    "country": "Canada",
+    "area": "Beacon Hill Park"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Montreal",
+    "country": "Canada",
+    "area": "Old Montreal"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Montreal",
+    "country": "Canada",
+    "area": "Downtown Montreal"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Montreal",
+    "country": "Canada",
+    "area": "Gay Village"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "area": "Condo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "area": "Roma"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "area": "Polanco"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "area": "Coyoacan"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "area": "Zona Rosa"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cancun",
+    "country": "Mexico",
+    "area": "Cancun Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cancun",
+    "country": "Mexico",
+    "area": "Cancun Downtown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Playa del Carmen",
+    "country": "Mexico",
+    "area": "Playa del Carmen Downtown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "area": "Ipanema"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "area": "Copacabana"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "area": "Leblon"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "area": "Christ the Redeemer"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "area": "Lapa"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sao Paulo",
+    "country": "Brazil",
+    "area": "Downtown Sao Paulo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sao Paulo",
+    "country": "Brazil",
+    "area": "Vila Madalena"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sao Paulo",
+    "country": "Brazil",
+    "area": "Brooklin"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "area": "Puerto Madero"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "area": "La Boca"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "area": "San Telmo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "area": "Palermo"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "area": "Recoleta"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Lima",
+    "country": "Peru",
+    "area": "Downtown Lima"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Lima",
+    "country": "Peru",
+    "area": "Barranco"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Lima",
+    "country": "Peru",
+    "area": "Miraflores"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cusco",
+    "country": "Peru",
+    "area": "Plaza Mayor"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cusco",
+    "country": "Peru",
+    "area": "San Blas"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Santiago",
+    "country": "Chile",
+    "area": "Lastarria"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Santiago",
+    "country": "Chile",
+    "area": "Las Condes"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Santiago",
+    "country": "Chile",
+    "area": "Providencia"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Johannesburg",
+    "country": "South Africa",
+    "area": "Sandton"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Johannesburg",
+    "country": "South Africa",
+    "area": "Rosebank"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "V&A Waterfront"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "Camps Bay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "Constantia"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "Table Mountain"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "Clifton Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Cape Town",
+    "country": "South Africa",
+    "area": "Westlake"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nairobi",
+    "country": "Kenya",
+    "area": "Westlands"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nairobi",
+    "country": "Kenya",
+    "area": "Karen"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nairobi",
+    "country": "Kenya",
+    "area": "Langata"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Accra",
+    "country": "Ghana",
+    "area": "Osu"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Accra",
+    "country": "Ghana",
+    "area": "Labadi Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Accra",
+    "country": "Ghana",
+    "area": "Circular Road"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sydney",
+    "country": "Australia",
+    "area": "Darling Harbour"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sydney",
+    "country": "Australia",
+    "area": "The Rocks"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sydney",
+    "country": "Australia",
+    "area": "Bondi Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sydney",
+    "country": "Australia",
+    "area": "Double Bay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sydney",
+    "country": "Australia",
+    "area": "Manly Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Melbourne",
+    "country": "Australia",
+    "area": "Downtown Melbourne"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Melbourne",
+    "country": "Australia",
+    "area": "South Melbourne"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Melbourne",
+    "country": "Australia",
+    "area": "South Yarra"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Melbourne",
+    "country": "Australia",
+    "area": "St. Kilda Beach"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Brisbane",
+    "country": "Australia",
+    "area": "Brisbane City Center"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Brisbane",
+    "country": "Australia",
+    "area": "South Bank"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Brisbane",
+    "country": "Australia",
+    "area": "Fortitude Valley"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Perth",
+    "country": "Australia",
+    "area": "Taman Negara"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Perth",
+    "country": "Australia",
+    "area": "Downtown Perth"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Perth",
+    "country": "Australia",
+    "area": "Fremantle"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "area": "Downtown Auckland"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "area": "Parnell"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "area": "Mission Bay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "area": "Devonport"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "area": "Downtown Wellington"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "area": "Lambton Quay"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "area": "Cuba Street"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Fiji",
+    "country": "Fiji",
+    "area": "Nadi"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Fiji",
+    "country": "Fiji",
+    "area": "Denarau"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Seminyak"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Ubud"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Sanur"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Canggu"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Kuta"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Denpasar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Legian"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "Jimbaran"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jakarta",
+    "country": "Indonesia",
+    "area": "Senayan"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jakarta",
+    "country": "Indonesia",
+    "area": "Menteng"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Jakarta",
+    "country": "Indonesia",
+    "area": "South Jakarta"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "Bukit Bintang"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "KLCC"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "Ampang"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "Chow Kit"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "Petaling Jaya"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "area": "Shah Alam"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Penang",
+    "country": "Malaysia",
+    "area": "Georgetown"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Penang",
+    "country": "Malaysia",
+    "area": "Batu Ferringhi"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "area": "Tiong Bahru"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "area": "Tanjong Pagar"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Penang",
+    "country": "Malaysia",
+    "area": "75"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bandar Seri Begawan",
+    "country": "Brunei",
+    "area": "85"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "area": "60"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "area": "25"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Pattaya",
+    "country": "Thailand",
+    "area": "80"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hua Hin",
+    "country": "Thailand",
+    "area": "50"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hua Hin",
+    "country": "Thailand",
+    "area": "15"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "95"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Krabi",
+    "country": "Thailand",
+    "area": "18"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Langkawi",
+    "country": "Malaysia",
+    "area": "140"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ipoh",
+    "country": "Malaysia",
+    "area": "60"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Georgetown",
+    "country": "Malaysia",
+    "area": "70"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Melaka",
+    "country": "Malaysia",
+    "area": "65"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sandakan",
+    "country": "Malaysia",
+    "area": "55"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kota Kinabalu",
+    "country": "Malaysia",
+    "area": "90"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Lombok",
+    "country": "Indonesia",
+    "area": "75"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ubud",
+    "country": "Indonesia",
+    "area": "85"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Seminyak",
+    "country": "Indonesia",
+    "area": "140"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Yogyakarta",
+    "country": "Indonesia",
+    "area": "50"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bandung",
+    "country": "Indonesia",
+    "area": "60"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Surabaya",
+    "country": "Indonesia",
+    "area": "70"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Bali",
+    "country": "Indonesia",
+    "area": "95"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chiang Rai",
+    "country": "Thailand",
+    "area": "65"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mae Hong Son",
+    "country": "Thailand",
+    "area": "55"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sukhothai",
+    "country": "Thailand",
+    "area": "50"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Ayutthaya",
+    "country": "Thailand",
+    "area": "45"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Hua Rai",
+    "country": "Thailand",
+    "area": "70"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Udon Thani",
+    "country": "Thailand",
+    "area": "45"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nakhon Ratchasima",
+    "country": "Thailand",
+    "area": "40"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Khon Kaen",
+    "country": "Thailand",
+    "area": "50"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Yasothon",
+    "country": "Thailand",
+    "area": "25"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Surin",
+    "country": "Thailand",
+    "area": "60"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Si Sa Ket",
+    "country": "Thailand",
+    "area": "30"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Buriram",
+    "country": "Thailand",
+    "area": "35"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Chaiyaphum",
+    "country": "Thailand",
+    "area": "55"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nong Bua Lamphu",
+    "country": "Thailand",
+    "area": "28"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Maha Sarakham",
+    "country": "Thailand",
+    "area": "32"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Amnat Charoen",
+    "country": "Thailand",
+    "area": "25"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Kalasin",
+    "country": "Thailand",
+    "area": "30"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Sakon Nakhon",
+    "country": "Thailand",
+    "area": "35"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Nakhon Phanom",
+    "country": "Thailand",
+    "area": "40"
+  },
+  {
+    "id": "",
+    "name": "",
+    "city": "Mukdahan",
+    "country": "Thailand",
+    "area": "38"
+  }
+]

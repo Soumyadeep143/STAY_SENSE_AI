@@ -1,0 +1,23 @@
+{
+    "name": "stay-sense-ai-frontend",
+    "private": true,
+    "version": "0.0.1",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "@googlemaps/js-api-loader": "^1.16.2",
+        "axios": "^1.6.0",
+        "react-select": "^5.7.0",
+        "react-multi-select-component": "^4.0.0"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^4.3.1",
+        "vite": "^5.4.0"
+    }
+}
