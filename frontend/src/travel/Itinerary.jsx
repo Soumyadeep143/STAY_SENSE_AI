@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {Icon} from './icons';
-import {price,stayKey} from './places';
+import {price} from './places';
 
 export default function Itinerary({items,onChange,onExplore}) {
   const [day,setDay]=useState(1);
@@ -27,4 +27,3 @@ export default function Itinerary({items,onChange,onExplore}) {
   </section>;
 }
 
-export function itemForStay(stay) {return {id:stayKey(stay),day:1,label:stay.hotel_name,stay:{hotel_name:stay.hotel_name, area:stay.area, city:stay.city, country:stay.country, price_usd:stay.price_usd}};}

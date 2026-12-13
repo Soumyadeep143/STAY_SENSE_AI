@@ -15,6 +15,7 @@ def test_catalog_is_real_and_filters_prices():
     assert 'Bangkok' in cities and 'Kyoto' in cities
     data = client.post('/api/v1/travel/search/advanced', json={'city':'Bangkok','max_price':30}).json()
     assert data['hotels']
+    assert 'area_safety' not in data['hotels'][0] and 'review_summary' not in data['hotels'][0]
     assert all(r['city'] == 'Bangkok' and float(r['price_usd']) <= 30 for r in data['hotels'])
 
 

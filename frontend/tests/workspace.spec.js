@@ -95,9 +95,9 @@ test('pending/error/retry and real interactive map controls',async({page})=>{
   await expect(map).toBeVisible();
   const tiles=map.locator('.leaflet-tile-loaded');
   await expect.poll(()=>tiles.count(),{timeout:15_000}).toBeGreaterThan(0);
-  const before=await tiles.first().getAttribute('src');
+  const before=(await tiles.first().getAttribute('src')).split('/').at(-3);
   await map.getByRole('button',{name:'Zoom in'}).click();
-  await expect.poll(()=>map.locator('img.leaflet-tile').last().getAttribute('src')).not.toBe(before);
+  await expect.poll(async()=>{const urls=await tiles.evaluateAll(imgs=>imgs.map(img=>img.src)); return urls.some(url=>Number(url.split('/').at(-3))===Number(before)+1);},{timeout:15_000}).toBe(true);
   await map.getByRole('button',{name:'Bangkok city reference point'}).click();
   await expect(map.getByText('Bangkok, Thailand (city reference point)')).toBeVisible();
   if(folder)await page.screenshot({path:`${folder}/staysense-map-1366.png`,animations:'disabled'});

@@ -15,14 +15,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
 from app.api.v1.gemini_endpoints import router as existing_catalog
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+PUBLIC_STAY_FIELDS = ('hotel_name', 'city', 'country', 'area', 'price_usd', 'rating', 'room_type', 'amenities', 'english_friendly', 'family_friendly')
 allowed = {
     ('GET', '/api/v1/travel/locations/cities'),
     ('GET', '/api/v1/travel/locations/areas'),
     ('POST', '/api/v1/travel/search/advanced'),
 }
 for route in existing_catalog.routes:
-    if any((method, '/api/v1' + route.path) in allowed for method in route.methods):
+    if any((method, '/api/v1' + route.path) in allowed and method != 'POST' for method in route.methods):
         catalog.add_api_route('/api/v1' + route.path, route.endpoint, methods=list(route.methods))
+
+from app.api.v1.gemini_endpoints import AdvancedSearchRequest, advanced_search
+
+@catalog.post('/api/v1/travel/search/advanced')
+async def public_search(request: AdvancedSearchRequest):
+    if any(value and len(value) > 100 for value in (request.city, request.country, request.area, request.room_type)):
+        return JSONResponse({'status':'error','message':'Invalid catalog filters.'},status_code=422)
+    result = await advanced_search(request)
+    return {
+        'status': result['status'],
+        'total_results': result.get('total_results',0),
+        'hotels': [{key: stay.get(key) for key in PUBLIC_STAY_FIELDS} for stay in result.get('hotels',[])],
+    }
 
 @catalog.exception_handler(RequestValidationError)
 async def validation_error(_request, _error):

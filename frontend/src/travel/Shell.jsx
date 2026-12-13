@@ -51,7 +51,7 @@ export default function Shell() {
   const links=[{hash:'#explore',name:'Explore',icon:'compass',current:['explore','destination'].includes(route.name)},{hash:'#history',name:'Recent searches',icon:'history',current:route.name==='history'},{hash:'#itinerary',name:'My itinerary',icon:'calendar',current:route.name==='itinerary'}];
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content').focus();}}>Skip to content</a>
-    <header className="site-header"><div className="layout masthead"><a href="#explore" className="brand" aria-label="StaySense home"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
+    <header className="site-header"><div className="layout masthead"><a href="#explore" className="brand"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
       <button className="icon-button mobile-menu" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><Icon name={open?'close':'menu'}/></button>
       <nav id="main-navigation" className={`main-nav${open?' is-open':''}`} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);document.querySelector('.mobile-menu').focus();}}}>{links.map(link=><a key={link.hash} href={link.hash} className={link.hash==='#itinerary'?'trip-nav':''} onClick={()=>setOpen(false)} aria-current={link.current?'page':undefined}><Icon name={link.icon} size={17}/>{link.name}{link.hash==='#itinerary'&&items.length>0&&<span className="plan-count">{items.length}</span>}</a>)}</nav>
     </div></header>
