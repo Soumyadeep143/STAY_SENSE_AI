@@ -1,10 +1,22 @@
 import {expect,test} from '@playwright/test';
-const sizes=[[360,800],[390,844],[430,932],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080],[2560,1440]];
+const sizes=[[320,568],[360,800],[375,812],[390,844],[430,932],[600,960],[768,1024],[1024,768],[1280,800],[1366,768],[1440,900],[1920,1080],[2560,1440]];
 const folder=process.env.STAYSENSE_SCREENSHOTS;
-async function noOverflow(page){expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));}
+async function noOverflow(page){
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
+  const bad=await page.locator('main :is(a,button,input,select,summary), header :is(a,button)').evaluateAll(nodes=>nodes.filter(n=>{
+    const box=n.getBoundingClientRect();
+    return box.width>0 && box.height>0 && (box.left < -1 || box.right > innerWidth+1);
+  }).map(n=>n.getAttribute('aria-label') || n.textContent || n.id));
+  expect(bad).toEqual([]);
+}
+
 for(const [width,height] of sizes){
   test(`${width}×${height}: explore, result and itinerary`,async({page})=>{
-    const failures=[];page.on('pageerror',e=>failures.push(e.message));
+    const failures=[];
+    page.on('pageerror',e=>failures.push(e.message));
+    page.on('console',e=>{if(e.type()==='error')failures.push(e.text());});
+    page.on('requestfailed',r=>{if(r.failure().errorText!=='net::ERR_ABORTED')failures.push(r.url());});
+    page.on('response',r=>{if(r.status()>=400)failures.push(`${r.status()} ${r.url()}`);});
     await page.setViewportSize({width,height});
     await page.goto('/');
     await expect(page.getByRole('heading',{name:'Find your kind of stay.'})).toBeVisible();
@@ -12,7 +24,9 @@ for(const [width,height] of sizes){
     await expect.poll(()=>page.locator('.hero-photo img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
     await noOverflow(page);
     if(folder)await page.screenshot({path:`${folder}/staysense-explore-${width}.png`,animations:'disabled'});
+    const searchResponse=page.waitForResponse(r=>/\/api\/v1\/travel\/search\/advanced|\/catalog\/stays\.json/.test(r.url()));
     await page.getByRole('button',{name:'Explore Bangkok'}).click();
+    expect((await searchResponse).status()).toEqual(200);
     await expect(page.getByRole('heading',{name:'Bangkok',exact:true})).toBeFocused();
     await expect(page.getByRole('heading',{name:/\d+ stays found/})).toBeVisible({timeout:30_000});
     await noOverflow(page);
@@ -103,4 +117,34 @@ test('pending/error/retry and real interactive map controls',async({page})=>{
   if(folder)await page.screenshot({path:`${folder}/staysense-map-1366.png`,animations:'disabled'});
   await page.getByRole('button',{name:'Hide map'}).click();
   await expect(map).toHaveCount(0);
+});
+
+
+test('touch at 320px, neighborhood retry and blocked map tile fallback', async({browser})=>{
+  const context=await browser.newContext({viewport:{width:320,height:568},isMobile:true,hasTouch:true});
+  const page=await context.newPage();
+  await page.goto(process.env.STAYSENSE_TEST_URL || 'http://127.0.0.1:4180');
+  await page.getByRole('button',{name:'Open navigation'}).tap();
+  await expect(page.getByRole('link',{name:'My itinerary'})).toBeVisible();
+  await page.getByRole('button',{name:'Close navigation'}).tap();
+  await page.route('**/api/v1/travel/locations/areas?*', r=>r.fulfill({status:503}));
+  await page.getByRole('button',{name:'Explore Bangkok'}).tap();
+  await expect(page.getByRole('heading',{name:/\d+ stays found/})).toBeVisible({timeout:30_000});
+  await page.getByText('Search filters',{exact:true}).tap();
+  if(!process.env.VITE_CATALOG_SNAPSHOT){
+    await expect(page.getByText('Neighborhoods are unavailable.')).toBeVisible();
+    await page.unroute('**/api/v1/travel/locations/areas?*');
+    await page.getByRole('button',{name:'Retry neighborhoods'}).tap();
+  }
+  await expect(page.getByLabel('Neighborhood')).toBeEnabled();
+  await page.getByLabel('Neighborhood').selectOption({label:'Sukhumvit'});
+  await page.getByRole('button',{name:'Apply filters'}).tap();
+  await expect(page.getByRole('heading',{name:'1 stay found'})).toBeVisible();
+  await page.route('https://tile.openstreetmap.org/**', r=>r.abort());
+  await page.getByRole('button',{name:'Show interactive map'}).tap();
+  await expect(page.getByText('Map tiles couldn’t load. Use the city map link below.')).toBeVisible({timeout:12_000});
+  await expect(page.getByRole('link',{name:/Open city map/})).toHaveAttribute('href',/https:\/\/www.openstreetmap.org/);
+  await noOverflow(page);
+  if(folder)await page.screenshot({path:`${folder}/staysense-tile-fallback-320.png`,animations:'disabled'});
+  await context.close();
 });

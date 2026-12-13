@@ -8,12 +8,15 @@ function Filters({onApply,filters,destination}) {
   const [draft,setDraft] = useState(filters);
   useEffect(()=>setDraft(filters),[filters]);
   const [areas,setAreas] = useState([]);
+  const [areasState,setAreasState] = useState('loading');
+  const [areasRetry,setAreasRetry] = useState(0);
   const [error,setError] = useState('');
   useEffect(()=>{
     const ctrl = new AbortController();
-    getAreas(destination.country,destination.city,ctrl.signal).then(r=>setAreas(r.areas || [])).catch(()=>{});
+    setAreasState('loading');
+    getAreas(destination.country,destination.city,ctrl.signal).then(r=>{setAreas(r.areas);setAreasState('ready');}).catch(e=>{if(e.name!=='AbortError')setAreasState('error');});
     return ()=>ctrl.abort();
-  },[destination]);
+  },[destination,areasRetry]);
   const field=(key,event)=>{setDraft(prev=>({...prev,[key]:event.target.type==='checkbox' ? event.target.checked : event.target.value}));setError('');};
   function submit(event) {
     event.preventDefault();
@@ -23,8 +26,10 @@ function Filters({onApply,filters,destination}) {
   return <details className="filter-panel" open={matchMedia("(min-width: 660px)").matches ? true : undefined}>
     <summary><Icon name="sliders" size={18}/> Search filters</summary>
     <form onSubmit={submit} className="filters">
-      <label>Neighborhood<select value={draft.area || ''} onChange={e=>field('area',e)}><option value="">All neighborhoods</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
-      <div className="price-fields"><label>Min. USD<input type="number" min="0" step="1" value={draft.minPrice} onChange={e=>field('minPrice',e)}/></label><label>Max. USD<input type="number" min="0" step="1" value={draft.maxPrice} onChange={e=>field('maxPrice',e)}/></label></div>
+      <label>Neighborhood<select disabled={areasState!=='ready'} value={draft.area || ''} onChange={e=>field('area',e)}><option value="">All neighborhoods</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
+      {areasState==='loading'&&<p className="help-copy" role="status">Loading neighborhoods…</p>}
+      {areasState==='error'&&<p className="help-copy" role="status">Neighborhoods are unavailable. <button type="button" className="text-button" onClick={()=>setAreasRetry(n=>n+1)}>Retry neighborhoods</button></p>}
+      <div className="price-fields"><label>Min. USD<input type="number" min={0} step={1} value={draft.minPrice} onChange={e=>field('minPrice',e)}/></label><label>Max. USD<input type="number" min={0} step={1} value={draft.maxPrice} onChange={e=>field('maxPrice',e)}/></label></div>
       <label>Minimum sample rating<select value={draft.rating} onChange={e=>field('rating',e)}><option value="">Any rating</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option></select></label>
       <label>Stay type<select value={draft.roomType} onChange={e=>field('roomType',e)}><option value="">All types</option><option value="budget">Budget</option><option value="mid-range">Mid-range</option><option value="luxury">Luxury</option><option value="ultra-luxury">Ultra-luxury</option></select></label>
       <label className="tick"><input type="checkbox" checked={draft.english} onChange={e=>field('english',e)}/> English-friendly flag</label>
@@ -47,7 +52,7 @@ function Comparison({rows}) {
 }
 export default function Workspace({destination,onSave,saved}) {
   const [filters,setFilters]=useState(defaultFilters);
-  const [result,setResult]=useState({status:'loading'});
+  const [result,setResult]=useState(/** @type {{status:string,hotels?:any[],total?:number,message?:string}} */ ({status:'loading'}));
   const [attempt,setAttempt]=useState(0);
   const [compared,setCompared]=useState([]);
   const [map,setMap]=useState(false);
@@ -60,7 +65,7 @@ export default function Workspace({destination,onSave,saved}) {
   },[destination,filters,attempt]);
   const place=featured.find(p=>p.city===destination.city);
   return <section className="workspace layout" aria-labelledby="workspace-heading">
-    <header className="workspace-top"><p className="eyebrow"><i/> DESTINATION WORKSPACE</p><h1 id="workspace-heading" tabIndex="-1">{destination.city}</h1><p>Compare example stays, check the neighborhood, and save options to your trip.</p></header>
+    <header className="workspace-top"><p className="eyebrow"><i/> DESTINATION WORKSPACE</p><h1 id="workspace-heading" tabIndex={-1}>{destination.city}</h1><p>Compare example stays, check the neighborhood, and save options to your trip.</p></header>
     <div className="workspace-grid">
       <aside className="workspace-sidebar"><Filters destination={destination} filters={filters} onApply={next=>{setFilters(next);setAttempt(n=>n+1);}}/>
       <section className="map-card" aria-labelledby="map-title"><h2 id="map-title"><Icon name="map" size={20}/> Map & location</h2><p>{place?'Explore the city on an interactive map. The pin shows its center, not a hotel.':'This destination has no curated city pin. Look it up on OpenStreetMap.'}</p>

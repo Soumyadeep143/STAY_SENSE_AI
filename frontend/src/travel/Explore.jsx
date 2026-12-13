@@ -15,7 +15,7 @@ export default function Explore({onSearch,onHistory}) {
   const [status,setStatus] = useState('idle');
   const [error,setError] = useState('');
   const [retry,setRetry] = useState(0);
-  const input = useRef();
+  const input = useRef(/** @type {HTMLInputElement|null} */ (null));
   useEffect(()=>{
     const ctrl = new AbortController();
     setStatus('pending');
@@ -26,17 +26,17 @@ export default function Explore({onSearch,onHistory}) {
   const submit = (event) => {
     event.preventDefault();
     const match = options.find(x=>x.toLowerCase()===city.trim().toLowerCase());
-    if (!match) {setError(city.trim() ? 'Choose a city from the destination list.' : 'Enter a destination to search.'); input.current.focus(); return;}
+    if (!match) {setError(city.trim() ? 'Choose a city from the destination list.' : 'Enter a destination to search.'); input.current?.focus(); return;}
     onSearch(featured.find(p=>p.city===match) || {city:match,country:''});
   };
   return <>
     <section className="hero layout" aria-labelledby="hero-title">
       <div className="hero-content">
         <p className="eyebrow"><i/> THE TRAVEL INTELLIGENCE WORKSPACE</p>
-        <h1 id="hero-title" tabIndex="-1">Find your<br className="hero-break"/> <em>kind of stay.</em></h1>
+        <h1 id="hero-title" tabIndex={-1}>Find your<br className="hero-break"/> <em>kind of stay.</em></h1>
         <p className="hero-copy">Explore neighborhoods, compare stays, and put together a trip plan before you book.</p>
         <form className="search-box" onSubmit={submit} noValidate>
-          <div className="search-field"><Icon name="pin" size={23}/><div><label htmlFor="city-input">DESTINATION</label><input type="text" list="catalog-cities" id="city-input" maxLength="100" ref={input} value={city} onChange={event=>{setCity(event.target.value);setError('');}} placeholder="Try Bangkok or Kyoto" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? 'search-error' : undefined}/><datalist id="catalog-cities">{options.map(x=><option key={x} value={x}/>)}</datalist></div></div>
+          <div className="search-field"><Icon name="pin" size={23}/><div><label htmlFor="city-input">DESTINATION</label><input type="text" list="catalog-cities" id="city-input" maxLength={100} ref={input} value={city} onChange={event=>{setCity(event.target.value);setError('');}} placeholder="Try Bangkok or Kyoto" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? 'search-error' : undefined}/><datalist id="catalog-cities">{options.map(x=><option key={x} value={x}/>)}</datalist></div></div>
           <button className="button primary" type="submit"><Icon name="search" size={18}/> Find stays</button>
         </form>
         {error && <p className="field-error" role="alert" id="search-error">{error}</p>}

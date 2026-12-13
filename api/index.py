@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, urlencode
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
+from pydantic import ConfigDict, Field, model_validator
 from fastapi.exceptions import RequestValidationError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
@@ -18,6 +19,28 @@ from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 PUBLIC_STAY_FIELDS = ('hotel_name', 'city', 'country', 'area', 'price_usd', 'rating', 'room_type', 'amenities', 'english_friendly', 'family_friendly')
+
+
+class PublicSearch(AdvancedSearchRequest):
+    model_config = ConfigDict(allow_inf_nan=False, extra='forbid')
+    city: str = Field(min_length=1, max_length=100)
+    country: str | None = Field(default=None, max_length=100)
+    area: str | None = Field(default=None, max_length=100)
+    room_type: str | None = Field(default=None, max_length=30)
+    min_price: float | None = Field(default=None, ge=0, le=100_000)
+    max_price: float | None = Field(default=None, ge=0, le=100_000)
+    min_rating: float | None = Field(default=None, ge=0, le=10)
+    search_terms: None = None
+    solo_female_safe: None = None
+
+    @model_validator(mode='after')
+    def coherent_filters(self):
+        self.city = self.city.strip()
+        if not self.city or (self.min_price is not None and self.max_price is not None and self.min_price > self.max_price):
+            raise ValueError('Invalid catalog filters.')
+        return self
+
+
 def numeric(value):
     try:
         converted = float(value)
@@ -45,17 +68,16 @@ async def public_areas(city: str = Query(min_length=1,max_length=100), country: 
     return {'status':'success', 'areas':areas, 'count':len(areas)}
 
 @catalog.post('/api/v1/travel/search/advanced')
-async def public_search(request: AdvancedSearchRequest):
+async def public_search(request: PublicSearch):
     # A city-scoped catalog page has fewer rows than the existing handler cap.
     # Drop incomplete legacy rows instead of inferring which fields shifted.
-    if not request.city or any(value and len(value) > 100 for value in (request.city, request.country, request.area, request.room_type)):
-        return JSONResponse({'status':'error','message':'Invalid catalog filters.'},status_code=422)
     result = await advanced_search(request)
     hotels = []
     for stay in result.get('hotels', []):
         if not valid_stay(stay):
             continue
-        if request.min_rating is not None and numeric(stay.get('rating')) < request.min_rating:
+        nightly, rating = numeric(stay.get('price_usd')), numeric(stay.get('rating'))
+        if (request.min_rating is not None and rating < request.min_rating) or (request.min_price is not None and nightly < request.min_price) or (request.max_price is not None and nightly > request.max_price):
             continue
         hotels.append({key: stay.get(key) for key in PUBLIC_STAY_FIELDS})
     return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels}

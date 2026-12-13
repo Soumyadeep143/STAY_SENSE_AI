@@ -1,0 +1,19 @@
+# StaySense API inventory
+
+Production origin: https://staysense-ai-wheat.vercel.app. Requests on that origin are same-origin, no stored secret or user identity required. Catalog data originates in the repo's example CSV, not a current external inventory provider.
+
+| Feature | Required API | Method | Endpoint/provider | Backend implementation | Frontend integration | Status |
+|---|---|---|---|---|---|---|
+| Catalog readiness | Yes | GET | `/api/v1/travel/health` | Public ASGI adapter | Deployment smoke check, not a decorative UI metric | PASS |
+| City options | Yes | GET | `/api/v1/travel/locations/cities` | Calls `get_cities` and filters invalid rows | Destination datalist | PASS |
+| Neighborhood options | Yes | GET | `/api/v1/travel/locations/areas?city=…&country=…` | Calls `get_areas`, validates query scope and removes malformed areas | Filter sidebar | PASS |
+| Filtered hotel samples | Yes | POST | `/api/v1/travel/search/advanced` | Calls existing `advanced_search`, validates scope, projects safe fields and filters malformed records | Destination result list | PASS |
+| Compare selected samples | No | Local | In-memory results | No request required | Comparison cards use returned rows | PASS |
+| Itinerary and recent searches | No | Local | `localStorage` | No mutable server endpoint | User edits and reload persistence | PASS |
+| Interactive city map | Yes | GET | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | Public OSM raster tiles, no proxy or key | Leaflet map only upon open; attribution and external alternative | PASS for load, zoom and popup; failure case in expanded verification |
+| Hotel-level coordinates | No provider currently | None | N/A | Source CSV does not contain coordinates | Neighborhood map search only; never invented pins | NOT APPLICABLE |
+| Booking or live inventory | Would need provider | None | None used | No calendar, quote, reservation, or booking APIs | Clearly not offered | NOT APPLICABLE |
+| Agentic/Gemini recommendations | Yes for original AI workflow | POST | Legacy `/api/v1/agents/*`, no public adapter routing | Requires working tool integrations and server-only Gemini key | No placeholder AI control on public catalog | BLOCKED |
+| Vector retrieval | Yes for original RAG workflow | Internal | FAISS + embedding model | Legacy missing class and unreadable index | Not represented as live | FAIL |
+
+The public fetch client uses a 30-second timeout, cancels outgoing search requests on route/filter changes, handles non-2xx responses, and retries only when requested by the user. Search has a loading skeleton, explicit error, and clear-filters action on empty results. The server applies typed query/body checks and returns only catalog fields. The next regression pass checks invalid filters, server errors, failed neighborhood requests and external tile fallback. No sessions or public state changes are present. No provider is silently substituted for a failed production search.

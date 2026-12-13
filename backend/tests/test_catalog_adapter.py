@@ -40,3 +40,12 @@ def test_incomplete_rows_and_rating_filter_do_not_return_malformed_data():
     filtered = client.post('/api/v1/travel/search/advanced', json={'city':'Bangkok','min_rating':8}).json()
     assert filtered['total_results'] == 1
     assert all(float(r['rating']) >= 8 for r in filtered['hotels'])
+
+
+def test_public_rate_inputs_are_bounded_and_zero_max_is_not_ignored():
+    address = '/api/v1/travel/search/advanced'
+    for invalid in ({'city':'Bangkok','max_price':-1},{'city':'Bangkok','min_price':80,'max_price':20},{'city':'  '},{'city':'Bangkok','min_rating':11},{'city':'Bangkok','unknown':True}):
+        response = client.post(address,json=invalid)
+        assert response.status_code == 422 and response.json()['message'] == 'Invalid catalog filters.'
+    result = client.post(address,json={'city':'Bangkok','max_price':0}).json()
+    assert result == {'status':'no_results','total_results':0,'hotels':[]}

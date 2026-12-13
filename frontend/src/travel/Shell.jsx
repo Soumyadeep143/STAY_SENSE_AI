@@ -5,6 +5,7 @@ import {featured,stayKey} from './places';
 const Workspace=lazy(()=>import('./Workspace'));
 const Itinerary=lazy(()=>import('./Itinerary'));
 
+/** @returns {[any[], (value: any[]) => boolean]} */
 function useStored(key) {
   const [items,setItems]=useState(()=>{try{const value=JSON.parse(localStorage.getItem(key) || '[]');return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'):[];}catch{return [];}});
   const save = (value)=>{setItems(value);try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
@@ -18,7 +19,7 @@ class PanelBoundary extends Component {
 const readRoute=()=>{
   const [name,encoded]=window.location.hash.slice(1).split('/');
   if(name==='itinerary' || name==='history')return {name};
-  if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{}}
+  if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}
   return {name:'explore'};
 };
 export default function Shell() {
@@ -29,7 +30,7 @@ export default function Shell() {
   const [history,setHistory]=useStored('staysense-history-v1');
   useEffect(()=>{const handler=()=>{setRoute(readRoute());setOpen(false);};window.addEventListener('hashchange',handler);return ()=>window.removeEventListener('hashchange',handler);},[]);
   useEffect(()=>{if(!window.location.hash)return;
-    const focus=()=>{const heading=document.querySelector('main h1');if(!heading)return false;heading.focus({preventScroll:true});window.scrollTo(0,0);return true;};
+    const focus=()=>{const heading=document.querySelector('main h1');if(!(heading instanceof HTMLElement))return false;heading.focus({preventScroll:true});window.scrollTo(0,0);return true;};
     if(focus())return;
     const observer=new MutationObserver(()=>{if(focus())observer.disconnect();});
     observer.observe(document.getElementById('content'),{childList:true,subtree:true});
@@ -53,13 +54,13 @@ export default function Shell() {
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content').focus();}}>Skip to content</a>
     <header className="site-header"><div className="layout masthead"><a href="#explore" className="brand"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
       <button className="icon-button mobile-menu" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><Icon name={open?'close':'menu'}/></button>
-      <nav id="main-navigation" className={`main-nav${open?' is-open':''}`} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);document.querySelector('.mobile-menu').focus();}}}>{links.map(link=><a key={link.hash} href={link.hash} className={link.hash==='#itinerary'?'trip-nav':''} onClick={()=>setOpen(false)} aria-current={link.current?'page':undefined}><Icon name={link.icon} size={17}/>{link.name}{link.hash==='#itinerary'&&items.length>0&&<span className="plan-count">{items.length}</span>}</a>)}</nav>
+      <nav id="main-navigation" className={`main-nav${open?' is-open':''}`} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);const menu=document.querySelector('.mobile-menu');if(menu instanceof HTMLElement)menu.focus();}}}>{links.map(link=><a key={link.hash} href={link.hash} className={link.hash==='#itinerary'?'trip-nav':''} onClick={()=>setOpen(false)} aria-current={link.current?'page':undefined}><Icon name={link.icon} size={17}/>{link.name}{link.hash==='#itinerary'&&items.length>0&&<span className="plan-count">{items.length}</span>}</a>)}</nav>
     </div></header>
-    <main id="content" tabIndex="-1"><PanelBoundary key={route.name}><Suspense fallback={<div className="layout empty-box" role="status">Loading your workspace…</div>}>
+    <main id="content" tabIndex={-1}><PanelBoundary key={route.name}><Suspense fallback={<div className="layout empty-box" role="status">Loading your workspace…</div>}>
       {route.name==='explore' && <Explore onSearch={search} onHistory={()=>go('#history')}/>}
       {route.name==='destination' && <Workspace key={route.place.city} destination={route.place} onSave={saveStay} saved={items.filter(i=>i.stay).map(i=>i.stay)}/>}
       {route.name==='itinerary' && <Itinerary items={items} onChange={setPlan} onExplore={()=>go('#explore')}/>}
-      {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex="-1">Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>search(entry)}><Icon name="pin" size={18}/>{entry.city}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
+      {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex={-1}>Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>search(entry)}><Icon name="pin" size={18}/>{entry.city}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
     </Suspense></PanelBoundary></main>
     <footer className="site-footer"><div className="layout footer-inner"><div><strong>StaySense</strong><p>Travel research and personal trip planning.</p></div><details><summary>Photo credits</summary><ul>{featured.map(p=><li key={p.city}><a href={p.source}>{p.city}: {p.author}</a> · <a href={p.license}>CC BY-SA</a> (resized and displayed cropped)</li>)}</ul></details></div></footer>
     <div className="toast-container" role="status" aria-live="polite">{toast&&<div className="toast-copy"><Icon name="info" size={18}/>{toast}</div>}</div>
