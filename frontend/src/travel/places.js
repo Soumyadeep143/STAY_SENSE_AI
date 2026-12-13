@@ -1,0 +1,10 @@
+export const featured = [
+  { city: 'Bangkok', country: 'Thailand', photo: 'bangkok', alt: 'A boat on a Bangkok waterway, with a bridge in the distance', theme: 'Across the river', description: 'Canals, riverside markets and temple-lined banks.', coords: [13.7563, 100.5018], author: 'Clay Gilliland', source: 'https://en.wikipedia.org/wiki/File:Bangkok_along_the_Chao_Phraya_and_Wat_Arun_(15045263686).jpg', license: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+  { city: 'Kyoto', country: 'Japan', photo: 'kyoto', alt: 'Yasaka Pagoda at dawn on a lantern-lit street in Kyoto', theme: 'Quiet mornings', description: 'Lantern-lit lanes, old wooden houses and temple gardens.', coords: [35.0116, 135.7681], author: 'Basile Morin', source: 'https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple)%2C_Kyoto%2C_Japan.jpg', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  { city: 'Singapore', country: 'Singapore', photo: 'singapore', alt: 'Singapore skyline at sunset, seen from Gardens by the Bay East', theme: 'City by the bay', description: 'Bayfront gardens, neighborhood walks and hawker centers.', coords: [1.3521, 103.8198], author: 'Chensiyuan', source: 'https://commons.wikimedia.org/wiki/File:Singapore_skyline_at_sunset_viewed_from_Gardens_by_the_Bay_East_-_20120426.jpg', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+];
+
+export const defaultFilters = { minPrice: '', maxPrice: '', rating: '', roomType: '', english: false, family: false };
+export const stayKey = ({hotel_name, country, city, area}) => JSON.stringify([hotel_name, country, city, area]);
+export const price = (value) => value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value)) ? new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0}).format(value) : 'Not listed';
+export const mapLink = ({city, country, area}) => `https://www.openstreetmap.org/search?query=${encodeURIComponent([area,city,country].filter(Boolean).join(', '))}`;

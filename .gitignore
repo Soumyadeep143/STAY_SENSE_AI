@@ -79,3 +79,9 @@ READY_TO_LAUNCH.txt
 # Windows
 Thumbs.db
 ehthumbs.db
+
+# Runtime manifests and browser test output
+!requirements.txt
+!backend/requirements.txt
+frontend/test-results/
+frontend/playwright-report/
