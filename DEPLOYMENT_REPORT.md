@@ -1,5 +1,17 @@
 # StaySense deployment report
 
+## Current release readiness, December 14, 2026 IST
+
+| Project | Status | Git main candidate | Live deployment | Verified blocker |
+|---|---|---|---|---|
+| StaySense | BLOCKED | `adfc9853a7d81331263eb7b16e8eac8ace116267`, real-place itinerary planner for Paris and New York City | [`4d439e3`](https://staysense-5klk1t0mu-soumyadeep143s-projects.vercel.app), public sample catalogue and repair commit; planner not live | GitHub commit status: `Vercel`, `failure`, “Deployment rate limited — retry in 24 hours.” The [target URL](https://vercel.com/soumyadeep143s-projects?upgradeToPro=build-rate-limit) reports the account build rate limit, not a disconnected Git link. |
+
+**Operational lesson:** The deployment list is not a health check; inspect the GitHub commit status on the pushed SHA. Verify the public bundle and run the end-to-end suite after a build lands. Use Git pushes for genuine changes, not empty retries or manual deployments.
+
+The real-place candidate passed 31 browser tests locally across all 12 required viewport sizes and preserves the separate, non-bookable sample catalogue. The previous public release passed 18 production browser tests; the local RAG repair ran 28 passing Python tests and does not expose the legacy endpoints publicly. Gemini is not configured; it is not required for the new deterministic planner. [Dataset and photo evidence](PLANNER_DATA.md). The historical baseline below is retained for comparison.
+
+## Historical baseline: responsive catalogue release `b028f5a`
+
 - **Overall project status: BLOCKED**. Public catalog, local itinerary and the responsive redesign are deployed and verified. Legacy RAG and Gemini-backed workflows are not verified, and seven existing tests remain failing.
 - **Production:** https://staysense-ai-wheat.vercel.app. Verified code deployment `b028f5a`: https://staysense-eoizj99nf-soumyadeep143s-projects.vercel.app. Repository: https://github.com/Soumyadeep143/STAY_SENSE_AI.
 - **Deploy path:** GitHub `main` push automatically triggered the Vercel build. Production deploy logs show Vite transformed 40 modules, Python 3.12 installed dependencies, and the release became READY with alias assigned. No new Render service, no manual deploy, no external database, no payment or inventory provider. Development uses a localhost adapter; the production client uses the Vercel origin and has no private API key.
