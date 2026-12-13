@@ -13,6 +13,7 @@ client = TestClient(adapter.app)
 def test_catalog_is_real_and_filters_prices():
     cities = client.get('/api/v1/travel/locations/cities').json()['cities']
     assert 'Bangkok' in cities and 'Kyoto' in cities
+    assert len(cities) == 68
     data = client.post('/api/v1/travel/search/advanced', json={'city':'Bangkok','max_price':30}).json()
     assert data['hotels']
     assert 'area_safety' not in data['hotels'][0] and 'review_summary' not in data['hotels'][0]
@@ -22,6 +23,8 @@ def test_catalog_is_real_and_filters_prices():
 def test_adapter_handles_rewritten_paths_and_query_fields():
     result = client.get('/api/index?__route=locations/areas&country=Japan&city=Kyoto')
     assert result.status_code == 200 and result.json()['areas']
+    areas = client.get('/api/v1/travel/locations/areas?country=Thailand&city=Bangkok').json()['areas']
+    assert all(not a.isdigit() for a in areas)
 
 
 def test_adapter_does_not_expose_unconfigured_agents_or_internal_stats():

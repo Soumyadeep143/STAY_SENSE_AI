@@ -8,32 +8,41 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
-from app.api.v1.gemini_endpoints import router as existing_catalog
+from app.api.v1.gemini_endpoints import AdvancedSearchRequest, advanced_search, get_areas, get_cities
+from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 PUBLIC_STAY_FIELDS = ('hotel_name', 'city', 'country', 'area', 'price_usd', 'rating', 'room_type', 'amenities', 'english_friendly', 'family_friendly')
-allowed = {
-    ('GET', '/api/v1/travel/locations/cities'),
-    ('GET', '/api/v1/travel/locations/areas'),
-    ('POST', '/api/v1/travel/search/advanced'),
-}
-for route in existing_catalog.routes:
-    if any((method, '/api/v1' + route.path) in allowed and method != 'POST' for method in route.methods):
-        catalog.add_api_route('/api/v1' + route.path, route.endpoint, methods=list(route.methods))
-
-from app.api.v1.gemini_endpoints import AdvancedSearchRequest, advanced_search
-
 def numeric(value):
     try:
         converted = float(value)
         return converted if math.isfinite(converted) else None
     except (ValueError, TypeError):
         return None
+
+def valid_stay(stay):
+    rating = numeric(stay.get('rating'))
+    nightly = numeric(stay.get('price_usd'))
+    return rating is not None and nightly is not None and 0 <= rating <= 10 and nightly >= 0 and bool(stay.get('room_type'))
+
+@catalog.get('/api/v1/travel/locations/cities')
+async def public_cities():
+    response = await get_cities(country=None)
+    valid = {stay['city'] for stay in get_data_loader().get_hotels() if valid_stay(stay)}
+    cities = [city for city in response['cities'] if city in valid]
+    return {'status':'success', 'cities':cities, 'count':len(cities)}
+
+@catalog.get('/api/v1/travel/locations/areas')
+async def public_areas(city: str = Query(min_length=1,max_length=100), country: str = Query(default='',max_length=100)):
+    response = await get_areas(city=city, country=country or None)
+    valid = {stay['area'] for stay in get_data_loader().get_hotels({'country':country, 'city':city}) if valid_stay(stay)}
+    areas = [area for area in response['areas'] if area in valid]
+    return {'status':'success', 'areas':areas, 'count':len(areas)}
 
 @catalog.post('/api/v1/travel/search/advanced')
 async def public_search(request: AdvancedSearchRequest):
@@ -44,11 +53,9 @@ async def public_search(request: AdvancedSearchRequest):
     result = await advanced_search(request)
     hotels = []
     for stay in result.get('hotels', []):
-        rating = numeric(stay.get('rating'))
-        nightly = numeric(stay.get('price_usd'))
-        if rating is None or nightly is None or not 0 <= rating <= 10 or nightly < 0 or not stay.get('room_type'):
+        if not valid_stay(stay):
             continue
-        if request.min_rating is not None and rating < request.min_rating:
+        if request.min_rating is not None and numeric(stay.get('rating')) < request.min_rating:
             continue
         hotels.append({key: stay.get(key) for key in PUBLIC_STAY_FIELDS})
     return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels}
@@ -57,6 +64,10 @@ async def public_search(request: AdvancedSearchRequest):
 @catalog.exception_handler(RequestValidationError)
 async def validation_error(_request, _error):
     return JSONResponse({'status': 'error', 'message': 'Invalid catalog filters.'}, status_code=422)
+
+@catalog.exception_handler(HTTPException)
+async def public_handler_error(_request, error):
+    return JSONResponse({'status':'error','message':'Catalog unavailable.' if error.status_code >= 500 else 'Catalog route unavailable.'}, status_code=error.status_code)
 
 @catalog.exception_handler(500)
 async def server_error(_request, _error):
