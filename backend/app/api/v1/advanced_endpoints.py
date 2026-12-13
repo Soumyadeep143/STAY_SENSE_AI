@@ -7,9 +7,11 @@ from fastapi import APIRouter, HTTPException, Depends, Query
 from pydantic import BaseModel, Field
 
 from app.core.logger import get_logger
-from app.agents.travel_crew import TravelAnalysisCrew
+from app.api.v1.langchain_agents_endpoints import get_planner_agent, get_behavior_agent
 from app.rag.retriever import RAGRetriever
-from app.db.cache import cache_get, cache_set
+from app.db.cache import get_cache, set_cache
+from app.core.config import settings
+from app.services.dynamic_data_loader import get_data_loader
 
 logger = get_logger(__name__)
 
@@ -45,74 +47,69 @@ class HotelResponse(BaseModel):
 
 # Singleton instances
 _rag_retriever: Optional[RAGRetriever] = None
-_travel_crew: Optional[TravelAnalysisCrew] = None
-
-
 def get_rag_retriever() -> RAGRetriever:
-    """Lazy load RAG retriever"""
     global _rag_retriever
     if _rag_retriever is None:
-        logger.info("🔄 Loading RAG Retriever...")
         _rag_retriever = RAGRetriever()
     return _rag_retriever
 
 
-def get_travel_crew() -> TravelAnalysisCrew:
-    """Lazy load Travel Analysis Crew"""
-    global _travel_crew
-    if _travel_crew is None:
-        logger.info("🔄 Loading Travel Analysis Crew...")
-        rag = get_rag_retriever()
-        _travel_crew = TravelAnalysisCrew(rag_retriever=rag)
-    return _travel_crew
+def analyze_with_agents(request: AnalyzeRequest) -> dict:
+    if not settings.GEMINI_API_KEY:
+        raise HTTPException(status_code=503, detail='Gemini travel analysis is not configured.')
+    parameters = request.parameters
+    persona = parameters.get('travel_type', 'solo')
+    planner = get_planner_agent().analyze_intent(request.query, persona, parameters.get('budget', 'medium'))
+    place = parameters.get('city') or parameters.get('country') or 'Not specified'
+    behavior = get_behavior_agent().analyze_behavior(place, 'Not specified', persona)
+    if any(part.get('status') != 'success' for part in (planner, behavior)):
+        raise HTTPException(status_code=502, detail='Travel analysis provider unavailable.')
+    return {'planner_analysis': planner, 'behavior_analysis': behavior, 'status':'success'}
 
 
 @advanced_router.post("/analyze", response_model=Dict[str, Any])
 async def analyze_travel_query(
-    request: AnalyzeRequest,
-    crew: TravelAnalysisCrew = Depends(get_travel_crew)
+    request: AnalyzeRequest
 ) -> Dict[str, Any]:
     """
     Analyze travel query using Crew AI agents
-    
+
     🤖 Activates:
     - Planner Agent: Strategic planning
     - Behavior Agent: Social analysis
     - Vector DB: FAISS semantic search
-    
+
     Returns: Ranked hotel recommendations with analysis
     """
     try:
-        logger.info(f"📍 Analyzing: {request.query}")
+        logger.info("Legacy Gemini travel analysis requested")
 
         # Check cache
         cache_key = f"analysis:{request.query}:{request.parameters}"
-        cached = cache_get(cache_key)
+        cached = get_cache(cache_key)
         if cached:
             logger.info("📦 Returning cached result")
             return cached
 
         # Run crew analysis
-        result = crew.analyze_travel_query(
-            query=request.query,
-            parameters=request.parameters
-        )
+        result = analyze_with_agents(request)
 
-        # Cache result
-        cache_set(cache_key, result, ttl=3600)
-
-        return {
+        response = {
             "status": "success",
             "data": result,
             "agents_used": ["PlannerAgent", "BehaviorAgent"],
-            "data_sources": ["FAISS VectorDB", "Hotel Data", "Safety Data", "Review Data"]
+            "data_sources": ["Sample catalog tools"]
         }
+        set_cache(cache_key, response)
+        return response
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"❌ Analysis failed: {str(e)}")
         raise HTTPException(
             status_code=500,
-            detail=f"Analysis failed: {str(e)}"
+            detail="Travel analysis failed."
         )
 
 
@@ -123,10 +120,10 @@ async def search_hotels_vector(
 ) -> Dict[str, Any]:
     """
     Semantic vector search for hotels using FAISS
-    Searches across 400+ enriched hotel documents
+    Searches curated sample hotel records, not live inventory.
     """
     try:
-        logger.info(f"🔍 Vector search: {request.query}")
+        logger.info("Legacy sample catalog vector search requested")
 
         # Perform vector search
         results = retriever.search(
@@ -149,7 +146,7 @@ async def search_hotels_vector(
         logger.error(f"❌ Vector search failed: {str(e)}")
         raise HTTPException(
             status_code=500,
-            detail=f"Search failed: {str(e)}"
+            detail="Vector search failed."
         )
 
 
@@ -180,7 +177,7 @@ async def get_hotels(
         query = " ".join(query_parts) or "hotels"
 
         # Get hotels
-        hotels = retriever.search(query, limit=limit)
+        hotels = retriever.search(query, limit=limit, filters={"city": city, "country": country, "price_range": (min_price, max_price), "family_friendly": safe_for_families})
 
         # Apply filters
         filtered = [
@@ -244,17 +241,14 @@ async def get_safety_info(
 ) -> Dict[str, Any]:
     """Get safety information for a city/area"""
     try:
-        query = f"safety {city}"
-        if area:
-            query += f" {area}"
-
-        results = retriever.search(query, limit=5)
-
+        results = get_data_loader().get_safety_data({'city': city,'area': area})
         return {
-            "status": "success",
-            "city": city,
-            "area": area,
-            "safety_data": results
+            'status': 'success',
+            'city': city,
+            'area': area,
+            'safety_data': results,
+            'data_kind': 'sample',
+            'verified_safety_guidance': False,
         }
 
     except Exception as e:
@@ -267,19 +261,15 @@ async def get_safety_info(
 
 @advanced_router.post("/recommendations", response_model=Dict[str, Any])
 async def get_recommendations(
-    request: AnalyzeRequest,
-    crew: TravelAnalysisCrew = Depends(get_travel_crew)
+    request: AnalyzeRequest
 ) -> Dict[str, Any]:
     """
     Get personalized recommendations based on traveler profile
-    Uses complete crew analysis with vector search
+    Runs configured Gemini planner and behavior agents.
     """
     try:
         # Run full analysis
-        result = crew.analyze_travel_query(
-            query=request.query,
-            parameters=request.parameters
-        )
+        result = analyze_with_agents(request)
 
         return {
             "status": "success",
@@ -287,6 +277,8 @@ async def get_recommendations(
             "traveler_profile": request.parameters
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"❌ Get recommendations failed: {str(e)}")
         raise HTTPException(
@@ -303,15 +295,12 @@ async def health_check(
     try:
         # Check vector DB
         test_results = retriever.search("test hotel", limit=1)
-        
+
         return {
             "status": "healthy",
             "vector_db": "active",
             "documents_indexed": len(test_results) > 0,
-            "agents": {
-                "planner": "ready",
-                "behavior": "ready"
-            }
+            "gemini_configured": bool(settings.GEMINI_API_KEY)
         }
 
     except Exception as e:
@@ -320,6 +309,6 @@ async def health_check(
             "error": str(e),
             "components": {
                 "vector_db": "error",
-                "agents": "ready"
+                "gemini_configured": bool(settings.GEMINI_API_KEY)
             }
         }
