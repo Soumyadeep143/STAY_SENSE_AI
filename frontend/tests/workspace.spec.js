@@ -29,6 +29,8 @@ for(const [width,height] of sizes){
     expect((await searchResponse).status()).toEqual(200);
     await expect(page.getByRole('heading',{name:'Bangkok',exact:true})).toBeFocused();
     await expect(page.getByRole('heading',{name:/\d+ stays found/})).toBeVisible({timeout:30_000});
+    await expect(page.getByText('Sample stay · Not bookable here').first()).toBeVisible();
+    await expect(page.locator('time[datetime="2026-04-02T13:08:30Z"]')).toBeVisible();
     await noOverflow(page);
     if(folder&&[390,768,1366,1920].includes(width))await page.screenshot({path:`${folder}/staysense-results-${width}.png`,animations:'disabled'});
     if(width<660)await page.getByRole('button',{name:'Open navigation'}).click();
@@ -147,4 +149,33 @@ test('touch at 320px, neighborhood retry and blocked map tile fallback', async({
   await noOverflow(page);
   if(folder)await page.screenshot({path:`${folder}/staysense-tile-fallback-320.png`,animations:'disabled'});
   await context.close();
+});
+
+
+test('HTTP 429 honors Retry-After without falling back to sample data from another source', async({page})=>{
+  await page.goto('/');
+  let calls=0;
+  await page.route('**/api/v1/travel/search/advanced',async route=>{
+    if(++calls===1)return route.fulfill({status:429,headers:{'Retry-After':'2'},body:'Rate limited'});
+    return route.continue();
+  });
+  await page.getByRole('button',{name:'Explore Bangkok'}).click();
+  const alert=page.getByRole('alert');
+  await expect(alert).toContainText('The catalog is limiting requests');
+  const retry=page.getByRole('button',{name:'Retry search'});
+  await expect(retry).toBeDisabled();
+  await expect(page.locator('.stay-card')).toHaveCount(0);
+  expect(calls).toBe(1);
+  await expect(retry).toBeEnabled({timeout:3800});
+  expect(calls).toBe(1);
+  await retry.click();
+  await expect(page.getByRole('heading',{name:'3 stays found'})).toBeVisible();
+  expect(calls).toBe(2);
+});
+
+test('live status never returns sample records or claims connectivity',async({request})=>{
+  const r=await request.get('/api/v1/travel/live/status');
+  expect(r.status()).toBe(503);
+  expect(await r.json()).toMatchObject({code:'live_provider_not_configured',source:null});
+  expect(await r.json()).not.toHaveProperty('hotels');
 });

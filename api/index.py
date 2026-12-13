@@ -3,8 +3,11 @@
 The self-hosted FastAPI application and agent routes remain unchanged. The
 public read-only catalog does not expose the agent or internal route surface.
 """
+import hashlib
+import json
 import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
 
@@ -23,6 +26,32 @@ from app.api.v1.gemini_endpoints import (
 from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+CATALOG_DATA = Path(__file__).resolve().parents[1] / 'backend' / 'data' / 'raw'
+
+
+@lru_cache(maxsize=1)
+def sample_source():
+    source = json.loads((CATALOG_DATA / 'catalog-source.json').read_text(encoding='utf-8'))
+    actual = hashlib.sha256((CATALOG_DATA / 'hotels.csv').read_bytes()).hexdigest()
+    if source['source_sha256'] != actual:
+        raise HTTPException(503, 'Catalog provenance mismatch.')
+    return source
+
+
+@catalog.get('/api/v1/travel/catalog/source')
+async def catalog_source():
+    return {'status': 'ok', 'source': sample_source(), 'live_provider': {'status': 'not_configured'}}
+
+
+@catalog.get('/api/v1/travel/live/status')
+async def live_status():
+    return JSONResponse(
+        {'status': 'unavailable', 'code': 'live_provider_not_configured', 'message': 'Live prices and availability are not offered.', 'source': None},
+        status_code=503,
+        headers={'Cache-Control': 'no-store'},
+    )
+
+
 PUBLIC_STAY_FIELDS = ('hotel_name', 'city', 'country', 'area', 'price_usd', 'rating', 'room_type', 'amenities', 'english_friendly', 'family_friendly')
 
 
@@ -76,6 +105,7 @@ async def public_areas(city: str = Query(min_length=1,max_length=100), country: 
 async def public_search(request: PublicSearch):
     # A city-scoped catalog page has fewer rows than the existing handler cap.
     # Drop incomplete legacy rows instead of inferring which fields shifted.
+    source = sample_source()
     result = await advanced_search(request)
     hotels = []
     for stay in result.get('hotels', []):
@@ -84,8 +114,8 @@ async def public_search(request: PublicSearch):
         nightly, rating = numeric(stay.get('price_usd')), numeric(stay.get('rating'))
         if (request.min_rating is not None and rating < request.min_rating) or (request.min_price is not None and nightly < request.min_price) or (request.max_price is not None and nightly > request.max_price):
             continue
-        hotels.append({key: stay.get(key) for key in PUBLIC_STAY_FIELDS})
-    return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels}
+        hotels.append({**{key: stay.get(key) for key in PUBLIC_STAY_FIELDS}, 'data_kind': 'sample', 'availability': 'not_checked', 'bookable': False})
+    return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels, 'source':source}
 
 
 @catalog.exception_handler(RequestValidationError)
@@ -102,7 +132,8 @@ async def server_error(_request, _error):
 
 @catalog.get('/api/v1/travel/health')
 async def health():
-    return {'status': 'ok', 'service': 'staysense-demo-catalog'}
+    sample_source()
+    return {'status': 'ok', 'service': 'staysense-demo-catalog', 'catalog_mode': 'sample'}
 
 async def app(scope, receive, send):
     if scope['type'] == 'http':

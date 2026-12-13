@@ -1,0 +1,11 @@
+{
+  "kind": "sample",
+  "name": "StaySense repository sample catalog",
+  "dataset_revision": "e66c943c4d29c38abde99ac27d1f5014d4e1eef6",
+  "dataset_updated_at": "2026-04-02T13:08:30Z",
+  "timestamp_basis": "last_git_commit_to_dataset_file",
+  "source_url": "https://github.com/Soumyadeep143/STAY_SENSE_AI/blob/e66c943c4d29c38abde99ac27d1f5014d4e1eef6/backend/data/raw/hotels.csv",
+  "source_sha256": "d593cfa3336a270fbf796844aa74c731674ae012dd8b6500c67f07de8b8d8572",
+  "availability": "not_checked",
+  "bookable": false
+}

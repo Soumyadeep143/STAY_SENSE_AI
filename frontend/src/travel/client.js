@@ -3,7 +3,18 @@ const apiOrigin = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http:
 export const catalogConfigured = !standalone;
 const snapshot = () => import('./snapshot');
 const strings = list => Array.isArray(list) && list.every(value=>typeof value==='string');
-const hotels = list => Array.isArray(list) && list.every(item=>item && typeof item.hotel_name==='string' && typeof item.city==='string');
+const hotels = list => Array.isArray(list) && list.every(item=>item && typeof item.hotel_name==='string' && typeof item.city==='string' && item.data_kind==='sample' && item.availability==='not_checked' && item.bookable===false);
+const source = value => value?.kind==='sample' && value.availability==='not_checked' && value.bookable===false && typeof value.dataset_updated_at==='string' && Number.isFinite(Date.parse(value.dataset_updated_at)) && /^https:\/\/github\.com\/Soumyadeep143\/STAY_SENSE_AI\/blob\/[a-f0-9]{40}\/backend\/data\/raw\/hotels\.csv$/.test(value.source_url);
+
+const cooldown = new Map();
+
+export class CatalogRateLimit extends Error {
+  constructor(retryAfter, now=Date.now()) {
+    super('The catalog is limiting requests. Wait before trying again.');
+    const delta = /^\d+$/.test(retryAfter || '') ? Number(retryAfter)*1000 : Date.parse(retryAfter || '')-now;
+    this.retryAt = now+(Number.isFinite(delta)?Math.max(1000,delta):30_000);
+  }
+}
 const parse = (result,validate) => {
   if(!result || !validate(result)) throw new Error('The catalog returned an unexpected response. Try again.');
   return result;
@@ -12,6 +23,10 @@ const parse = (result,validate) => {
 /** @param {string} path @param {{body?:object,signal?:AbortSignal}} [options] */
 async function request(path, {body, signal} = {}) {
   if (standalone) throw new Error('The public catalog endpoint has not been configured.');
+  const key=path.split('?')[0];
+  const blocked=cooldown.get(key);
+  if(blocked?.retryAt>Date.now()) throw blocked;
+  cooldown.delete(key);
   const timeout = AbortSignal.timeout(30_000);
   try {
     const response = await fetch(`${apiOrigin}/api/v1/travel${path}`, {
@@ -20,25 +35,29 @@ async function request(path, {body, signal} = {}) {
       body: body ? JSON.stringify(body) : undefined,
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
+    if (response.status===429) {
+      const limit=new CatalogRateLimit(response.headers.get('Retry-After'));
+      cooldown.set(key,limit);
+      throw limit;
+    }
     if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
     const result = await response.json();
     if (result.status === 'error') throw new Error('The catalog could not complete the request.');
     return result;
   } catch (error) {
-    if (error.name === 'AbortError') throw error;
+    if (error instanceof CatalogRateLimit || error.name === 'AbortError') throw error;
     throw new Error(error.name === 'TimeoutError' ? 'The catalog is taking longer than usual. Try again.' : 'The catalog could not be reached. Try searching again.');
   }
 }
 export async function getCities(signal) { return parse(await (!standalone ? request('/locations/cities', {signal}) : (await snapshot()).snapshotCities(signal)), value=>strings(value.cities)); }
 export async function getAreas(country, city, signal) { return parse(await (!standalone ? request(`/locations/areas?${new URLSearchParams({country,city})}`, {signal}) : (await snapshot()).snapshotAreas(country,city,signal)),value=>strings(value.areas)); }
 export async function searchCatalog(destination, data, signal) {
-  if (standalone) return (await snapshot()).snapshotSearch(destination,data,signal);
-  const result = await request('/search/advanced', {signal, body:{
+  const result = standalone ? await (await snapshot()).snapshotSearch(destination,data,signal) : await request('/search/advanced', {signal, body:{
     city:destination.city, country:destination.country || null, area:data.area || null,
     min_price:data.minPrice === '' ? null : Number(data.minPrice),
     max_price:data.maxPrice === '' ? null : Number(data.maxPrice),
     min_rating:data.rating === '' ? null : Number(data.rating),
     room_type:data.roomType || null, english_friendly:data.english, family_friendly:data.family,
   }});
-  return parse(result,value=>['success','no_results'].includes(value.status) && Number.isInteger(value.total_results) && value.total_results>=0 && hotels(value.hotels));
+  return parse(result,value=>['success','no_results'].includes(value.status) && Number.isInteger(value.total_results) && value.total_results>=0 && hotels(value.hotels) && source(value.source));
 }

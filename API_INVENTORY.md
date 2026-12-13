@@ -17,3 +17,11 @@ Production origin: https://staysense-ai-wheat.vercel.app. Requests on that origi
 | Vector retrieval | Yes for original RAG workflow | Internal | FAISS + embedding model | Legacy missing class and unreadable index | Not represented as live | FAIL |
 
 The public fetch client uses a 30-second timeout, cancels outgoing search requests on route/filter changes, handles non-2xx responses, and retries only when requested by the user. Search has a loading skeleton, explicit error, and clear-filters action on empty results. The server applies typed query/body checks and returns only catalog fields. The regression suite checks invalid filters, server errors, failed neighborhood requests and external tile fallback. No sessions or public state changes are present. No provider is silently substituted for a failed production search.
+
+## P0 sample/availability API contract
+
+| Method and path | Auth | Request | Response and storage | Failure / tests |
+|---|---|---|---|---|
+| GET `/api/v1/travel/catalog/source` | None | No inputs | Sample source name, immutable Git revision, UTC revision timestamp, URL, file SHA-256, unavailable provider flag; reads packaged manifest | `503` if provenance does not match actual CSV; adapter asserts hash and timestamp |
+| POST `/api/v1/travel/search/advanced` | None | Bounded existing filter schema | Catalog result and immutable source object. Every returned record carries `data_kind`, `availability` and `bookable`; read-only CSV; no provider query | Validation 422; UI handles 429 Retry-After, 503, cancellation and explicit retry. Browser tests exercise actual catalog and injected failure. |
+| GET `/api/v1/travel/live/status` | None | No inputs | Intentional `503 live_provider_not_configured`, no hotel records, no cache. Does not connect to a live provider. | Adapter and browser contract tests confirm that sample data is never returned from this endpoint. Real provider authorization and rate-limit testing remain blocked. |

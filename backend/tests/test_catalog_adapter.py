@@ -48,4 +48,18 @@ def test_public_rate_inputs_are_bounded_and_zero_max_is_not_ignored():
         response = client.post(address,json=invalid)
         assert response.status_code == 422 and response.json()['message'] == 'Invalid catalog filters.'
     result = client.post(address,json={'city':'Bangkok','max_price':0}).json()
-    assert result == {'status':'no_results','total_results':0,'hotels':[]}
+    assert {key:result[key] for key in ('status','total_results','hotels')} == {'status':'no_results','total_results':0,'hotels':[]}
+
+
+def test_sample_source_fingerprint_and_live_data_separation():
+    import hashlib
+    source = client.get('/api/v1/travel/catalog/source').json()['source']
+    assert source['timestamp_basis'] == 'last_git_commit_to_dataset_file'
+    assert source['dataset_updated_at'] == '2026-04-02T13:08:30Z'
+    assert source['source_sha256'] == hashlib.sha256((adapter.CATALOG_DATA / 'hotels.csv').read_bytes()).hexdigest()
+    stays = client.post('/api/v1/travel/search/advanced',json={'city':'Bangkok'}).json()
+    assert stays['source'] == source
+    assert all(h['data_kind']=='sample' and h['availability']=='not_checked' and h['bookable'] is False for h in stays['hotels'])
+    live = client.get('/api/v1/travel/live/status')
+    assert live.status_code == 503
+    assert live.json()['source'] is None and 'hotels' not in live.json()

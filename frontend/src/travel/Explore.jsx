@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import {featured} from './places';
-import {getCities} from './client';
+import {CatalogRateLimit,getCities} from './client';
 import {Icon} from './icons';
+import {Retry} from './Retry';
 
 function Photo({place,hero=false}) {
   const [failed,setFailed] = useState(false);
@@ -15,11 +16,12 @@ export default function Explore({onSearch,onHistory}) {
   const [status,setStatus] = useState('idle');
   const [error,setError] = useState('');
   const [retry,setRetry] = useState(0);
+  const [limit,setLimit] = useState(0);
   const input = useRef(/** @type {HTMLInputElement|null} */ (null));
   useEffect(()=>{
     const ctrl = new AbortController();
     setStatus('pending');
-    getCities(ctrl.signal).then(payload=>{if(Array.isArray(payload.cities)){setCities(payload.cities);setStatus('ready');} else setStatus('failed');}).catch(e=>{if(e.name!=='AbortError')setStatus('failed');});
+    getCities(ctrl.signal).then(payload=>{if(Array.isArray(payload.cities)){setCities(payload.cities);setStatus('ready');} else setStatus('failed');}).catch(e=>{if(e.name!=='AbortError'){setLimit(e instanceof CatalogRateLimit?e.retryAt:0);setStatus('failed');}});
     return ()=>ctrl.abort();
   },[retry]);
   const options = cities || featured.map(p=>p.city);
@@ -41,7 +43,7 @@ export default function Explore({onSearch,onHistory}) {
         </form>
         {error && <p className="field-error" role="alert" id="search-error">{error}</p>}
         <div className="quick-search"><span>START WITH</span>{featured.map(p=><button className="chip" onClick={()=>onSearch(p)} key={p.city}>{p.city}</button>)}</div>
-        {status==='failed' && <div className="catalog-alert" role="status">The full city list is unavailable. <button className="text-button" onClick={()=>setRetry(n=>n+1)}>Retry</button></div>}
+        {status==='failed' && <div className="catalog-alert" role="status">{limit?'City lookups are rate-limited.':'The full city list is unavailable.'} <Retry at={limit} onRetry={()=>setRetry(n=>n+1)} label="Retry city list"/></div>}
         {status==='pending' && <p className="catalog-pending" role="status">Loading the city catalog…</p>}
       </div>
       <figure className="hero-photo"><Photo place={featured[0]} hero/><figcaption><span className="image-pin"><Icon name="pin" size={18}/></span><div><strong>Bangkok, Thailand</strong><small>Chao Phraya waterways</small></div><span className="figure-index" aria-hidden="true">FIELD NOTES / 01</span></figcaption></figure>
