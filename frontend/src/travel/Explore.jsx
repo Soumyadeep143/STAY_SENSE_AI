@@ -36,8 +36,8 @@ export default function Explore({onSearch,onHistory}) {
       <div className="hero-content">
         <p className="eyebrow"><i/> THE TRAVEL INTELLIGENCE WORKSPACE</p>
         <h1 id="hero-title" tabIndex={-1}>Find your<br className="hero-break"/> <em>kind of stay.</em></h1>
-        <p className="hero-copy">Explore neighborhoods, compare stays, and put together a trip plan before you book.</p>
-        <form className="search-box" onSubmit={submit} noValidate>
+        <p className="hero-copy">Build a budget-first itinerary around sourced places in Paris or New York. The separate example catalog remains available for browsing.</p>
+        <a className="button primary planner-cta" href="#plan"><Icon name="map" size={19}/> Plan with real places</a><form className="search-box" onSubmit={submit} noValidate>
           <div className="search-field"><Icon name="pin" size={23}/><div><label htmlFor="city-input">DESTINATION</label><input type="text" list="catalog-cities" id="city-input" maxLength={100} ref={input} value={city} onChange={event=>{setCity(event.target.value);setError('');}} placeholder="Try Bangkok or Kyoto" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? 'search-error' : undefined}/><datalist id="catalog-cities">{options.map(x=><option key={x} value={x}/>)}</datalist></div></div>
           <button className="button primary" type="submit"><Icon name="search" size={18}/> Find stays</button>
         </form>
@@ -49,7 +49,7 @@ export default function Explore({onSearch,onHistory}) {
       <figure className="hero-photo"><Photo place={featured[0]} hero/><figcaption><span className="image-pin"><Icon name="pin" size={18}/></span><div><strong>Bangkok, Thailand</strong><small>Chao Phraya waterways</small></div><span className="figure-index" aria-hidden="true">FIELD NOTES / 01</span></figcaption></figure>
     </section>
     <section className="featured layout" aria-labelledby="explore-title">
-      <div className="section-head"><div><p className="eyebrow"><i/> IN THE DESTINATION EDIT</p><h2 id="explore-title">Places worth a closer look</h2><p>Three ways to start exploring the StaySense catalog.</p></div><button className="button subtle" onClick={onHistory}><Icon name="history" size={17}/> Recent searches</button></div>
+      <div className="section-head"><div><p className="eyebrow"><i/> IN THE DESTINATION EDIT</p><h2 id="explore-title">Places worth a closer look</h2><p>Explore city guides and the separate, non-bookable example catalogue.</p></div><button className="button subtle" onClick={onHistory}><Icon name="history" size={17}/> Recent searches</button></div>
       <div className="feature-grid">
         {featured.map((place,index)=><article className="destination-card" key={place.city}>
           <div className={`card-image photo-${place.photo}`}><Photo place={place}/><span aria-hidden="true">0{index+1}</span></div>

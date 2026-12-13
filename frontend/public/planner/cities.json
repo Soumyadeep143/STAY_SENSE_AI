@@ -1,0 +1,448 @@
+{
+  "paris": {
+    "name": "Paris",
+    "country": "France",
+    "center": [
+      48.8566,
+      2.3522
+    ],
+    "coverage": {
+      "hotel": [
+        418,
+        75,
+        75
+      ],
+      "food": [
+        108,
+        81,
+        79
+      ],
+      "attraction": [
+        61,
+        50,
+        50
+      ]
+    },
+    "suggestions": [
+      {
+        "id": "Q111390745",
+        "kind": "hotel",
+        "name": "Novotel Paris Les Halles",
+        "coords": [
+          48.86071,
+          2.34653
+        ],
+        "source": "https://www.wikidata.org/wiki/Q111390745",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2490433925,
+        "sourceModified": "2026-05-12T12:07:20Z",
+        "photo": {
+          "url": "/planner/photos/Q111390745.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Paris_-_IMG20260403111245.jpg",
+          "title": "Paris - IMG20260403111245.jpg",
+          "author": "El Pantera",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q3146289",
+        "kind": "hotel",
+        "name": "Hôtel du Louvre",
+        "coords": [
+          48.862955150657754,
+          2.335708933182291
+        ],
+        "source": "https://www.wikidata.org/wiki/Q3146289",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2572754465,
+        "sourceModified": "2026-11-20T17:26:34Z",
+        "photo": {
+          "url": "/planner/photos/Q3146289.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Paris_Hotel_du_Louvre.jpg",
+          "title": "Paris Hotel du Louvre.jpg",
+          "author": "Zairon",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q111390577",
+        "kind": "hotel",
+        "name": "citizenM Paris Gare de Lyon",
+        "coords": [
+          48.84373868910731,
+          2.371800281029267
+        ],
+        "source": "https://www.wikidata.org/wiki/Q111390577",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2490433096,
+        "sourceModified": "2026-05-12T12:05:54Z",
+        "photo": {
+          "url": "/planner/photos/Q111390577.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_CitizenM_IMG_7012.jpg",
+          "title": "Hôtel CitizenM IMG 7012.jpg",
+          "author": "William Jexpire",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q895021",
+        "kind": "food",
+        "name": "Bouillon Racine",
+        "coords": [
+          48.8502466,
+          2.3422225
+        ],
+        "source": "https://www.wikidata.org/wiki/Q895021",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2288291217,
+        "sourceModified": "2024-12-16T16:04:34Z",
+        "photo": {
+          "url": "/planner/photos/Q895021.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Bouillon_Racine_(Paris).png",
+          "title": "Exterior of the Bouillon Racine (Paris).png",
+          "author": "Neoclassicism Enthusiast",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q1071456",
+        "kind": "food",
+        "name": "Bouillon Chartier Grands Boulevards",
+        "coords": [
+          48.8719356,
+          2.3430137
+        ],
+        "source": "https://www.wikidata.org/wiki/Q1071456",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2578572670,
+        "sourceModified": "2026-12-06T12:57:20Z",
+        "photo": {
+          "url": "/planner/photos/Q1071456.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Paris_Chartier_1302.jpg",
+          "title": "Paris Chartier 1302.jpg",
+          "author": "Michel wal",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q115180413",
+        "kind": "food",
+        "name": "Au Vieux Paris d'Arcole",
+        "coords": [
+          48.85423830693369,
+          2.3502726766329425
+        ],
+        "source": "https://www.wikidata.org/wiki/Q115180413",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2524038715,
+        "sourceModified": "2026-07-28T18:37:33Z",
+        "photo": {
+          "url": "/planner/photos/Q115180413.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Au_Vieux_Paris_d%27Arcole,_24_Rue_Chanoinesse,_75004_Paris,_1_May_2018.jpg",
+          "title": "Au Vieux Paris d'Arcole, 24 Rue Chanoinesse, 75004 Paris, 1 May 2018.jpg",
+          "author": "Pedro Szekely from Los Angeles, USA",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q19675",
+        "kind": "attraction",
+        "name": "Louvre Museum",
+        "coords": [
+          48.861111111111114,
+          2.3358333333333334
+        ],
+        "source": "https://www.wikidata.org/wiki/Q19675",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2576562951,
+        "sourceModified": "2026-12-01T06:00:51Z",
+        "photo": {
+          "url": "/planner/photos/Q19675.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
+          "title": "Cour Napoléon at night - Louvre.jpg",
+          "author": "Benh LIEU SONG",
+          "licence": "CC BY 2.5",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q23402",
+        "kind": "attraction",
+        "name": "Musée d'Orsay",
+        "coords": [
+          48.859972,
+          2.326527
+        ],
+        "source": "https://www.wikidata.org/wiki/Q23402",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2581606531,
+        "sourceModified": "2026-12-12T14:40:07Z",
+        "photo": {
+          "url": "/planner/photos/Q23402.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Gare_d%27Orsay_(49570190081).jpg",
+          "title": "Gare d'Orsay (49570190081).jpg",
+          "author": "Cheng-en Cheng from Taichung City, Taiwan",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q800627",
+        "kind": "transport",
+        "name": "Gare de Châtelet – Les Halles",
+        "coords": [
+          48.861389,
+          2.346667
+        ],
+        "source": "https://www.wikidata.org/wiki/Q800627",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2569278438,
+        "sourceModified": "2026-11-14T17:03:16Z",
+        "photo": {
+          "url": "/planner/photos/Q800627.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Chatelet_les_Halles.JPG",
+          "title": "Chatelet les Halles.JPG",
+          "author": "Vincent BABILOTTE",
+          "licence": "CC BY-SA 2.5",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+          "change": "Resized and displayed with a crop"
+        }
+      }
+    ],
+    "coverageBasis": "Wikidata within 3 km of the measured center; English labels and direct hotel/restaurant/tourist-attraction or museum types, not verified open businesses. Photos independently checked on Commons; counts are not the size of the selected planner list.",
+    "coverageMeasuredAt": "2026-12-13T19:27:51Z"
+  },
+  "new-york": {
+    "name": "New York City",
+    "country": "United States",
+    "center": [
+      40.7484,
+      -73.9857
+    ],
+    "coverage": {
+      "hotel": [
+        262,
+        145,
+        144
+      ],
+      "food": [
+        246,
+        89,
+        88
+      ],
+      "attraction": [
+        29,
+        20,
+        20
+      ]
+    },
+    "suggestions": [
+      {
+        "id": "Q111394962",
+        "kind": "hotel",
+        "name": "citizenM New York Times Square",
+        "coords": [
+          40.76157,
+          -73.98502
+        ],
+        "source": "https://www.wikidata.org/wiki/Q111394962",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2436453184,
+        "sourceModified": "2025-12-01T08:50:49Z",
+        "photo": null
+      },
+      {
+        "id": "Q240711",
+        "kind": "hotel",
+        "name": "Hotel Chelsea",
+        "coords": [
+          40.74444444444445,
+          -73.99694444444444
+        ],
+        "source": "https://www.wikidata.org/wiki/Q240711",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2519834891,
+        "sourceModified": "2026-07-19T20:35:55Z",
+        "photo": {
+          "url": "/planner/photos/Q240711.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Chelsea_Manhattan_Aug_2025_102.jpg",
+          "title": "Chelsea Manhattan Aug 2025 102.jpg",
+          "author": "Epicgenius",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q2611788",
+        "kind": "food",
+        "name": "Katz's Delicatessen",
+        "coords": [
+          40.7223,
+          -73.9874
+        ],
+        "source": "https://www.wikidata.org/wiki/Q2611788",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2574763994,
+        "sourceModified": "2026-11-25T08:51:11Z",
+        "photo": {
+          "url": "/planner/photos/Q2611788.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Lozupone_katz2.png",
+          "title": "Lozupone katz2.png",
+          "author": "Alex Lozupone",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q5090112",
+        "kind": "food",
+        "name": "Chelsea Market",
+        "coords": [
+          40.7425,
+          -74.0061
+        ],
+        "source": "https://www.wikidata.org/wiki/Q5090112",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2548353318,
+        "sourceModified": "2026-09-22T09:07:42Z",
+        "photo": {
+          "url": "/planner/photos/Q5090112.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Chesea_Market_from_south.jpg",
+          "title": "Chesea Market from south.jpg",
+          "author": "Beyond My Ken",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q188740",
+        "kind": "attraction",
+        "name": "Museum of Modern Art",
+        "coords": [
+          40.76166666666667,
+          -73.9775
+        ],
+        "source": "https://www.wikidata.org/wiki/Q188740",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2574460585,
+        "sourceModified": "2026-11-24T13:49:52Z",
+        "photo": {
+          "url": "/planner/photos/Q188740.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:MoMa_NY_USA_1.jpg",
+          "title": "MoMa NY USA 1.jpg",
+          "author": "hibino",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q1478423",
+        "kind": "attraction",
+        "name": "The Morgan Library & Museum",
+        "coords": [
+          40.748803,
+          -73.981556
+        ],
+        "source": "https://www.wikidata.org/wiki/Q1478423",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2580687258,
+        "sourceModified": "2026-12-10T20:47:04Z",
+        "photo": {
+          "url": "/planner/photos/Q1478423.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Morgan_Library_%26_Museum,_New_York_2017_02.jpg",
+          "title": "Morgan Library & Museum, New York 2017 02.jpg",
+          "author": "Photograph by Mike Peel (www.mikepeel.net).",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q7013887",
+        "kind": "attraction",
+        "name": "New York Public Library Main Branch",
+        "coords": [
+          40.753333,
+          -73.982222
+        ],
+        "source": "https://www.wikidata.org/wiki/Q7013887",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2532394125,
+        "sourceModified": "2026-08-17T15:47:16Z",
+        "photo": {
+          "url": "/planner/photos/Q7013887.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Main_Branch_(51396225599).jpg",
+          "title": "New York Public Library - Main Branch (51396225599).jpg",
+          "author": "ajay_suresh",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q49520655",
+        "kind": "attraction",
+        "name": "Madison Square Park",
+        "coords": [
+          40.7425,
+          -73.988333333333
+        ],
+        "source": "https://www.wikidata.org/wiki/Q49520655",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2418807952,
+        "sourceModified": "2025-10-19T21:44:57Z",
+        "photo": {
+          "url": "/planner/photos/Q49520655.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Madison_Square_Park_(1).jpg",
+          "title": "Madison Square Park (1).jpg",
+          "author": "Silver Dovelet",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "change": "Resized and displayed with a crop"
+        }
+      },
+      {
+        "id": "Q11290",
+        "kind": "transport",
+        "name": "Grand Central Terminal",
+        "coords": [
+          40.752778,
+          -73.977222
+        ],
+        "source": "https://www.wikidata.org/wiki/Q11290",
+        "sourceLicence": "CC0-1.0",
+        "sourceRevision": 2581631025,
+        "sourceModified": "2026-12-12T15:48:42Z",
+        "photo": {
+          "url": "/planner/photos/Q11290.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:NYC_GC.jpg",
+          "title": "NYC GC.jpg",
+          "author": "Gianluca Miscione",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "change": "Resized and displayed with a crop"
+        }
+      }
+    ],
+    "coverageBasis": "Wikidata within 3 km of the measured center; English labels and direct hotel/restaurant/tourist-attraction or museum types, not verified open businesses. Photos independently checked on Commons; counts are not the size of the selected planner list.",
+    "coverageMeasuredAt": "2026-12-13T19:27:51Z"
+  }
+}
