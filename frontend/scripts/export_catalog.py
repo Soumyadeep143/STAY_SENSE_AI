@@ -6,6 +6,13 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[2]
 with (root / 'backend/data/raw/hotels.csv').open(encoding='utf-8', newline='') as source:
     rows = list(csv.DictReader(source))
+def public_row(row):
+    try:
+        return bool(row['room_type']) and 0 <= float(row['rating']) <= 10 and 0 <= float(row['price_usd']) < float('inf')
+    except (TypeError, ValueError):
+        return False
+
+rows = [row for row in rows if public_row(row)]
 fields = ('hotel_name', 'city', 'country', 'area', 'price_usd', 'rating', 'room_type', 'amenities', 'english_friendly', 'family_friendly')
 out = root / 'frontend/public/catalog'
 out.mkdir(parents=True, exist_ok=True)

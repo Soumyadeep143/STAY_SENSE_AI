@@ -26,7 +26,7 @@ function Filters({onApply,filters,destination}) {
       <label>Neighborhood<select value={draft.area || ''} onChange={e=>field('area',e)}><option value="">All neighborhoods</option>{areas.map(a=><option key={a}>{a}</option>)}</select></label>
       <div className="price-fields"><label>Min. USD<input type="number" min="0" step="1" value={draft.minPrice} onChange={e=>field('minPrice',e)}/></label><label>Max. USD<input type="number" min="0" step="1" value={draft.maxPrice} onChange={e=>field('maxPrice',e)}/></label></div>
       <label>Minimum sample rating<select value={draft.rating} onChange={e=>field('rating',e)}><option value="">Any rating</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option></select></label>
-      <label>Stay type<select value={draft.roomType} onChange={e=>field('roomType',e)}><option value="">All types</option><option value="budget">Budget</option><option value="mid-range">Mid-range</option><option value="luxury">Luxury</option></select></label>
+      <label>Stay type<select value={draft.roomType} onChange={e=>field('roomType',e)}><option value="">All types</option><option value="budget">Budget</option><option value="mid-range">Mid-range</option><option value="luxury">Luxury</option><option value="ultra-luxury">Ultra-luxury</option></select></label>
       <label className="tick"><input type="checkbox" checked={draft.english} onChange={e=>field('english',e)}/> English-friendly flag</label>
       <label className="tick"><input type="checkbox" checked={draft.family} onChange={e=>field('family',e)}/> Family-friendly flag</label>
       {error && <p className="field-error" role="alert">{error}</p>}

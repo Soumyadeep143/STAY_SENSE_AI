@@ -14,7 +14,7 @@ export default function DestinationMap({place}) {
     marker.getElement()?.setAttribute('aria-label', `${place.city} city reference point`);
     const caption = document.createElement('span');
     caption.textContent = `${place.city}, ${place.country} (city reference point)`;
-    marker.bindPopup(caption);
+    marker.bindPopup(caption,{maxWidth:145,minWidth:120});
     return () => map.remove();
   },[place]);
   return <div ref={root} className="interactive-map" aria-label={`Interactive map of ${place.city}`} role="region" />;

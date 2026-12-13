@@ -3,6 +3,7 @@
 The self-hosted FastAPI application and agent routes remain unchanged. The
 public read-only catalog does not expose the agent or internal route surface.
 """
+import math
 import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
@@ -27,16 +28,31 @@ for route in existing_catalog.routes:
 
 from app.api.v1.gemini_endpoints import AdvancedSearchRequest, advanced_search
 
+def numeric(value):
+    try:
+        converted = float(value)
+        return converted if math.isfinite(converted) else None
+    except (ValueError, TypeError):
+        return None
+
 @catalog.post('/api/v1/travel/search/advanced')
 async def public_search(request: AdvancedSearchRequest):
-    if any(value and len(value) > 100 for value in (request.city, request.country, request.area, request.room_type)):
+    # A city-scoped catalog page has fewer rows than the existing handler cap.
+    # Drop incomplete legacy rows instead of inferring which fields shifted.
+    if not request.city or any(value and len(value) > 100 for value in (request.city, request.country, request.area, request.room_type)):
         return JSONResponse({'status':'error','message':'Invalid catalog filters.'},status_code=422)
     result = await advanced_search(request)
-    return {
-        'status': result['status'],
-        'total_results': result.get('total_results',0),
-        'hotels': [{key: stay.get(key) for key in PUBLIC_STAY_FIELDS} for stay in result.get('hotels',[])],
-    }
+    hotels = []
+    for stay in result.get('hotels', []):
+        rating = numeric(stay.get('rating'))
+        nightly = numeric(stay.get('price_usd'))
+        if rating is None or nightly is None or not 0 <= rating <= 10 or nightly < 0 or not stay.get('room_type'):
+            continue
+        if request.min_rating is not None and rating < request.min_rating:
+            continue
+        hotels.append({key: stay.get(key) for key in PUBLIC_STAY_FIELDS})
+    return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels}
+
 
 @catalog.exception_handler(RequestValidationError)
 async def validation_error(_request, _error):

@@ -2,7 +2,7 @@
 
 Production: https://staysense-ai-wheat.vercel.app
 
-The public workspace is a travel research demonstration, not a booking engine or travel safety service. Destination search and filters read the repository's sample hotel catalog. The same handler serves the self-hosted app and the Vercel Python adapter. Search history and the editable itinerary are saved in the current browser only. There is no account, cloud sync, quote or reservation. Map pins are reference points for Bangkok, Kyoto and Singapore, not addresses for sample hotels. Other cities offer a link to OpenStreetMap. The published app does not claim working Gemini, vector search or generated itineraries.
+The public workspace is a travel research demonstration, not a booking engine or travel safety service. Destination search and filters read the repository's sample hotel catalog. The same handler serves the self-hosted app and the Vercel Python adapter. Search history and the editable itinerary are saved in the current browser only. There is no account, cloud sync, quote or reservation. Map pins are reference points for Bangkok, Kyoto and Singapore, not addresses for sample hotels. Other cities offer a link to OpenStreetMap. The published app does not claim working Gemini, vector search or generated itineraries. The public adapter drops incomplete or malformed catalog rows; raw data and local backend behavior are unchanged. Catalog rows with a missing or invalid rating are never recommended.
 
 ## Public deployment
 

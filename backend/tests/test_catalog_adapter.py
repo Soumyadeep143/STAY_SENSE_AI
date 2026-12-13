@@ -28,3 +28,12 @@ def test_adapter_does_not_expose_unconfigured_agents_or_internal_stats():
     for path in ('/api/v1/travel/stats','/api/v1/travel/analyze','/api/v1/agents/status'):
         assert client.get(path).status_code == 404
     assert client.post('/api/v1/travel/search/advanced',json={'max_price':'bad'}).status_code == 422
+
+
+def test_incomplete_rows_and_rating_filter_do_not_return_malformed_data():
+    result = client.post('/api/v1/travel/search/advanced', json={'city':'Bangkok'}).json()
+    assert result['total_results'] == 3
+    assert all(0 <= float(r['rating']) <= 10 and not r['area'].isdigit() for r in result['hotels'])
+    filtered = client.post('/api/v1/travel/search/advanced', json={'city':'Bangkok','min_rating':8}).json()
+    assert filtered['total_results'] == 1
+    assert all(float(r['rating']) >= 8 for r in filtered['hotels'])

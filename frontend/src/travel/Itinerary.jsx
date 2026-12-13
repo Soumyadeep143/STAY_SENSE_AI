@@ -26,4 +26,3 @@ export default function Itinerary({items,onChange,onExplore}) {
     </div>
   </section>;
 }
-
