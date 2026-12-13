@@ -9,12 +9,17 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ConfigDict, Field, model_validator
-from fastapi.exceptions import RequestValidationError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
-from app.api.v1.gemini_endpoints import AdvancedSearchRequest, advanced_search, get_areas, get_cities
+from app.api.v1.gemini_endpoints import (
+    AdvancedSearchRequest,
+    advanced_search,
+    get_areas,
+    get_cities,
+)
 from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
