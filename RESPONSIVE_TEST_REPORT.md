@@ -48,3 +48,24 @@ A target-size audit flagged the featured cards: `button.stretched` measured 12x2
 Fix: the button is now the overlay itself (`position: absolute; inset: 0`), the `::after` is removed, and the visible circle remains the icon child. Measured control boxes after the change: 286x291 at 320 px, 356x330 at 390 px, 401x356 at 1366 px, each within 2 px of its card. The accessible name is `Explore <city>`, a click on the card's top-left corner navigates to `#destination/<city>`, and `:focus-within` still draws a 3 px outline.
 
 A regression test now asserts the control is larger than 44x44, within 4 px of the card's own box, and that a corner click navigates. Browser suite: 34 passed in 30.4s.
+
+## Touch targets at twelve viewports, live build, December 14, 2026
+
+Measured on the deployed alias with a real browser: every `a[href]`, `button`, `input`, `select`, `textarea` and `[role=button]` on the home page, with the checkbox inside its label and the visually hidden skip link excluded because it is 1x1 only until focused.
+
+| Viewport | Controls | Under 24x24 | Under 44x44 |
+|---|---:|---:|---:|
+| 320 x 568 | 19 | 0 | 0 |
+| 360 x 800 | 19 | 0 | 0 |
+| 375 x 812 | 19 | 0 | 0 |
+| 390 x 844 | 19 | 0 | 0 |
+| 430 x 932 | 19 | 0 | 0 |
+| 600 x 960 | 19 | 0 | 0 |
+| 768 x 1024 | 21 | 0 | 0 |
+| 1024 x 768 | 21 | 0 | 0 |
+| 1280 x 800 | 21 | 0 | 0 |
+| 1366 x 768 | 21 | 0 | 0 |
+| 1440 x 900 | 21 | 0 | 0 |
+| 1920 x 1080 | 21 | 0 | 0 |
+
+Two fixes got there. The hero search input was 35 px tall and is now 44 px (`min-height`), and the footer photo-credit links were 36 px tall and are now 44 px (`inline-flex` with `min-height`). The featured card control was the other: it measured 12x2 and is now the whole card. The results page measured 0 under 24 and 0 under 44 at 320 px; itinerary and planner routes were spot-checked at mobile width.
