@@ -59,3 +59,19 @@ test('source coverage and lodging comparison distinguish unavailable fields from
   const lodging=page.locator('.trip-result section').first();await expect(lodging).toContainText(name);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+
+test('planner map plots the lodging reference and stops and degrades when tiles fail', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.route('https://tile.openstreetmap.org/**',route=>route.abort());
+  await page.goto('/#plan');await fill(page);
+  await page.getByRole('button',{name:'Build itinerary'}).click();
+  await page.getByRole('button',{name:'Show map on this page'}).click();
+  const region=page.getByRole('region',{name:/Map of the lodging reference and itinerary stops in Paris/});
+  await expect(region).toBeVisible();
+  const markers=await region.locator('path.leaflet-interactive').count();
+  expect(markers).toBeGreaterThan(3);
+  await expect(page.getByText(/Map tiles couldn/)).toBeVisible({timeout:15000});
+  await expect(page.getByRole('button',{name:'Hide map'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

@@ -23,3 +23,5 @@
 .skip:not(:focus){width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden}.trip-result>.map-card,.trip-result>.plan-day,.trip-result>header{max-width:780px}.real-planner .coverage{max-width:780px}
 
 .lodging-choices{max-width:780px;margin-top:12px}.lodging-comparison{display:grid;gap:8px;margin-top:12px}.lodging-comparison article{display:flex;flex-direction:column;padding:10px;min-width:0;border:1px solid var(--border);border-radius:12px}.lodging-comparison article>dl{margin-top:auto}.lodging-comparison dl{display:grid;grid-template-columns:minmax(70px,.8fr) minmax(0,1.2fr);gap:5px;font-size:.8rem}.lodging-comparison dd{margin:0;overflow-wrap:anywhere}.lodging-comparison .plan-place{grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:1024px){.lodging-comparison{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.planner-map-card .interactive-map{height:320px}

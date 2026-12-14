@@ -36,3 +36,5 @@ The `#plan` view was measured against the original adapter serving the productio
 | 768 × 1024, 1024 × 768, 1280 × 800, 1366 × 768, 1440 × 900, 1920 × 1080 | PASS |
 
 Command: `STAYSENSE_TEST_URL=http://127.0.0.1:4188 STAYSENSE_PLANNER_IMAGES=/tmp/staysense-evidence npm --prefix frontend test -- --timeout 12000` against the local adapter. Each size built the itinerary, asserted the five budget lines sum exactly to the entered cents, asserted no document horizontal overflow, and failed on any page error. The lodging comparison was checked at 390 px and 1366 px with a real browser screenshot inspected by eye, including card alignment after the layout fix. Not covered: physical devices, iOS Safari, Firefox, screen readers, and any measurement of the planner on the public alias.
+
+The itinerary map was opened at 390 x 844 and 1366 x 768 with live OSM tiles: both loaded tiles, plotted six points (the lodging reference plus five distinct stops), kept the OSM attribution visible and stayed inside the viewport width. The screenshots were inspected by eye. A blocked-tile run is covered by the automated test above, which asserts the status message instead of a blank map.

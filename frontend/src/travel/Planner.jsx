@@ -1,8 +1,9 @@
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {km,makePlan,readSnapshot,snapshot} from './plan';
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 const blank={city:'paris',start:'',end:'',party:'2',budget:'',nightly:'',hotel:''};
 const store='staysense-real-plans-v1';
+const PlannerMap=lazy(()=>import('./PlannerMap.jsx'));
 const initial=()=>{try{const a=JSON.parse(localStorage.getItem(store)||'[]');return Array.isArray(a)?a.filter(x=>x?.v===1&&x.input&&x.edits):[];}catch{return [];}};
 const readDraft=()=>{try{const value=localStorage.getItem(store+'-draft');return value?readSnapshot(encodeURIComponent(value)):null;}catch{return null;}};
 function Photo({place}) {
@@ -21,6 +22,11 @@ function LodgingChoices({city, selected, onSelect}) {
       <button type="button" className="button subtle" aria-pressed={selected===hotel.id} onClick={()=>onSelect(hotel.id)}>{selected===hotel.id?'Reference selected':'Use this lodging reference'}</button>
     </article>)}</div>}
   </section>;
+}
+function TripMap({plan}) {
+  const [open,setOpen]=useState(false);
+  const stops=plan.days.flatMap(day=>day.stops).filter((place,index,list)=>list.findIndex(item=>item.id===place.id)===index);
+  return <section className="map-card planner-map-card"><h2>Map of this itinerary</h2><p>Plots the published coordinates of your lodging reference and each scheduled stop. The points are the source records; no street entrance, walking route, distance or travel time is implied.</p><button type="button" className="button subtle" aria-expanded={open} aria-controls="planner-map" onClick={()=>setOpen(value=>!value)}>{open?'Hide map':'Show map on this page'}</button>{open&&<Suspense fallback={<p role="status">Loading map…</p>}><div id="planner-map"><PlannerMap city={plan.city} stay={plan.stay} stops={stops}/></div></Suspense>}</section>;
 }
 export default function Planner({encoded}) {
   const imported=readSnapshot(encoded);
@@ -48,6 +54,7 @@ export default function Planner({encoded}) {
     {plan?.stay&&<section className="trip-result" aria-label="Itinerary output"><header><h2>{plan.city.name} itinerary</h2><p>{plan.nights} nights · {plan.rooms} room(s) · No booking or availability check</p></header><div className="map-card"><h2>Budget allocation</h2><dl className="budget"><dt>{plan.isTarget?'Lodging spending target':'Lodging at your estimate'}</dt><dd>{money(plan.lodging)}</dd><dt>Food allowance</dt><dd>{money(plan.food)}</dd><dt>Local travel allowance</dt><dd>{money(plan.transport)}</dd><dt>Admission allowance</dt><dd>{money(plan.admission)}</dd><dt>Unallocated buffer</dt><dd>{money(plan.reserve)}</dd><dt>Total</dt><dd>{money(plan.budget)}</dd></dl><p>This allocation covers only lodging, local food, travel and admission. Flights, travel insurance and taxes are not separately estimated.</p><p>After lodging, 55% goes to food, 20% transport, 15% admission and the rest to buffer. This is a planning split, not observed local costs. Individual fares, meals and tickets are unknown.</p></div>
     <section className="map-card"><h2>Lodging reference · {plan.nights} nights</h2><Place place={plan.stay}/><p>{money(plan.perRoomNight)} per room/night is {plan.isTarget?'your budget target':'your supplied estimate'}, not this hotel’s rate. Confirm room capacity, rates and cancellation with the hotel.</p></section>
     {plan.days.map((d,i)=><section key={d.date} className="map-card plan-day"><h2>Day {i+1} <time dateTime={d.date}>{d.date}</time></h2><p>{d.overnight?'Overnight at your lodging reference.':'Checkout day. Confirm luggage and travel arrangements.'}</p><ol>{d.stops.map((p,idx)=><li key={`${p.id}-${idx}`}><Place place={p}/><p><a href={`https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${(idx?d.stops[idx-1]:plan.stay).coords.join(',')}%3B${p.coords.join(',')}`}>Check walking route</a> · Confirm access, opening and costs separately.</p><div className="plan-actions"><button className="button subtle" disabled={idx===0} onClick={()=>{const ids=d.stops.map(x=>x.id);[ids[idx-1],ids[idx]]=[ids[idx],ids[idx-1]];edit(i,ids);}}>Move earlier</button><button className="button subtle" onClick={()=>edit(i,d.stops.filter((_,k)=>k!==idx).map(x=>x.id))}>Remove stop</button></div></li>)}</ol>{d.stops.length===0&&<p>No sourced stop is scheduled yet.</p>}<label>Add a sourced stop <select value="" onChange={e=>{if(e.target.value&&d.stops.length<8)edit(i,[...d.stops.map(p=>p.id),e.target.value]);}}><option value="">Choose a place</option>{plan.city.suggestions.filter(p=>p.kind!=='hotel'&&!d.stops.some(x=>x.id===p.id)).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label></section>)}
+    <TripMap plan={plan}/>
     <div className="plan-actions"><button className="button primary" onClick={keep}>Save trip</button><button className="button subtle" onClick={()=>setShare(`${location.origin}${location.pathname}#plan/${encodeURIComponent(JSON.stringify(build))}`)}>Create share link</button><button className="button subtle" onClick={exportPlan}>Export JSON</button></div>{notice&&<p role="status">{notice}</p>}{share&&<label className="share-input">Anyone with this link can see these trip dates and budget. Only this trip snapshot is included.<input aria-label="Share link" value={share} readOnly onFocus={e=>e.currentTarget.select()}/></label>}</section>}
     </div></div></section>;
 }
