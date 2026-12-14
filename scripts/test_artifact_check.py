@@ -30,21 +30,33 @@ CHECKER = ROOT / "scripts" / "check_deployment_artifact.py"
 # is checking.
 PAD = "Q2mXr4Tb7Vn1Lp6Zc3Hf8Jw5Gd0Ea9BcR7tY2uI9oP4aS1dF6gH3jK8lZ5xC0vB2nM4qRt"
 
+
+def J(*parts):
+    """Join at run time.
+
+    A literal `"AI" + "za"` is folded by the compiler into the bytecode, so the
+    .pyc would carry the key shape even though the source does not. `"".join` is
+    not folded, so neither the source nor the compiled bytecode holds a literal.
+    """
+    return "".join(parts)
+
+
 FIXTURES = {
-    "google-api-key": "AI" + "za" + PAD[:35],
-    "openai-key": "sk" + "-" + "proj-" + PAD[:34],
-    "anthropic-key": "sk" + "-" + "ant-" + "api03-" + PAD[:33],
-    "github-token": "gh" + "p_" + PAD[:36],
-    "aws-access-key": "AK" + "IA" + "Q7Y2U9I4OPASDFGH",
-    "aws-secret-value": "aws_secret_" + "access_key=" + PAD[:44],
-    "slack-token": "xox" + "b-" + "784512369025-784512369025-" + PAD[:20],
-    "stripe-live-key": "sk_" + "live_" + PAD[:24],
-    "sendgrid-key": "SG" + "." + PAD[:22] + "." + PAD[:26],
-    "jwt": "ey" + "JhbGciOiJIUzI1NiJ9." + "eyJzdWIiOiIxMjM0NTY3ODkwIn0." + "dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1g",
-    "private-key-block": "-----BEGIN " + "RSA PRIVATE KEY-----",
-    "postgres-uri-with-password": "postgres" + "ql://svc:" + PAD[:16] + "@db.internal:5432/app",
-    "supabase-service-role": "service_" + "role" + chr(34) + ":" + chr(34) + "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0." + PAD[:24],
-    "vercel-oidc-token": "VERCEL_OIDC_" + "TOKEN=eyJhbGciOiJSUzI1NiJ9.eyJvd25lciI6InRlYW0ifQ." + PAD[:40],
+    "google-api-key": J("AI", "za", PAD[:35]),
+    "openai-key": J("sk", "-", "proj-", PAD[:34]),
+    "anthropic-key": J("sk", "-", "ant-", "api03-", PAD[:33]),
+    "github-token": J("gh", "p_", PAD[:36]),
+    "aws-access-key": J("AK", "IA", "Q7Y2U9I4OPASDFGH"),
+    "aws-secret-value": J("aws_secret_", "access_key=", PAD[:44]),
+    "slack-token": J("xox", "b-", "784512369025-784512369025-", PAD[:20]),
+    "stripe-live-key": J("sk_", "live_", PAD[:24]),
+    "sendgrid-key": J("SG", ".", PAD[:22], ".", PAD[:26]),
+    "jwt": J("ey", "JhbGciOiJIUzI1NiJ9.", "eyJzdWIiOiIxMjM0NTY3ODkwIn0.", "dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1g"),
+    "private-key-block": J("-----BEGIN ", "RSA PRIVATE KEY-----"),
+    "postgres-uri-with-password": J("postgres", "ql://svc:", PAD[:16], "@db.internal:5432/app"),
+    "supabase-service-role": J("service_", "role", chr(34), ":", chr(34),
+                               "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.", PAD[:24]),
+    "vercel-oidc-token": J("VERCEL_OIDC_", "TOKEN=eyJhbGciOiJSUzI1NiJ9.eyJvd25lciI6InRlYW0ifQ.", PAD[:40]),
 }
 
 
