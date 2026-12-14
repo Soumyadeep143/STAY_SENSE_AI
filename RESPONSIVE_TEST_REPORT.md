@@ -25,3 +25,14 @@ Every size checked heading visibility, hero image loading, responsive menu or de
 - Before rollout: [390px](docs/evidence/staysense-before-390.webp), [1366px](docs/evidence/staysense-before-1366.webp). The prior public build told users to start a localhost API.
 - After rollout: [320px](docs/evidence/staysense-explore-320.webp), [390px](docs/evidence/staysense-explore-390.webp), [768px](docs/evidence/staysense-explore-768.webp), [1366px](docs/evidence/staysense-explore-1366.webp), [1920px](docs/evidence/staysense-explore-1920.webp).
 - Main workflows: [390px catalog results](docs/evidence/staysense-results-390.webp), [390px itinerary](docs/evidence/staysense-itinerary-390.webp), [1366px interactive city map](docs/evidence/staysense-map-1366.webp).
+
+## Real-place planner, local candidate (not live)
+
+The `#plan` view was measured against the original adapter serving the production build locally, not on the public alias, which still serves the earlier sample catalog release.
+
+| Viewport | Result |
+|---|---|
+| 320 × 568, 360 × 800, 375 × 812, 390 × 844, 430 × 932, 600 × 960 | PASS |
+| 768 × 1024, 1024 × 768, 1280 × 800, 1366 × 768, 1440 × 900, 1920 × 1080 | PASS |
+
+Command: `STAYSENSE_TEST_URL=http://127.0.0.1:4188 STAYSENSE_PLANNER_IMAGES=/tmp/staysense-evidence npm --prefix frontend test -- --timeout 12000` against the local adapter. Each size built the itinerary, asserted the five budget lines sum exactly to the entered cents, asserted no document horizontal overflow, and failed on any page error. The lodging comparison was checked at 390 px and 1366 px with a real browser screenshot inspected by eye, including card alignment after the layout fix. Not covered: physical devices, iOS Safari, Firefox, screen readers, and any measurement of the planner on the public alias.

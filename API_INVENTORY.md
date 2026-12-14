@@ -12,6 +12,8 @@ Production origin: https://staysense-ai-wheat.vercel.app. Requests on that origi
 | Itinerary and recent searches | No | Local | `localStorage` | No mutable server endpoint | User edits and reload persistence | PASS |
 | Interactive city map | Yes | GET | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | Public OSM raster tiles, no proxy or key | Leaflet map only upon open; attribution and external alternative | PASS for load, zoom, popup and outage fallback |
 | Hotel-level coordinates | No provider currently | None | N/A | Source CSV does not contain coordinates | Neighborhood map search only; never invented pins | NOT APPLICABLE |
+| Planner place records | Yes, static asset | GET | `/planner/cities.json` | Static file from `frontend/public`; no Python handler | Fetched once on `#plan` load; a failed load shows an explicit error instead of an empty planner | PASS locally, not live |
+| Planner trip planning | No | Local | In-browser `frontend/src/travel/plan.js` | No request | Dates, travelers, budget allocation, itinerary, comparison, share, save, export | PASS locally |
 | Booking or live inventory | Would need provider | None | None used | No calendar, quote, reservation, or booking APIs | Clearly not offered | NOT APPLICABLE |
 | Agentic/Gemini recommendations | Yes for original AI workflow | POST | Legacy `/api/v1/agents/*`, no public adapter routing | Requires working tool integrations and server-only Gemini key | No placeholder AI control on public catalog | BLOCKED |
 | Vector retrieval | Yes for original RAG workflow | Internal | FAISS + embedding model | Legacy missing class and unreadable index | Not represented as live | FAIL |
