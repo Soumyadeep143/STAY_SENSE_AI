@@ -5,10 +5,15 @@
 | Production browser tests | `STAYSENSE_TEST_URL=https://staysense-ai-wheat.vercel.app npm test` | 16 passed in 22.8s. Includes 12 requested sizes plus ultrawide, validation, actual catalog call, compare, save, move, delete, history, reload persistence, reduced motion, keyboard, touch, and delayed/failed search, neighborhood and tile recovery. |
 | Public adapter plus existing core | `cd backend && python -m pytest -q tests/test_catalog_adapter.py tests/test_api.py tests/test_agents.py tests/test_services.py` | 9 passed. Four pre-existing tests and five new adapter tests. |
 | Full legacy Python suite | `cd backend && HF_HUB_OFFLINE=1 python -m pytest -q tests` (after embedding model had been fetched) | Baseline `b641030`: 10 passed, 7 failed; redesigned tree: 15 passed, 7 failed. Same seven test names and failure types; no existing test deleted, skipped or weakened. |
+| Local planner and comparison suite, December 14 | `STAYSENSE_TEST_URL=http://127.0.0.1:4188 npm --prefix frontend test -- --timeout 12000` against the original adapter serving the production build | 32 passed in 28.4s, including the 12 required viewport sizes, the catalog workflows, and the lodging comparison test that asserts `Not checked` / `Not sourced` fields, a selected reference reaching the itinerary, and no horizontal overflow at 390 px. |
 | Frontend production build | `npm run build` | Vite 6.4.6, 40 modules, ~2.5s local. Main JS 161.73 kB / 53.03 kB gzip. Leaflet is separate (150.96 kB / 44.04 kB gzip, requested on opening map). |
 | Lint and type checks | `npm run lint --prefix frontend`; `npm run typecheck --prefix frontend`; `ruff check api backend/tests/test_catalog_adapter.py` | PASS. JS checking covers redesigned files, not a migration of the legacy source. |
 | Frontend dependency advisory check | `npm audit --prefix frontend` | Zero findings in resolved frontend dependency graph. |
 | Public Python dependency advisory check | Resolve `requirements.txt` in clean Python 3.12 environment; audited all 13 resolved packages with `pip-audit --disable-pip --no-deps -r <resolved.txt>` | No known vulnerabilities reported. Does not cover the self-hosted legacy agent dependency set. |
+
+## Local run observation, December 14
+
+One run of the enlarged suite (first execution after the comparison test was added) failed `search validation, filters, compare, save, history and persistent timeline` at the skip-link focus assertion (`toBeFocused` on the `Skip to content` link after one Tab). The same test passed twice in isolation and the full suite passed twice afterwards (32 passed, 28.8s and 28.5s, then 32 passed in 28.4s after the stylesheet change). Recorded as an observed flake in the existing shell test, not a planner regression and not a passing result for that run.
 
 ## Remaining test failures
 
