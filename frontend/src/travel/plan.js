@@ -8,9 +8,9 @@ function dateMillis(value) {
   const time=Date.parse(value+'T00:00:00Z');
   return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value ? time : NaN;
 }
-const km=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*111*Math.cos(a[0]*Math.PI/180));
+export const km=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*111*Math.cos(a[0]*Math.PI/180));
 export function makePlan(cities,input,overrides={}) {
-  const city=cities[input.city], start=dateMillis(input.start), end=dateMillis(input.end), nights=(end-start)/dayMs;
+  const city=Object.hasOwn(cities,input.city)?cities[input.city]:null, start=dateMillis(input.start), end=dateMillis(input.end), nights=(end-start)/dayMs;
   const budget=cents(input.budget), custom=input.nightly==='' ? null : cents(input.nightly), party=Number(input.party);
   if(!city||!Number.isInteger(nights)||nights<1||nights>14||!Number.isInteger(party)||party<1||party>12||!budget||(input.nightly!==''&&custom===null))throw Error('Choose a supported city, enter 1–14 nights, 1–12 travelers and a valid USD budget.');
   const rooms=Math.ceil(party/2);

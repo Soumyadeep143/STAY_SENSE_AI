@@ -44,3 +44,18 @@ test('shortfall, saved and shared trip, editing, reload and export',async({page,
   await page.getByRole('button',{name:'Open navigation'}).click();await expect(page.getByRole('link',{name:'My itinerary'})).toBeVisible();await expect(page.getByRole('link',{name:'Recent searches'})).toBeVisible();
   await c.close();
 });
+
+
+test('source coverage and lodging comparison distinguish unavailable fields from facts', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/#plan');await fill(page);
+  await expect(page.getByText('Hotels: 418 mapped, 75 with reusable photos')).toBeVisible();
+  await page.getByRole('button',{name:'Compare lodging references'}).click();
+  const cards=page.locator('.lodging-comparison article');await expect(cards).toHaveCount(3);
+  await expect(cards.first()).toContainText('Not checked');await expect(cards.first()).toContainText('Cancellation');
+  await expect(cards.first()).toContainText('Not sourced');
+  const name=await cards.nth(1).locator('strong').innerText();
+  await cards.nth(1).getByRole('button',{name:'Use this lodging reference'}).click();
+  await page.getByRole('button',{name:'Build itinerary'}).click();
+  const lodging=page.locator('.trip-result section').first();await expect(lodging).toContainText(name);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
