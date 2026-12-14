@@ -1,6 +1,6 @@
 # StaySense security and privacy review
 
-Scope: source and production behavior of the public Vercel catalog, itinerary, and map, not a penetration test or assessment of future providers. See TEST_REPORT.md for commands and executed results.
+Scope: source and production behavior of the public Vercel catalog, itinerary, and map, not a penetration test or assessment of future providers. See TEST_REPORT.md for commands and executed results. **Deployment state:** the live alias runs `4d439e3bd24559c8fa31539727a221b648db0627`; the planner controls described here exist on `main` only and were reviewed from source and local tests, not from a public deployment.
 
 | Area | Result | Control or gap |
 |---|---|---|

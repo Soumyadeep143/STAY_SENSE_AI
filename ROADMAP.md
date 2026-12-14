@@ -17,7 +17,9 @@ The next decision for live data is approval and credentials from a provider with
 
 ## P1: independently useful local trip planning
 
-Date/guest inputs, richer filters and comparison, saved trips, mobile-first event editing, clearly labeled budget estimates and exports. Plan export should work before share links; any externally readable link needs a privacy decision. Do not imply checked availability if these capabilities are added ahead of an authorized provider. This work has not started in this P0 release.
+Date/guest inputs, richer filters and comparison, saved trips, mobile-first event editing, clearly labeled budget estimates and exports. Plan export should work before share links; any externally readable link needs a privacy decision. Do not imply checked availability if these capabilities are added ahead of an authorized provider.
+
+Status on `main`, December 14, 2026: repository only. This work is implemented and verified locally, and is not deployed. The planner covers the two destinations with enough measured data (Paris, New York City), takes dates and travelers, allocates a USD budget to the cent with an explicit shortfall, compares lodging references with price, amenities and cancellation marked not checked or not sourced, maps the lodging reference and scheduled stops, and supports saved trips, fragment-only share links, stop editing and reordering, and JSON export. Local browser suite: 33 passed; Python suite: 28 passed. The live alias still runs the P0 sample catalogue release (`4d439e3`), where `/planner/cities.json` is `404`.
 
 ## P2: authorized commerce and collaboration
 

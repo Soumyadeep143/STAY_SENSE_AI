@@ -1,0 +1,39 @@
+# Environment files of every shape: the function reads production configuration
+# from the Vercel project environment, never from a file in the repository.
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+**/*.env
+
+# Caches and bytecode
+.pytest_cache/
+**/.pytest_cache/
+**/__pycache__/
+**/*.pyc
+.mypy_cache/
+.ruff_cache/
+
+# Tests, fixtures and test artifacts
+backend/tests/
+frontend/tests/
+test-results/
+playwright-report/
+**/playwright-report/
+**/test-results/
+coverage/
+.coverage
+htmlcov/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Documentation, editor and CI files the function never reads
+*.md
+docs/
+.github/
+.vscode/
+.idea/
+*.log

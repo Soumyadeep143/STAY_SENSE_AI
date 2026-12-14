@@ -2,6 +2,8 @@
 
 **Target users.** Independent travelers researching neighborhoods and comparing accommodation options before committing money, initially solo travelers planning in a single browser. A travel agency, hotel booking engine, and personal safety assessment service are out of scope for the current release.
 
+**Deployment state, December 14, 2026.** Deployed: the sample catalogue release at commit `4d439e3bd24559c8fa31539727a221b648db0627`, verified by byte-matching a local build of that commit to the live assets, serving the labelled sample catalogue, its API, the browser-local itinerary and the city map. Repository only: the real-place planner described in the P1 rows below, with its comparison, map, saved trips, share links and export, all verified locally and none of it publicly reachable, because `/planner/cities.json` returns `404` on the alias while the Vercel build is refused.
+
 **Problem and journey.** Find a catalog city → set nightly budget, neighborhood and sample rating filters → compare up to three stays → view the city map or the external fallback → save an option, add and reorder itinerary stops → reload to confirm the plan persists. Avoid treating unchecked examples as bookable properties. No action contacts a property, changes availability or reserves inventory.
 
 | Requirement | Current implementation | Acceptance |
@@ -15,3 +17,21 @@
 **API and storage.** FastAPI reads versioned demo CSV. User itinerary is stored locally in the current browser; no multi-user accounts or cloud sync required for P0. Account/workspace isolation would be required if cross-device private plans are added later. Use provider cancellation policies only when present and do not fill missing terms.
 
 **Security and operations.** Same-origin HTTPS; no credential in browser or code; public endpoint types and bounds; log and surface generic failures; no booking or payment. Deploy by GitHub push and use documented rollback. Product is not fully VERIFIED while authorized live accommodation or applicable legacy capabilities remain unavailable.
+
+## P1 audit against the directive, December 14, 2026
+
+Each row states what exists, how it was verified, and the limit that remains. None of this is deployed.
+
+| P1 item | Implementation | Evidence | Honest limit |
+|---|---|---|---|
+| Destination discovery | The planner's destination control lists only the two places with enough measured records, and the coverage card lists the supported cities with per-category counts and photo gaps | Planner viewport tests; coverage assertions in the comparison test | Only Paris and New York City can be planned; there is no free-text destination entry, by design |
+| Date and guest selection | Check-in and check-out dates (1-14 nights) and travelers (1-12) with a validation message | Planner viewport tests; invalid-input path in the shortfall test | No property calendar, occupancy or availability is consulted |
+| More useful accommodation filters | Catalogue: min and max price, neighbourhood, rating, room type, language and family flags. Planner: lodging reference selection per city | Catalogue suite (`search validation, filters, compare, save, history and persistent timeline`) | No amenity filter, because no source in use supplies amenity data |
+| Compare price, amenities, location, cancellation where available | Catalogue comparison shows area, example nightly price, rating and type. Planner comparison shows straight-line distance and marks price, amenities and cancellation as `Not checked` / `Not sourced` | `source coverage and lodging comparison distinguish unavailable fields from facts` | No authorized source supplies amenities or cancellation terms, so those fields are named as missing rather than filled |
+| Map-based accommodation discovery | Catalogue city map (Leaflet, tiles on user action, fallback) and the planner's itinerary map of the lodging reference and scheduled stops | Live catalogue map test; `planner map plots the lodging reference and stops and degrades when tiles fail` | Tile positions are source coordinates; no entrance, route, distance or travel time is implied |
+| Saved trips | Up to 10 plans in `localStorage` under `staysense-real-plans-v1`, plus the working draft key | `shortfall, saved and shared trip, editing, reload and export` | Device-local only; no account, sync or recovery |
+| Shareable itineraries | Fragment-only link with an 8,000-character schema-validated cap and a notice that anyone with the link sees the dates and budget | Same test; `readSnapshot` validation | The link carries only the trip snapshot; no server storage, no revocation |
+| Travel budget estimation | Integer-cent allocation across lodging, food, local travel, admission and buffer, with an explicit shortfall instead of a plan when lodging exceeds the budget | All 12 viewport tests assert the five lines sum exactly to the entered cents | A planning split, not observed local costs; a user-supplied nightly figure is never labelled a property rate |
+| Itinerary editing and reordering | Move earlier, remove and add sourced stops per day; catalogue itinerary add, move and delete | Both itinerary tests | Stops are limited to records with sourced coordinates |
+| Mobile-friendly trip planning | Measured at 12 widths from 320 to 1920 with no horizontal overflow and 44 px targets | Planner viewport tests; catalogue 12-size suite on the alias | No physical device, iOS Safari, Firefox or screen-reader run |
+| Export itineraries | JSON download containing the plan, its allowances and a note that they are not quotes | Export path in the saved/shared/export test | File stays on the device; no share link is created by exporting |

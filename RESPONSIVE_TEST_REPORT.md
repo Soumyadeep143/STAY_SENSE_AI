@@ -26,6 +26,8 @@ Every size checked heading visibility, hero image loading, responsive menu or de
 - After rollout: [320px](docs/evidence/staysense-explore-320.webp), [390px](docs/evidence/staysense-explore-390.webp), [768px](docs/evidence/staysense-explore-768.webp), [1366px](docs/evidence/staysense-explore-1366.webp), [1920px](docs/evidence/staysense-explore-1920.webp).
 - Main workflows: [390px catalog results](docs/evidence/staysense-results-390.webp), [390px itinerary](docs/evidence/staysense-itinerary-390.webp), [1366px interactive city map](docs/evidence/staysense-map-1366.webp).
 
+**Deployment state:** the catalogue measurements below come from the live alias (`4d439e3bd24559c8fa31539727a221b648db0627`). The planner measurements come from a local server and are labelled as such; the planner is not public, because `/planner/cities.json` returns `404` on the alias.
+
 ## Real-place planner, local candidate (not live)
 
 The `#plan` view was measured against the original adapter serving the production build locally, not on the public alias, which still serves the earlier sample catalog release.

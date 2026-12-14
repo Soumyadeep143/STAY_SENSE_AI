@@ -2,6 +2,8 @@
 
 Production origin: https://staysense-ai-wheat.vercel.app. Requests on that origin are same-origin, no stored secret or user identity required. Catalog data originates in the repo's example CSV, not a current external inventory provider.
 
+**Deployment state:** rows marked `PASS` were verified on the alias, which runs `4d439e3bd24559c8fa31539727a221b648db0627`. Rows marked `PASS locally, not live` are implemented and tested in the repository only; the alias returns `404` for `/planner/cities.json`, so no planner asset or endpoint is public.
+
 | Feature | Required API | Method | Endpoint/provider | Backend implementation | Frontend integration | Status |
 |---|---|---|---|---|---|---|
 | Catalog readiness | Yes | GET | `/api/v1/travel/health` | Public ASGI adapter | Deployment smoke check, not a decorative UI metric | PASS |

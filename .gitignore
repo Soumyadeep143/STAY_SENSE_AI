@@ -85,3 +85,6 @@ ehthumbs.db
 !backend/requirements.txt
 frontend/test-results/
 frontend/playwright-report/
+.vercel/
+.vercel
+.env*

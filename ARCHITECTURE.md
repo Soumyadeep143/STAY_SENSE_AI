@@ -1,5 +1,7 @@
 # StaySense architecture
 
+**Deployment state, December 14, 2026:** the public alias runs `4d439e3bd24559c8fa31539727a221b648db0627` and serves only the sample catalogue, its API, the browser-local itinerary and the city map. Everything described under "Real-place itinerary planner" exists on `main` and is verified locally but is not publicly reachable: `/planner/cities.json` returns `404` on the alias because the Vercel build is refused (see DEPLOYMENT_REPORT.md).
+
 ```
 Browser (React + Vite) -> same-origin catalog API (FastAPI / api/index.py)
                      -> localStorage (itinerary, recent searches)

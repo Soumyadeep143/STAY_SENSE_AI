@@ -1,5 +1,11 @@
 # StaySense test report
 
+## Deployment state, December 14, 2026
+
+Deployed and measured on the live alias: `4d439e3bd24559c8fa31539727a221b648db0627` (byte-matched to a local build of that commit). Production browser suite there: 18 passed in 21.8s. Python suite for the same tree: 28 passed.
+
+Repository only on `main`, verified locally against the original adapter serving the production build: the real-place planner, its lodging comparison, its itinerary map and the share, save and export flow. Local browser suite: 33 passed in 30.2s. None of that is publicly reachable while the Vercel build is refused; `/planner/cities.json` is `404` on the alias.
+
 | Check | Command / evidence | Outcome |
 |---|---|---|
 | Production browser tests | `STAYSENSE_TEST_URL=https://staysense-ai-wheat.vercel.app npm test` | 16 passed in 22.8s. Includes 12 requested sizes plus ultrawide, validation, actual catalog call, compare, save, move, delete, history, reload persistence, reduced motion, keyboard, touch, and delayed/failed search, neighborhood and tile recovery. |
@@ -11,9 +17,17 @@
 | Frontend dependency advisory check | `npm audit --prefix frontend` | Zero findings in resolved frontend dependency graph. |
 | Public Python dependency advisory check | Resolve `requirements.txt` in clean Python 3.12 environment; audited all 13 resolved packages with `pip-audit --disable-pip --no-deps -r <resolved.txt>` | No known vulnerabilities reported. Does not cover the self-hosted legacy agent dependency set. |
 
-## Local run observation, December 14
+## Skip-link focus flake, diagnosed and fixed, December 14
 
-One run of the enlarged suite (first execution after the comparison test was added) failed `search validation, filters, compare, save, history and persistent timeline` at the skip-link focus assertion (`toBeFocused` on the `Skip to content` link after one Tab). The same test passed twice in isolation and the full suite passed twice afterwards (32 passed, 28.8s and 28.5s, then 32 passed in 28.4s after the stylesheet change). Recorded as an observed flake in the existing shell test, not a planner regression and not a passing result for that run.
+The first run of the enlarged suite failed the skip-link focus assertion once, and it failed again later, so it was investigated rather than re-run. Reproduction: running the itinerary map test immediately before `search validation, filters, compare, save, history and persistent timeline` failed the assertion about one run in three, while the test passed eight times out of eight on its own.
+
+Cause: not a product defect. `Tab` only reaches the document when the page owns keyboard focus. After a test that aborts OSM tile requests and closes a Leaflet map, the next page can come up without window focus, so the first `Tab` goes nowhere and the skip link never receives it. The component markup was checked: the skip link is a stable element outside the suspense boundary and is not remounted.
+
+Fix: the test now calls `page.bringToFront()` and waits for `document.hasFocus()` before pressing `Tab`, so it asserts the skip link rather than the browser's focus state. Four consecutive paired runs passed after the change, and the full suite passed at 33 tests.
+
+## Verification against the prebuilt deployment artifact, December 14
+
+The full browser suite was run against the locally built Vercel artifact (`.vercel/output/static` served by the original adapter) rather than a dev server, because that is what would ship: 33 passed in 30.7s. Artifact smoke checks: `/` 200, `/planner/cities.json` 200, a planner photo 200, `/api/v1/travel/health` returns `ok`.
 
 ## Remaining test failures
 
