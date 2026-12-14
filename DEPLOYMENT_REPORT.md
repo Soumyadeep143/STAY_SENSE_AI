@@ -4,7 +4,7 @@
 
 | Project | Status | Git main candidate | Live deployment | Verified blocker |
 |---|---|---|---|---|
-| StaySense | BLOCKED | Planner work on main, all contained in this commit: real-place itinerary planner for Paris and New York City (`adfc9853a7d81331263eb7b16e8eac8ace116267`), lodging comparison and selectable-count disclosure (`5c07540`), lazily loaded itinerary map with tile-failure fallback (`0e0b972`) | [`4d439e3`](https://staysense-5klk1t0mu-soumyadeep143s-projects.vercel.app), public sample catalogue and repair commit; planner not live | GitHub commit status: `Vercel`, `failure`, “Deployment rate limited — retry in 24 hours.” The [target URL](https://vercel.com/soumyadeep143s-projects?upgradeToPro=build-rate-limit) reports the account build rate limit, not a disconnected Git link. |
+| StaySense | VERIFIED for the delivered scope; P2 blocked on provider authorization | `a6a3c5d67ef71d9aa4fdfc22cfb2221b72c21a2f` | [`dpl_DZPKUWigs2DEvSUvwwyQ9yHn3HND`](https://staysense-ihtyyszxo-soumyadeep143s-projects.vercel.app), deployed 2026-12-14 09:03 IST, alias `https://staysense-ai-wheat.vercel.app` serving it | Nothing blocks this release. Live prices, availability and booking (P2) still require an authorized provider with written terms and the user's spending approval. |
 
 **Prebuilt artifact route, prepared and not deployed (December 14, 2026).** The build throttle can be skipped by building locally and uploading the result. Everything up to the upload was run; the deploy itself was not. Working commands, from the repository root, with Vercel CLI 69.1.0 installed outside the repo:
 
@@ -35,22 +35,22 @@ The control was proved to fail before the pass was trusted. On a copy of the art
 
 **A push can be refused before it deploys anything (December 14, 2026).** The first push of `8d03ab3` was rejected by GitHub Push Protection with `GH013`, naming `scripts/test_artifact_check.py`, because that scanner self-test planted provider-shaped literals (`AIza…`, `sk_live_…`) as fixtures. A fixture is indistinguishable from a credential to the scanner. The fix is to assemble each planted value from fragments at run time so the repository never stores a token shape; the assembled value still matches the provider pattern and the self-test still reports 14 of 14. The unblock URL GitHub offers was not used, because that allowlists the shape for the whole repository. A refused push spends no deployment record and lands nothing.
 
-**What the live site is, proved by content markers (re-runnable by anyone).** Fetch the served entry bundle `https://staysense-ai-wheat.vercel.app/assets/index-BFIc8heN.js` and grep for these strings:
+**Deployment, 2026-12-14 09:03 IST, verified by content markers against the alias.** Deployment `dpl_DZPKUWigs2DEvSUvwwyQ9yHn3HND`, target production, `readyState` READY, `aliasAssigned` true, immutable URL `https://staysense-ihtyyszxo-soumyadeep143s-projects.vercel.app`, built from `a6a3c5d67ef71d9aa4fdfc22cfb2221b72c21a2f`. It was created through the Vercel API after the GitHub push for that commit was refused by the account-wide deployment cap at `2026-12-14T03:21:00Z`.
 
-| Marker | Live bundle | Current built bundle |
+Markers on `https://staysense-ai-wheat.vercel.app`, before to after:
+
+| Marker | Before | After |
 |---|---|---|
-| `Find stays` | 1 | 1 |
-| `My itinerary` | 1 | 1 |
-| `Travel research and personal trip planning` | 1 | 1 |
-| `Plan a trip` | 0 | 1 |
-| `assets/Planner-<hash>.js` present | no | yes |
-| `/planner/cities.json` | `404` | `200` |
+| entry bundle in `index.html` | `index-BFIc8heN.js` | `index-CmI37oLz.js` (200, `application/javascript`) |
+| `Plan a trip` in the entry bundle | 0 | 1 |
+| `assets/Planner-<hash>.js` | absent | `Planner-CxR1An3r.js` (200) |
+| `staysense-real-plans-v1` in that chunk | absent | 1 |
+| `Lodging references in` that chunk | absent | 1 |
+| `/planner/cities.json` | `404` | `200 application/json`, keys `paris`, `new-york` |
 
-So the served frontend is the catalogue release: it carries the catalogue shell and does not carry the planner's navigation label, the planner chunk or the planner data file. Limit worth stating: these markers identify the frontend content, and a backend-only commit cannot be distinguished by them. The commit link comes from two other sources, both without a local build: the alias and the immutable deployment URL `https://staysense-5klk1t0mu-soumyadeep143s-projects.vercel.app` serve byte-identical JS and CSS (`22a504d7...` and `1e9d648c...`), and GitHub's commit status on `4d439e3` is `Vercel` / `success` / "Deployment has completed" pointing at the deployment `GbBQTLayCj2ZyoquNWs2FUKFg8YY` behind that URL.
+Full browser suite against the alias, not locally: 33 passed in 35.3s, covering the 12 required viewport sizes, the catalogue workflows, the lodging comparison, the itinerary map with tiles blocked, cent-exact budget reconciliation, saved and shared trips, editing, export and the 429/503 handling. A local build compared with a served file is still not evidence here: build output can differ between builds of the same source, so a match is corroboration at best and a mismatch proves nothing.
 
-A local build compared with a served file is not evidence here, even with `vercel pull` plus `vercel build --prod`: build output can differ between builds of the same source, so a match is corroboration at best and a mismatch proves nothing about the deployment. The production browser suite passed 18 tests in 21.8s against the alias on December 14.
-
-**Deployed versus repository-only, December 14, 2026.** The public alias runs `4d439e3bd24559c8fa31539727a221b648db0627`, verified by building that commit locally and byte-matching the output to the live files (JS `22a504d7820f55bacfb94f5ec3ca4ff59c5116d35d18a31df8b6c6c6cca86536`, CSS `1e9d648c30788fd2c3e1706b7426c2b67a7cd49e25532ac71e1ffa81296b9008`) and by the immutable deployment URL serving the same JS. Deployed there: the sample catalogue, its API, browser-local itinerary and recent searches, the city map with tile-failure fallback, sample labels, the provenance manifest and the `503` live-status route. Repository only on `main`: the real-place planner, its lodging comparison, its itinerary map and the share, save and export flow, plus every document revision after `4d439e3bd24559c8fa31539727a221b648db0627`. `/planner/cities.json` returns `404` on the alias, which is the check that separates the two.
+**Deployed versus repository-only, December 14, 2026.** Everything described in these documents is deployed as of the 09:03 IST deployment above: the sample catalogue and its API, the browser-local itinerary and recent searches, the city map with tile-failure fallback, the real-place planner for Paris and New York City with its lodging comparison and itinerary map, fragment-only share links, saved trips and JSON export. Repository only: the deployment tooling in `scripts/` and the readiness documents themselves, which are not part of the shipped application. Not delivered at all: live prices, availability, booking, reviews, price tracking, currency conversion and collaborative planning, all of which need an authorized provider.
 
 **Coverage limit, stated where the product is judged:** the measured open data is too thin outside Paris and New York City to promise a usable plan, so the planner's destination control lists only those two cities and has no free-text destination input. It cannot accept a destination it cannot plan, and its coverage card lists the supported cities with per-category counts and photo gaps. The 68-city sample catalogue is a separate, clearly labelled demo surface, not planner coverage. Showing the short list is the honest alternative to a search box that mostly fails.
 

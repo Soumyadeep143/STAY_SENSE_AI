@@ -40,3 +40,11 @@ The `#plan` view was measured against the original adapter serving the productio
 Command: `STAYSENSE_TEST_URL=http://127.0.0.1:4188 STAYSENSE_PLANNER_IMAGES=/tmp/staysense-evidence npm --prefix frontend test -- --timeout 12000` against the local adapter. Each size built the itinerary, asserted the five budget lines sum exactly to the entered cents, asserted no document horizontal overflow, and failed on any page error. The lodging comparison was checked at 390 px and 1366 px with a real browser screenshot inspected by eye, including card alignment after the layout fix. Not covered: physical devices, iOS Safari, Firefox, screen readers, and any measurement of the planner on the public alias.
 
 The itinerary map was opened at 390 x 844 and 1366 x 768 with live OSM tiles: both loaded tiles, plotted six points (the lodging reference plus five distinct stops), kept the OSM attribution visible and stayed inside the viewport width. The screenshots were inspected by eye. A blocked-tile run is covered by the automated test above, which asserts the status message instead of a blank map.
+
+## Featured destination card control, December 14, 2026
+
+A target-size audit flagged the featured cards: `button.stretched` measured 12x2 inside a card of roughly 286x130. The code showed both halves of the problem were real. The button was `position: static; width: auto; height: auto`, with the visible 44 px circle drawn by an absolutely positioned child SVG, while a `.stretched::after` overlay made the whole card clickable. A touch user could hit the card, but the interactive element's own box was 12x2, which is what a target-size audit and some assistive technology measure.
+
+Fix: the button is now the overlay itself (`position: absolute; inset: 0`), the `::after` is removed, and the visible circle remains the icon child. Measured control boxes after the change: 286x291 at 320 px, 356x330 at 390 px, 401x356 at 1366 px, each within 2 px of its card. The accessible name is `Explore <city>`, a click on the card's top-left corner navigates to `#destination/<city>`, and `:focus-within` still draws a 3 px outline.
+
+A regression test now asserts the control is larger than 44x44, within 4 px of the card's own box, and that a corner click navigates. Browser suite: 34 passed in 30.4s.

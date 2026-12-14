@@ -184,3 +184,21 @@ test('live status never returns sample records or claims connectivity',async({re
   expect(await r.json()).toMatchObject({code:'live_provider_not_configured',source:null});
   expect(await r.json()).not.toHaveProperty('hotels');
 });
+
+
+test('featured destination card is one full-size control, not a decorative icon', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const card=page.locator('.destination-card').first();
+  await card.scrollIntoViewIfNeeded();
+  const button=card.locator('button.stretched');
+  await expect(button).toHaveAccessibleName(/^Explore /);
+  const box=await button.boundingBox();
+  const cardBox=await card.boundingBox();
+  expect(box.width).toBeGreaterThan(44);
+  expect(box.height).toBeGreaterThan(44);
+  expect(Math.abs(box.width-cardBox.width)).toBeLessThan(4);
+  expect(Math.abs(box.height-cardBox.height)).toBeLessThan(4);
+  await page.mouse.click(cardBox.x+8,cardBox.y+8);
+  await expect(page).toHaveURL(/#destination\//);
+});
