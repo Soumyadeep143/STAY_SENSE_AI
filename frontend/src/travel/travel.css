@@ -121,6 +121,8 @@
 @media(min-width:660px){.verdict-image{max-height:240px}}
 
 .line-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 9px;max-width:340px}
+.cost-table-scroll{overflow-x:auto;max-width:100%}
+.cost-table .line-photos{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;max-width:232px}
 .line-photos .line-photo{margin:0;min-width:0;max-width:none}
 .photo-label{display:block;font-size:.58rem;line-height:1.35;letter-spacing:.03em;text-transform:uppercase;font-weight:700;color:#6a5a3f;background:#f4efe1;border:1px solid #e2d9c4;border-radius:6px;padding:3px 5px;margin:5px 0 3px;white-space:normal;overflow-wrap:normal}
 .transport-body{display:flex;gap:11px;align-items:flex-start;flex-wrap:wrap;margin-top:9px}

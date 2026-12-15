@@ -75,6 +75,7 @@ function CostLines({plan}) {
   return <section className="budget-block" aria-labelledby="cost-heading">
     <h3 id="cost-heading">Cost breakdown</h3>
     <p className="help-copy">Each line shows the documented low and high for this party, what the number is based on, and how strong the source is. Contingency is {plan.contingency_percent} per cent.</p>
+    <div className="cost-table-scroll">
     <table className="cost-table">
       <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
       <tbody>
@@ -98,6 +99,7 @@ function CostLines({plan}) {
         <tr className="total-row"><td data-label="Item"><strong>Contingency and total</strong><span className="cost-basis">{plan.contingency_percent} per cent added to the subtotal</span></td><td data-label="Amount" className="num">{span(plan.totals.floor_paise,plan.totals.expected_paise)}</td><td data-label="Status"><span className="status-chip" data-status="indicative">Calculated</span></td><td data-label="Source"><span className="cost-basis">Engine v1.0.0, integer paise</span></td></tr>
       </tbody>
     </table>
+    </div>
   </section>;
 }
 
