@@ -192,6 +192,8 @@ function Alternatives({rows,budgetTotal}) {
 }
 
 const FIELD_LABEL = {origin:'from',destination:'to',budget:'budget',travellers:'travellers',days:'days'};
+const GAP_LABEL = {food:'food',local_transport:'local transport',sightseeing:'sightseeing',stays:'stay prices',transport:'transport'};
+const gaps = list => (list||[]).map(gap=>GAP_LABEL[gap]||gap).join(', ');
 
 /** What the reader took from the traveller's words, phrase by phrase. */
 function Reading({items}) {
@@ -217,7 +219,7 @@ function AskBox({value,onChange,onSubmit,state,onUseExample}) {
     <h2 id="ask-heading">Or describe the trip in your own words</h2>
     <form className="ask-form" onSubmit={onSubmit}>
       <label htmlFor="ask-input" className="visually-hidden">Describe your trip</label>
-      <textarea id="ask-input" rows={2} value={value} placeholder="I am travelling from Bangalore to Manali with a friend. My budget is ₹5,000 for 3 days."
+      <textarea id="ask-input" rows={2} value={value} placeholder="From Bangalore to Manali with a friend, ₹5,000, 3 days"
         onChange={onChange} disabled={busy}/>
       <button className="button primary" type="submit" disabled={busy||value.trim().length<2}>{busy?'Reading…':'Plan it'}</button>
     </form>
@@ -233,7 +235,7 @@ function AskBox({value,onChange,onSubmit,state,onUseExample}) {
           <strong>{item.name}</strong>
           {item.starting_price?.priced
             ?<span> from {money(item.starting_price.floor_paise)} for 2 travellers, 3 days</span>
-            :<span> not priced: {item.missing_data.length?`${item.missing_data.join(', ')} missing`:'no full cost record'}</span>}
+            :<span> not priced: {item.missing_data.length?`${gaps(item.missing_data)} missing`:'no full cost record'}</span>}
         </li>)}
       </ul>}
     </div>}
@@ -293,6 +295,9 @@ export default function Budget() {
       if(data.status==='success'){
         setResult({status:'done',data:data.plan});
         requestAnimationFrame(()=>heading.current?.focus());
+      } else {
+        // Never leave another trip's verdict under a sentence that was not priced.
+        setResult({status:'idle'});
       }
     } catch (error) {
       setAsk(previous=>({...previous,status:'error',message:error.message}));
