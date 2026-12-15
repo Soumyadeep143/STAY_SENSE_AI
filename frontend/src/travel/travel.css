@@ -84,3 +84,5 @@
 }
 
 .cost-table .cost-basis.source-date{display:inline;margin-top:0}
+.verdict .eyebrow{display:block;position:relative;padding-left:16px}
+.verdict .eyebrow i{position:absolute;left:0;top:.55em}
