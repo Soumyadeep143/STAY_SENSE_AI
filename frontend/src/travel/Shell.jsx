@@ -26,6 +26,26 @@ const readRoute=()=>{
   if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}
   return {name:'explore'};
 };
+function DataSources(){
+  const [rows,setRows]=useState(null);
+  const [failed,setFailed]=useState(false);
+  const load=async()=>{
+    if(rows||failed)return;
+    try{
+      const response=await fetch('/api/v1/travel/plan/sources');
+      if(!response.ok)throw new Error('sources unavailable');
+      const body=await response.json();
+      setRows(Array.isArray(body.sources)?body.sources:[]);
+    }catch{setFailed(true);}
+  };
+  return <details onToggle={(event)=>{if(event.currentTarget.open)load();}}><summary>Data sources</summary>
+    <p>Every amount is a dated public listing, not a live fare and not an availability check. Each row on a plan cites its own source and the date it was read.</p>
+    {failed&&<p>The source list could not be loaded in this browser. Plan rows still cite their own source and date.</p>}
+    {rows===null&&!failed&&<p>Loading the source list…</p>}
+    {rows&&rows.length>0&&<ul>{rows.map(source=><li key={source.url}><a href={source.url}>{source.publisher}</a> · read {source.retrieved_at}</li>)}</ul>}
+  </details>;
+}
+
 export default function Shell() {
   const [route,setRoute]=useState(readRoute);
   const [open,setOpen]=useState(false);
@@ -68,7 +88,7 @@ export default function Shell() {
       {route.name==='itinerary' && <Itinerary items={items} onChange={setPlan} onExplore={()=>go('#explore')}/>}
       {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex={-1}>Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>search(entry)}><Icon name="pin" size={18}/>{entry.city}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
     </Suspense></PanelBoundary></main>
-    <footer className="site-footer"><div className="layout footer-inner"><div><strong>StaySense</strong><p>Travel research and personal trip planning.</p></div><details><summary>Photo credits</summary><ul>{featured.map(p=><li key={p.city}><a href={p.source}>{p.city}: {p.author}</a> · <a href={p.license}>CC BY-SA</a> (resized and displayed cropped)</li>)}</ul></details></div></footer>
+    <footer className="site-footer"><div className="layout footer-inner"><div><strong>StaySense</strong><p>Travel research and personal trip planning. Photographs are licensed images shown under the licence printed with each one; none is presented as a property's own room or a restaurant's own plate.</p></div><DataSources/><details><summary>Photo credits</summary><ul>{featured.map(p=><li key={p.city}><a href={p.source}>{p.city}: {p.author}</a> · <a href={p.license}>CC BY-SA</a> (resized and displayed cropped)</li>)}</ul></details></div></footer>
     <div className="toast-container" role="status" aria-live="polite">{toast&&<div className="toast-copy"><Icon name="info" size={18}/>{toast}</div>}</div>
   </>;
 }
