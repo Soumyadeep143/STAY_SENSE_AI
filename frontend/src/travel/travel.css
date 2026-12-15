@@ -236,13 +236,13 @@
 .home-how strong{color:#1b3a30}
 
 /* Between the mobile menu and a wide desktop the nav row and the brand lockup
-   competed for the same line; the brand text lost and was clipped. */
+   competed for the same line: the brand text was clipped, and keeping the links
+   on one line pushed the row past the viewport. Give the nav its own row. */
 @media(min-width:660px) and (max-width:899px){
-  .brand>span{display:none}
-  .masthead{gap:8px}
-  .main-nav{gap:2px;min-width:0}
-  .main-nav a{padding:8px 9px;font-size:.8rem;white-space:nowrap}
-  .main-nav a svg{display:none}
+  .masthead{flex-wrap:wrap;padding-block:6px;gap:4px 10px}
+  .brand{flex:0 0 auto}
+  .main-nav,.main-nav.is-open{flex:1 1 100%;order:3;justify-content:flex-start;gap:4px;flex-wrap:wrap}
+  .main-nav a{padding:8px 10px;font-size:.85rem;white-space:nowrap}
 }
 
 /* Three footer blocks in one row squeezed the two disclosure summaries into a
