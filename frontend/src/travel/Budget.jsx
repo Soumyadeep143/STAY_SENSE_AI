@@ -33,6 +33,13 @@ function ModeIcon({mode}) {
   const parts=String(mode).split('+');
   return <span className="mode-icon" aria-hidden="true">{parts.map((part,index)=><svg key={part+index} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{MODE_ICON[part]||MODE_ICON.bus}</svg>)}</span>;
 }
+const CATEGORY_ICON = {
+  transport:<><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 10h16M8 16v3m8-3v3"/></>,
+  accommodation:<><path d="M3 19v-9m0 5h18v4M7 11h4a3 3 0 0 1 3 3v1"/></>,
+  food:<><path d="M4 11h16a8 8 0 0 1-16 0Zm8 8v2"/></>,
+  local_transport:<><rect x="3" y="8" width="13" height="7" rx="2"/><path d="M16 11h3l2 4h-5M6 15v2m7-2v2"/></>,
+  sightseeing:<><path d="m3 20 6-9 4 5 2-3 6 7H3Z"/><circle cx="8" cy="6" r="2"/></>,
+};
 const STATE_TONE = {within_budget:'good',tight:'warn',over_budget:'warn',not_feasible:'bad',not_estimated:'plain'};
 
 function Verdict({plan,budgetTotal}) {
@@ -83,7 +90,7 @@ function CostLines({plan}) {
         return <li className="cost-row" key={`${line.category}-${line.label}`}>
           <div className="cost-thumb">
             {image?<Picture image={image} className="cost-thumb-image" sizes="88px"/>
-              :<span className="cost-thumb-empty" aria-hidden="true"><ModeIcon mode={line.category==='transport'?'bus':'bus'}/></span>}
+              :<span className="cost-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{CATEGORY_ICON[line.category]||CATEGORY_ICON.sightseeing}</svg></span>}
           </div>
           <div className="cost-main">
             <p className="cost-name">{line.label}<span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></p>
@@ -99,7 +106,7 @@ function CostLines({plan}) {
         </li>;
       })}
       <li className="cost-row total-row">
-        <div className="cost-thumb"><span className="cost-thumb-empty" aria-hidden="true"><Icon name="info" size={18}/></span></div>
+        <div className="cost-thumb cost-thumb-total"><span className="cost-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span></div>
         <div className="cost-main">
           <p className="cost-name">Contingency and total<span className="status-chip" data-status="indicative">Calculated</span></p>
           <p className="cost-basis">{plan.contingency_percent} per cent added to the subtotal, cheapest documented plan to typical documented plan. Engine v1.0.0, integer paise.</p>
