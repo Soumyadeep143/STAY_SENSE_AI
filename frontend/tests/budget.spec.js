@@ -228,6 +228,25 @@ test('home cards for places without a cost record carry the tier and no fare',as
   await expect(world.locator('button').first()).toContainText('India');
 });
 
+test('every world card shows a licensed photograph with its credit printed under the card',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  const world=page.locator('.home-cards-block').nth(1);
+  await expect(world).toContainText('Country estimate');
+  const cards=world.locator('.home-cards > li');
+  const count=await cards.count();
+  expect(count).toBeGreaterThan(0);
+  for(let i=0;i<count;i+=1){
+    const card=cards.nth(i);
+    const img=card.locator('img.home-card-image');
+    await expect(img).toHaveAttribute('src',/^\/places\/city-/);
+    const credit=card.locator('.home-card-credit');
+    await expect(credit).toContainText('Wikimedia Commons');
+    await expect(credit.locator('a').first()).toHaveAttribute('href',/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    await expect(credit.locator('a').nth(1)).toHaveAttribute('href',/^https:\/\/creativecommons\.org\//);
+  }
+});
+
 test('the estimate says no live price applies when no provider is connected',async({page})=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/#budget');
