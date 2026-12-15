@@ -1,0 +1,191 @@
+"""The worldwide destination catalogue, and which evidence tier each place has.
+
+Three tiers, and the product must never blur them:
+
+1. **Tier 1, city sources.** A destination with its own dated cost record (today:
+   four Indian destinations). Everything in a plan is a published figure.
+2. **Tier 2, country estimate.** A city with no cost record of its own whose
+   country has a published price index (World Bank PPP conversion factor over the
+   official exchange rate, indexed to India). Any figure built from it is a
+   country-level estimate and is labelled as one, never as a city fare.
+3. **Tier 3, provider.** Nothing published. A connected provider would supply
+   live prices; until then the place is searchable and says what is missing.
+
+The catalogue itself is GeoNames cities15000: names, countries, coordinates and
+populations exactly as published, under CC BY 4.0.
+"""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from . import engine
+
+DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "budget"
+CITIES_PATH = DATA_DIR / "world-cities.json"
+PRICES_PATH = DATA_DIR / "country-price-levels.json"
+
+TIER_ONE = 1
+TIER_TWO = 2
+TIER_THREE = 3
+
+TIER_LABEL = {
+    TIER_ONE: "City sources",
+    TIER_TWO: "Country estimate",
+    TIER_THREE: "Provider needed",
+}
+
+
+@lru_cache(maxsize=1)
+def catalogue() -> dict:
+    data = json.loads(CITIES_PATH.read_text(encoding="utf-8"))
+    if not data.get("source", {}).get("licence"):
+        raise ValueError("the city catalogue must carry its source and licence")
+    return data
+
+
+@lru_cache(maxsize=1)
+def price_levels() -> dict:
+    data = json.loads(PRICES_PATH.read_text(encoding="utf-8"))
+    if not data.get("source", {}).get("method"):
+        raise ValueError("country price levels must carry their method and source")
+    return data
+
+
+@lru_cache(maxsize=1)
+def priced_cities() -> dict:
+    """Destination names that have their own dated cost record, by lowercase name."""
+    return {destination.name.lower(): destination for destination in engine.destinations().values()}
+
+
+def tier_for(city: dict) -> int:
+    name = city["name"].lower()
+    if city.get("priced_destination") or (city.get("country") == "IN" and name in priced_cities()):
+        return TIER_ONE
+    if city.get("iso3") and city["iso3"] in price_levels()["countries"]:
+        return TIER_TWO
+    return TIER_THREE
+
+
+def _with_tier(city: dict) -> dict:
+    record = {
+        "id": city["id"],
+        "name": city["name"],
+        "country": city.get("country_name") or city.get("country"),
+        "country_code": city.get("country"),
+        "latitude": city["lat"],
+        "longitude": city["lon"],
+        "population": city["population"],
+    }
+    tier = tier_for(city)
+    record["evidence_tier"] = tier
+    record["evidence_label"] = TIER_LABEL[tier]
+    if tier == TIER_ONE:
+        destination = city.get("priced_destination") or priced_cities()[city["name"].lower()]
+        record["evidence_note"] = f"Dated cost record for {destination.name}."
+        record["starting_price"] = engine.starting_price(destination)
+    elif tier == TIER_TWO:
+        level = price_levels()["countries"][city["iso3"]]
+        record["evidence_note"] = (
+            f"No city cost record. Country-level price index {level['index_vs_india']}× India "
+            f"({level['country']}, World Bank, {max(level['ppp_year'], level['fx_year'])}). An estimate, not a city fare."
+        )
+        record["country_price_index"] = level["index_vs_india"]
+    else:
+        record["evidence_note"] = "No city cost record and no country price index. A connected provider would supply live prices."
+    return record
+
+
+@lru_cache(maxsize=1)
+def _indexed() -> list[dict]:
+    """Every city, with its country's ISO-3 code, plus every destination that has
+    its own cost record even when it is too small for the world catalogue."""
+    indexed = [dict(city) for city in catalogue()["cities"]]
+    seen = {city["name"].lower() for city in indexed}
+    for destination in priced_cities().values():
+        if destination.name.lower() in seen:
+            for city in indexed:
+                if city["name"].lower() == destination.name.lower():
+                    city["priced_destination"] = destination
+            continue
+        coordinates = destination.raw.get("coords") or {}
+        indexed.append({
+            "id": f"priced-{destination.id}",
+            "name": destination.name,
+            "ascii": destination.name,
+            "country": "IN",
+            "country_name": destination.country or "India",
+            "iso3": "IND",
+            "lat": coordinates.get("lat"),
+            "lon": coordinates.get("lon"),
+            "population": 0,
+            "timezone": "Asia/Kolkata",
+            "priced_destination": destination,
+        })
+    return indexed
+
+
+def search(query: str, limit: int = 20) -> list[dict]:
+    """Search by city name, then by country name, biggest place first."""
+    text = (query or "").strip().lower()
+    if not text:
+        return []
+    starts, contains, by_country = [], [], []
+    for city in _indexed():
+        name = city["name"].lower()
+        ascii_name = (city.get("ascii") or "").lower()
+        country = (city.get("country_name") or "").lower()
+        if name.startswith(text) or ascii_name.startswith(text):
+            starts.append(city)
+        elif text in name or text in ascii_name:
+            contains.append(city)
+        elif text in country:
+            by_country.append(city)
+    ranked = sorted(starts, key=lambda city: -city["population"]) \
+        + sorted(contains, key=lambda city: -city["population"]) \
+        + sorted(by_country, key=lambda city: -city["population"])
+    return [_with_tier(city) for city in ranked[:limit]]
+
+
+def get(name: str) -> dict | None:
+    text = (name or "").strip().lower()
+    matches = [city for city in _indexed() if city["name"].lower() == text]
+    if not matches:
+        return None
+    matches.sort(key=lambda city: -city["population"])
+    return _with_tier(matches[0])
+
+
+def coverage(non_indian_sample: int = 20) -> dict:
+    """How much of the world the product can say something honest about."""
+    cities = _indexed()
+    tiers = {TIER_ONE: 0, TIER_TWO: 0, TIER_THREE: 0}
+    for city in cities:
+        tiers[tier_for(city)] += 1
+    non_indian = [city for city in cities if city.get("country") != "IN"]
+    non_indian.sort(key=lambda city: -city["population"])
+    sample = []
+    for city in non_indian[:non_indian_sample]:
+        record = _with_tier(city)
+        sample.append({
+            "name": record["name"],
+            "country": record["country"],
+            "tier": record["evidence_tier"],
+            "tier_label": record["evidence_label"],
+        })
+    sample_tiers = {TIER_ONE: 0, TIER_TWO: 0, TIER_THREE: 0}
+    for item in sample:
+        sample_tiers[item["tier"]] += 1
+    return {
+        "searchable_destinations": len(cities),
+        "tier_one_cities": tiers[TIER_ONE],
+        "tier_two_cities": tiers[TIER_TWO],
+        "tier_three_cities": tiers[TIER_THREE],
+        "countries_with_a_price_index": len(price_levels()["countries"]),
+        "catalogue_source": catalogue()["source"],
+        "price_index_source": price_levels()["source"],
+        "non_indian_sample": sample,
+        "non_indian_sample_tiers": sample_tiers,
+    }

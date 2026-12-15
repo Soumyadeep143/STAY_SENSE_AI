@@ -1,0 +1,1602 @@
+{
+ "source": {
+  "name": "World Bank World Development Indicators",
+  "indicators": {
+   "PA.NUS.PPP": "PPP conversion factor, GDP (LCU per international $)",
+   "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)"
+  },
+  "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPP?format=json",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://datacatalog.worldbank.org/public-licenses",
+  "retrieved_at": "2026-12-15",
+  "method": "price_level = PPP conversion factor / official exchange rate, latest available year per country. index_vs_india = price_level / India price_level. This is a country-level price index, not a city fare."
+ },
+ "india_price_level": 0.2305,
+ "count": 198,
+ "countries": {
+  "AFG": {
+   "country": "Afghanistan",
+   "iso3": "AFG",
+   "price_level": 0.1723,
+   "ppp_year": 2024,
+   "fx_year": 2020,
+   "index_vs_india": 0.748
+  },
+  "ALB": {
+   "country": "Albania",
+   "iso3": "ALB",
+   "price_level": 0.4606,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.998
+  },
+  "DZA": {
+   "country": "Algeria",
+   "iso3": "DZA",
+   "price_level": 0.3256,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.413
+  },
+  "AND": {
+   "country": "Andorra",
+   "iso3": "AND",
+   "price_level": 0.6807,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.953
+  },
+  "AGO": {
+   "country": "Angola",
+   "iso3": "AGO",
+   "price_level": 0.3541,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.536
+  },
+  "ATG": {
+   "country": "Antigua and Barbuda",
+   "iso3": "ATG",
+   "price_level": 0.6926,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.005
+  },
+  "ARG": {
+   "country": "Argentina",
+   "iso3": "ARG",
+   "price_level": 0.4572,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.984
+  },
+  "ARM": {
+   "country": "Armenia",
+   "iso3": "ARM",
+   "price_level": 0.3827,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.66
+  },
+  "ABW": {
+   "country": "Aruba",
+   "iso3": "ABW",
+   "price_level": 0.7463,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 3.238
+  },
+  "AUS": {
+   "country": "Australia",
+   "iso3": "AUS",
+   "price_level": 0.9014,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.911
+  },
+  "AUT": {
+   "country": "Austria",
+   "iso3": "AUT",
+   "price_level": 0.8196,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.556
+  },
+  "AZE": {
+   "country": "Azerbaijan",
+   "iso3": "AZE",
+   "price_level": 0.2838,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.231
+  },
+  "BHS": {
+   "country": "Bahamas, The",
+   "iso3": "BHS",
+   "price_level": 0.9563,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 4.149
+  },
+  "BHR": {
+   "country": "Bahrain",
+   "iso3": "BHR",
+   "price_level": 0.431,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.87
+  },
+  "BGD": {
+   "country": "Bangladesh",
+   "iso3": "BGD",
+   "price_level": 0.2536,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.1
+  },
+  "BRB": {
+   "country": "Barbados",
+   "iso3": "BRB",
+   "price_level": 1.0954,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.752
+  },
+  "BLR": {
+   "country": "Belarus",
+   "iso3": "BLR",
+   "price_level": 0.2961,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.285
+  },
+  "BEL": {
+   "country": "Belgium",
+   "iso3": "BEL",
+   "price_level": 0.8135,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.529
+  },
+  "BLZ": {
+   "country": "Belize",
+   "iso3": "BLZ",
+   "price_level": 0.5256,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.28
+  },
+  "BEN": {
+   "country": "Benin",
+   "iso3": "BEN",
+   "price_level": 0.3443,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.494
+  },
+  "BMU": {
+   "country": "Bermuda",
+   "iso3": "BMU",
+   "price_level": 1.1981,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 5.198
+  },
+  "BTN": {
+   "country": "Bhutan",
+   "iso3": "BTN",
+   "price_level": 0.2293,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 0.995
+  },
+  "BOL": {
+   "country": "Bolivia",
+   "iso3": "BOL",
+   "price_level": 0.3999,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.735
+  },
+  "BIH": {
+   "country": "Bosnia and Herzegovina",
+   "iso3": "BIH",
+   "price_level": 0.4019,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.744
+  },
+  "BWA": {
+   "country": "Botswana",
+   "iso3": "BWA",
+   "price_level": 0.3758,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.63
+  },
+  "BRA": {
+   "country": "Brazil",
+   "iso3": "BRA",
+   "price_level": 0.4572,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.984
+  },
+  "BRN": {
+   "country": "Brunei Darussalam",
+   "iso3": "BRN",
+   "price_level": 0.3487,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.513
+  },
+  "BGR": {
+   "country": "Bulgaria",
+   "iso3": "BGR",
+   "price_level": 0.2338,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.014
+  },
+  "BFA": {
+   "country": "Burkina Faso",
+   "iso3": "BFA",
+   "price_level": 0.3736,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.621
+  },
+  "BDI": {
+   "country": "Burundi",
+   "iso3": "BDI",
+   "price_level": 0.3396,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.473
+  },
+  "CPV": {
+   "country": "Cabo Verde",
+   "iso3": "CPV",
+   "price_level": 0.4765,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.067
+  },
+  "KHM": {
+   "country": "Cambodia",
+   "iso3": "KHM",
+   "price_level": 0.3362,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.459
+  },
+  "CMR": {
+   "country": "Cameroon",
+   "iso3": "CMR",
+   "price_level": 0.3408,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.479
+  },
+  "CAN": {
+   "country": "Canada",
+   "iso3": "CAN",
+   "price_level": 0.8345,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.62
+  },
+  "CYM": {
+   "country": "Cayman Islands",
+   "iso3": "CYM",
+   "price_level": 1.1311,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 4.907
+  },
+  "CAF": {
+   "country": "Central African Republic",
+   "iso3": "CAF",
+   "price_level": 0.4233,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.836
+  },
+  "TCD": {
+   "country": "Chad",
+   "iso3": "TCD",
+   "price_level": 0.3522,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.528
+  },
+  "CHL": {
+   "country": "Chile",
+   "iso3": "CHL",
+   "price_level": 0.4764,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.067
+  },
+  "CHN": {
+   "country": "China",
+   "iso3": "CHN",
+   "price_level": 0.4726,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.05
+  },
+  "COL": {
+   "country": "Colombia",
+   "iso3": "COL",
+   "price_level": 0.3782,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.641
+  },
+  "COM": {
+   "country": "Comoros",
+   "iso3": "COM",
+   "price_level": 0.4862,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.109
+  },
+  "COD": {
+   "country": "Congo, Dem. Rep.",
+   "iso3": "COD",
+   "price_level": 0.4177,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.812
+  },
+  "COG": {
+   "country": "Congo, Rep.",
+   "iso3": "COG",
+   "price_level": 0.3469,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.505
+  },
+  "CRI": {
+   "country": "Costa Rica",
+   "iso3": "CRI",
+   "price_level": 0.5906,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.562
+  },
+  "CIV": {
+   "country": "Cote d'Ivoire",
+   "iso3": "CIV",
+   "price_level": 0.3716,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.612
+  },
+  "HRV": {
+   "country": "Croatia",
+   "iso3": "HRV",
+   "price_level": 0.532,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.308
+  },
+  "CUW": {
+   "country": "Curacao",
+   "iso3": "CUW",
+   "price_level": 0.6974,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 3.026
+  },
+  "CYP": {
+   "country": "Cyprus",
+   "iso3": "CYP",
+   "price_level": 0.6471,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.807
+  },
+  "CZE": {
+   "country": "Czechia",
+   "iso3": "CZE",
+   "price_level": 0.5938,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.576
+  },
+  "DNK": {
+   "country": "Denmark",
+   "iso3": "DNK",
+   "price_level": 0.9249,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.013
+  },
+  "DJI": {
+   "country": "Djibouti",
+   "iso3": "DJI",
+   "price_level": 0.4621,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.005
+  },
+  "DMA": {
+   "country": "Dominica",
+   "iso3": "DMA",
+   "price_level": 0.4838,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.099
+  },
+  "DOM": {
+   "country": "Dominican Republic",
+   "iso3": "DOM",
+   "price_level": 0.3851,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.671
+  },
+  "ECU": {
+   "country": "Ecuador",
+   "iso3": "ECU",
+   "price_level": 0.4252,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.845
+  },
+  "EGY": {
+   "country": "Egypt, Arab Rep.",
+   "iso3": "EGY",
+   "price_level": 0.1541,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 0.669
+  },
+  "SLV": {
+   "country": "El Salvador",
+   "iso3": "SLV",
+   "price_level": 0.409,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.774
+  },
+  "GNQ": {
+   "country": "Equatorial Guinea",
+   "iso3": "GNQ",
+   "price_level": 0.41,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.779
+  },
+  "ERI": {
+   "country": "Eritrea",
+   "iso3": "ERI",
+   "price_level": 0.3276,
+   "ppp_year": 2021,
+   "fx_year": 2025,
+   "index_vs_india": 1.421
+  },
+  "EST": {
+   "country": "Estonia",
+   "iso3": "EST",
+   "price_level": 0.6605,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.866
+  },
+  "SWZ": {
+   "country": "Eswatini",
+   "iso3": "SWZ",
+   "price_level": 0.3279,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.423
+  },
+  "ETH": {
+   "country": "Ethiopia",
+   "iso3": "ETH",
+   "price_level": 0.3725,
+   "ppp_year": 2025,
+   "fx_year": 2024,
+   "index_vs_india": 1.616
+  },
+  "FRO": {
+   "country": "Faroe Islands",
+   "iso3": "FRO",
+   "price_level": 0.9408,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 4.082
+  },
+  "FJI": {
+   "country": "Fiji",
+   "iso3": "FJI",
+   "price_level": 0.4065,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.764
+  },
+  "FIN": {
+   "country": "Finland",
+   "iso3": "FIN",
+   "price_level": 0.8522,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.697
+  },
+  "FRA": {
+   "country": "France",
+   "iso3": "FRA",
+   "price_level": 0.7657,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.322
+  },
+  "GAB": {
+   "country": "Gabon",
+   "iso3": "GAB",
+   "price_level": 0.3719,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.613
+  },
+  "GMB": {
+   "country": "Gambia, The",
+   "iso3": "GMB",
+   "price_level": 0.2496,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.083
+  },
+  "GEO": {
+   "country": "Georgia",
+   "iso3": "GEO",
+   "price_level": 0.3294,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.429
+  },
+  "DEU": {
+   "country": "Germany",
+   "iso3": "DEU",
+   "price_level": 0.8023,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.481
+  },
+  "GHA": {
+   "country": "Ghana",
+   "iso3": "GHA",
+   "price_level": 0.3783,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.641
+  },
+  "GRC": {
+   "country": "Greece",
+   "iso3": "GRC",
+   "price_level": 0.5954,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.583
+  },
+  "GRL": {
+   "country": "Greenland",
+   "iso3": "GRL",
+   "price_level": 0.7714,
+   "ppp_year": 2023,
+   "fx_year": 2025,
+   "index_vs_india": 3.347
+  },
+  "GRD": {
+   "country": "Grenada",
+   "iso3": "GRD",
+   "price_level": 0.5672,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.461
+  },
+  "GTM": {
+   "country": "Guatemala",
+   "iso3": "GTM",
+   "price_level": 0.4342,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.884
+  },
+  "GIN": {
+   "country": "Guinea",
+   "iso3": "GIN",
+   "price_level": 0.3436,
+   "ppp_year": 2025,
+   "fx_year": 2020,
+   "index_vs_india": 1.491
+  },
+  "GNB": {
+   "country": "Guinea-Bissau",
+   "iso3": "GNB",
+   "price_level": 0.3412,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.48
+  },
+  "GUY": {
+   "country": "Guyana",
+   "iso3": "GUY",
+   "price_level": 0.3311,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.436
+  },
+  "HTI": {
+   "country": "Haiti",
+   "iso3": "HTI",
+   "price_level": 0.8602,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.732
+  },
+  "HND": {
+   "country": "Honduras",
+   "iso3": "HND",
+   "price_level": 0.4571,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.983
+  },
+  "HKG": {
+   "country": "Hong Kong SAR, China",
+   "iso3": "HKG",
+   "price_level": 0.7085,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.074
+  },
+  "HUN": {
+   "country": "Hungary",
+   "iso3": "HUN",
+   "price_level": 0.5198,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.255
+  },
+  "ISL": {
+   "country": "Iceland",
+   "iso3": "ISL",
+   "price_level": 1.1785,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 5.113
+  },
+  "IND": {
+   "country": "India",
+   "iso3": "IND",
+   "price_level": 0.2305,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.0
+  },
+  "IDN": {
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "price_level": 0.2865,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.243
+  },
+  "IRN": {
+   "country": "Iran, Islamic Rep.",
+   "iso3": "IRN",
+   "price_level": 3.5223,
+   "ppp_year": 2025,
+   "fx_year": 2023,
+   "index_vs_india": 15.281
+  },
+  "IRQ": {
+   "country": "Iraq",
+   "iso3": "IRQ",
+   "price_level": 0.3792,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.645
+  },
+  "IRL": {
+   "country": "Ireland",
+   "iso3": "IRL",
+   "price_level": 0.8485,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.681
+  },
+  "ISR": {
+   "country": "Israel",
+   "iso3": "ISR",
+   "price_level": 1.0104,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.384
+  },
+  "ITA": {
+   "country": "Italy",
+   "iso3": "ITA",
+   "price_level": 0.6896,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.992
+  },
+  "JAM": {
+   "country": "Jamaica",
+   "iso3": "JAM",
+   "price_level": 0.6021,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.612
+  },
+  "JPN": {
+   "country": "Japan",
+   "iso3": "JPN",
+   "price_level": 0.6487,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.814
+  },
+  "JOR": {
+   "country": "Jordan",
+   "iso3": "JOR",
+   "price_level": 0.4234,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.837
+  },
+  "KAZ": {
+   "country": "Kazakhstan",
+   "iso3": "KAZ",
+   "price_level": 0.3317,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.439
+  },
+  "KEN": {
+   "country": "Kenya",
+   "iso3": "KEN",
+   "price_level": 0.3368,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.461
+  },
+  "KIR": {
+   "country": "Kiribati",
+   "iso3": "KIR",
+   "price_level": 0.65,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.82
+  },
+  "KOR": {
+   "country": "Korea, Rep.",
+   "iso3": "KOR",
+   "price_level": 0.5739,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.49
+  },
+  "XKX": {
+   "country": "Kosovo",
+   "iso3": "XKX",
+   "price_level": 0.4091,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.775
+  },
+  "KWT": {
+   "country": "Kuwait",
+   "iso3": "KWT",
+   "price_level": 0.5722,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.482
+  },
+  "KGZ": {
+   "country": "Kyrgyz Republic",
+   "iso3": "KGZ",
+   "price_level": 0.3342,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.45
+  },
+  "LAO": {
+   "country": "Lao PDR",
+   "iso3": "LAO",
+   "price_level": 0.2239,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 0.971
+  },
+  "LVA": {
+   "country": "Latvia",
+   "iso3": "LVA",
+   "price_level": 0.5703,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.474
+  },
+  "LBN": {
+   "country": "Lebanon",
+   "iso3": "LBN",
+   "price_level": 0.3754,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 1.629
+  },
+  "LSO": {
+   "country": "Lesotho",
+   "iso3": "LSO",
+   "price_level": 0.342,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.484
+  },
+  "LBR": {
+   "country": "Liberia",
+   "iso3": "LBR",
+   "price_level": 0.0024,
+   "ppp_year": 2025,
+   "fx_year": 2024,
+   "index_vs_india": 0.01
+  },
+  "LBY": {
+   "country": "Libya",
+   "iso3": "LBY",
+   "price_level": 0.3905,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.694
+  },
+  "LTU": {
+   "country": "Lithuania",
+   "iso3": "LTU",
+   "price_level": 0.5799,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.516
+  },
+  "LUX": {
+   "country": "Luxembourg",
+   "iso3": "LUX",
+   "price_level": 0.9407,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.081
+  },
+  "MAC": {
+   "country": "Macao SAR, China",
+   "iso3": "MAC",
+   "price_level": 0.5539,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.403
+  },
+  "MDG": {
+   "country": "Madagascar",
+   "iso3": "MDG",
+   "price_level": 0.3069,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.331
+  },
+  "MWI": {
+   "country": "Malawi",
+   "iso3": "MWI",
+   "price_level": 0.5331,
+   "ppp_year": 2025,
+   "fx_year": 2023,
+   "index_vs_india": 2.313
+  },
+  "MYS": {
+   "country": "Malaysia",
+   "iso3": "MYS",
+   "price_level": 0.3163,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.372
+  },
+  "MDV": {
+   "country": "Maldives",
+   "iso3": "MDV",
+   "price_level": 0.5118,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.22
+  },
+  "MLI": {
+   "country": "Mali",
+   "iso3": "MLI",
+   "price_level": 0.3407,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.478
+  },
+  "MLT": {
+   "country": "Malta",
+   "iso3": "MLT",
+   "price_level": 0.6634,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.878
+  },
+  "MHL": {
+   "country": "Marshall Islands",
+   "iso3": "MHL",
+   "price_level": 0.947,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.108
+  },
+  "MRT": {
+   "country": "Mauritania",
+   "iso3": "MRT",
+   "price_level": 0.3122,
+   "ppp_year": 2025,
+   "fx_year": 2023,
+   "index_vs_india": 1.354
+  },
+  "MUS": {
+   "country": "Mauritius",
+   "iso3": "MUS",
+   "price_level": 0.3859,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.674
+  },
+  "MEX": {
+   "country": "Mexico",
+   "iso3": "MEX",
+   "price_level": 0.5369,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.329
+  },
+  "FSM": {
+   "country": "Micronesia, Fed. Sts.",
+   "iso3": "FSM",
+   "price_level": 0.9587,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.159
+  },
+  "MDA": {
+   "country": "Moldova",
+   "iso3": "MDA",
+   "price_level": 0.431,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.87
+  },
+  "MNG": {
+   "country": "Mongolia",
+   "iso3": "MNG",
+   "price_level": 0.3418,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.483
+  },
+  "MNE": {
+   "country": "Montenegro",
+   "iso3": "MNE",
+   "price_level": 0.4173,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.81
+  },
+  "MAR": {
+   "country": "Morocco",
+   "iso3": "MAR",
+   "price_level": 0.4205,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.824
+  },
+  "MOZ": {
+   "country": "Mozambique",
+   "iso3": "MOZ",
+   "price_level": 0.3703,
+   "ppp_year": 2025,
+   "fx_year": 2024,
+   "index_vs_india": 1.607
+  },
+  "MMR": {
+   "country": "Myanmar",
+   "iso3": "MMR",
+   "price_level": 0.3764,
+   "ppp_year": 2025,
+   "fx_year": 2020,
+   "index_vs_india": 1.633
+  },
+  "NAM": {
+   "country": "Namibia",
+   "iso3": "NAM",
+   "price_level": 0.4068,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.765
+  },
+  "NRU": {
+   "country": "Naoero",
+   "iso3": "NRU",
+   "price_level": 1.0263,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.452
+  },
+  "NPL": {
+   "country": "Nepal",
+   "iso3": "NPL",
+   "price_level": 0.2437,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.057
+  },
+  "NLD": {
+   "country": "Netherlands",
+   "iso3": "NLD",
+   "price_level": 0.8438,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.661
+  },
+  "NZL": {
+   "country": "New Zealand",
+   "iso3": "NZL",
+   "price_level": 0.8563,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.715
+  },
+  "NIC": {
+   "country": "Nicaragua",
+   "iso3": "NIC",
+   "price_level": 0.3418,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.483
+  },
+  "NER": {
+   "country": "Niger",
+   "iso3": "NER",
+   "price_level": 0.3561,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.545
+  },
+  "NGA": {
+   "country": "Nigeria",
+   "iso3": "NGA",
+   "price_level": 0.1284,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 0.557
+  },
+  "MKD": {
+   "country": "North Macedonia",
+   "iso3": "MKD",
+   "price_level": 0.3742,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.623
+  },
+  "NOR": {
+   "country": "Norway",
+   "iso3": "NOR",
+   "price_level": 0.9092,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.944
+  },
+  "OMN": {
+   "country": "Oman",
+   "iso3": "OMN",
+   "price_level": 0.4716,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.046
+  },
+  "PAK": {
+   "country": "Pakistan",
+   "iso3": "PAK",
+   "price_level": 0.2413,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.047
+  },
+  "PLW": {
+   "country": "Palau",
+   "iso3": "PLW",
+   "price_level": 0.8473,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.676
+  },
+  "PAN": {
+   "country": "Panama",
+   "iso3": "PAN",
+   "price_level": 0.4508,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.956
+  },
+  "PNG": {
+   "country": "Papua New Guinea",
+   "iso3": "PNG",
+   "price_level": 0.579,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.512
+  },
+  "PRY": {
+   "country": "Paraguay",
+   "iso3": "PRY",
+   "price_level": 0.3482,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.511
+  },
+  "PER": {
+   "country": "Peru",
+   "iso3": "PER",
+   "price_level": 0.5147,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.233
+  },
+  "PHL": {
+   "country": "Philippines",
+   "iso3": "PHL",
+   "price_level": 0.3316,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.439
+  },
+  "POL": {
+   "country": "Poland",
+   "iso3": "POL",
+   "price_level": 0.5237,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.272
+  },
+  "PRT": {
+   "country": "Portugal",
+   "iso3": "PRT",
+   "price_level": 0.6037,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.619
+  },
+  "PRI": {
+   "country": "Puerto Rico (US)",
+   "iso3": "PRI",
+   "price_level": 0.7782,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.376
+  },
+  "QAT": {
+   "country": "Qatar",
+   "iso3": "QAT",
+   "price_level": 0.5627,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.441
+  },
+  "ROU": {
+   "country": "Romania",
+   "iso3": "ROU",
+   "price_level": 0.4428,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.921
+  },
+  "RUS": {
+   "country": "Russian Federation",
+   "iso3": "RUS",
+   "price_level": 0.354,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.536
+  },
+  "RWA": {
+   "country": "Rwanda",
+   "iso3": "RWA",
+   "price_level": 0.2698,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.17
+  },
+  "WSM": {
+   "country": "Samoa",
+   "iso3": "WSM",
+   "price_level": 0.6284,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.726
+  },
+  "SMR": {
+   "country": "San Marino",
+   "iso3": "SMR",
+   "price_level": 0.792,
+   "ppp_year": 2023,
+   "fx_year": 2025,
+   "index_vs_india": 3.436
+  },
+  "STP": {
+   "country": "Sao Tome and Principe",
+   "iso3": "STP",
+   "price_level": 0.6377,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.767
+  },
+  "SAU": {
+   "country": "Saudi Arabia",
+   "iso3": "SAU",
+   "price_level": 0.4681,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.031
+  },
+  "SEN": {
+   "country": "Senegal",
+   "iso3": "SEN",
+   "price_level": 0.3578,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.552
+  },
+  "SRB": {
+   "country": "Serbia",
+   "iso3": "SRB",
+   "price_level": 0.4501,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.953
+  },
+  "SYC": {
+   "country": "Seychelles",
+   "iso3": "SYC",
+   "price_level": 0.5425,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.354
+  },
+  "SLE": {
+   "country": "Sierra Leone",
+   "iso3": "SLE",
+   "price_level": 0.2421,
+   "ppp_year": 2025,
+   "fx_year": 2023,
+   "index_vs_india": 1.05
+  },
+  "SGP": {
+   "country": "Singapore",
+   "iso3": "SGP",
+   "price_level": 0.6049,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.624
+  },
+  "SXM": {
+   "country": "Sint Maarten (Dutch part)",
+   "iso3": "SXM",
+   "price_level": 0.7608,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.301
+  },
+  "SVK": {
+   "country": "Slovak Republic",
+   "iso3": "SVK",
+   "price_level": 0.5789,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.511
+  },
+  "SVN": {
+   "country": "Slovenia",
+   "iso3": "SVN",
+   "price_level": 0.6309,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.737
+  },
+  "SLB": {
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "price_level": 0.7484,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.247
+  },
+  "ZAF": {
+   "country": "South Africa",
+   "iso3": "ZAF",
+   "price_level": 0.4148,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.8
+  },
+  "SSD": {
+   "country": "South Sudan",
+   "iso3": "SSD",
+   "price_level": 0.0586,
+   "ppp_year": 2021,
+   "fx_year": 2024,
+   "index_vs_india": 0.254
+  },
+  "ESP": {
+   "country": "Spain",
+   "iso3": "ESP",
+   "price_level": 0.6452,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.799
+  },
+  "LKA": {
+   "country": "Sri Lanka",
+   "iso3": "LKA",
+   "price_level": 0.2932,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.272
+  },
+  "KNA": {
+   "country": "St. Kitts and Nevis",
+   "iso3": "KNA",
+   "price_level": 0.6858,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.975
+  },
+  "LCA": {
+   "country": "St. Lucia",
+   "iso3": "LCA",
+   "price_level": 0.5143,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.231
+  },
+  "VCT": {
+   "country": "St. Vincent and the Grenadines",
+   "iso3": "VCT",
+   "price_level": 0.551,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.39
+  },
+  "SDN": {
+   "country": "Sudan",
+   "iso3": "SDN",
+   "price_level": 2.1501,
+   "ppp_year": 2025,
+   "fx_year": 2022,
+   "index_vs_india": 9.328
+  },
+  "SUR": {
+   "country": "Suriname",
+   "iso3": "SUR",
+   "price_level": 0.3121,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.354
+  },
+  "SWE": {
+   "country": "Sweden",
+   "iso3": "SWE",
+   "price_level": 0.8705,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.777
+  },
+  "CHE": {
+   "country": "Switzerland",
+   "iso3": "CHE",
+   "price_level": 1.1196,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.857
+  },
+  "SYR": {
+   "country": "Syrian Arab Republic",
+   "iso3": "SYR",
+   "price_level": 0.3224,
+   "ppp_year": 2022,
+   "fx_year": 2022,
+   "index_vs_india": 1.399
+  },
+  "TJK": {
+   "country": "Tajikistan",
+   "iso3": "TJK",
+   "price_level": 0.2764,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.199
+  },
+  "TZA": {
+   "country": "Tanzania",
+   "iso3": "TZA",
+   "price_level": 0.2885,
+   "ppp_year": 2025,
+   "fx_year": 2024,
+   "index_vs_india": 1.252
+  },
+  "THA": {
+   "country": "Thailand",
+   "iso3": "THA",
+   "price_level": 0.3069,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.331
+  },
+  "TLS": {
+   "country": "Timor-Leste",
+   "iso3": "TLS",
+   "price_level": 0.2788,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.21
+  },
+  "TGO": {
+   "country": "Togo",
+   "iso3": "TGO",
+   "price_level": 0.3392,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.472
+  },
+  "TON": {
+   "country": "Tonga",
+   "iso3": "TON",
+   "price_level": 0.75,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.254
+  },
+  "TTO": {
+   "country": "Trinidad and Tobago",
+   "iso3": "TTO",
+   "price_level": 0.511,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.217
+  },
+  "TUN": {
+   "country": "Tunisia",
+   "iso3": "TUN",
+   "price_level": 0.3056,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.326
+  },
+  "TUR": {
+   "country": "Turkiye",
+   "iso3": "TUR",
+   "price_level": 0.4107,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.782
+  },
+  "TCA": {
+   "country": "Turks and Caicos Islands",
+   "iso3": "TCA",
+   "price_level": 0.9868,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 4.281
+  },
+  "TUV": {
+   "country": "Tuvalu",
+   "iso3": "TUV",
+   "price_level": 0.8938,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.878
+  },
+  "UGA": {
+   "country": "Uganda",
+   "iso3": "UGA",
+   "price_level": 0.3529,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.531
+  },
+  "UKR": {
+   "country": "Ukraine",
+   "iso3": "UKR",
+   "price_level": 0.3103,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.346
+  },
+  "ARE": {
+   "country": "United Arab Emirates",
+   "iso3": "ARE",
+   "price_level": 0.6336,
+   "ppp_year": 2024,
+   "fx_year": 2025,
+   "index_vs_india": 2.749
+  },
+  "GBR": {
+   "country": "United Kingdom",
+   "iso3": "GBR",
+   "price_level": 0.8916,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.868
+  },
+  "USA": {
+   "country": "United States",
+   "iso3": "USA",
+   "price_level": 1.0,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 4.338
+  },
+  "URY": {
+   "country": "Uruguay",
+   "iso3": "URY",
+   "price_level": 0.6581,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.855
+  },
+  "UZB": {
+   "country": "Uzbekistan",
+   "iso3": "UZB",
+   "price_level": 0.2918,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.266
+  },
+  "VUT": {
+   "country": "Vanuatu",
+   "iso3": "VUT",
+   "price_level": 0.8925,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 3.872
+  },
+  "VNM": {
+   "country": "Viet Nam",
+   "iso3": "VNM",
+   "price_level": 0.2893,
+   "ppp_year": 2025,
+   "fx_year": 2024,
+   "index_vs_india": 1.255
+  },
+  "VIR": {
+   "country": "Virgin Islands (U.S.)",
+   "iso3": "VIR",
+   "price_level": 0.8902,
+   "ppp_year": 2022,
+   "fx_year": 2025,
+   "index_vs_india": 3.862
+  },
+  "ZMB": {
+   "country": "Zambia",
+   "iso3": "ZMB",
+   "price_level": 0.2992,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 1.298
+  },
+  "ZWE": {
+   "country": "Zimbabwe",
+   "iso3": "ZWE",
+   "price_level": 0.5583,
+   "ppp_year": 2025,
+   "fx_year": 2025,
+   "index_vs_india": 2.422
+  }
+ }
+}

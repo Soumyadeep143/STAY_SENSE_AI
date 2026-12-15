@@ -189,6 +189,23 @@ async def budget_destinations_list():
     return {'status': 'success', 'count': len(items), 'destinations': items}
 
 
+@catalog.get('/api/v1/travel/plan/cities')
+async def budget_cities(q: str = '', limit: int = 20):
+    # The searchable world catalogue. Every row carries the evidence tier behind
+    # it, so a country-level estimate can never be shown as a city fare.
+    from app.budget import catalog as world_catalog
+
+    results = world_catalog.search(q, limit=limit)
+    return {'status': 'success', 'query': q, 'count': len(results), 'cities': results, 'tiers': world_catalog.TIER_LABEL}
+
+
+@catalog.get('/api/v1/travel/plan/coverage')
+async def budget_coverage():
+    from app.budget import catalog as world_catalog
+
+    return {'status': 'success', **world_catalog.coverage()}
+
+
 @catalog.get('/api/v1/travel/plan/sources')
 async def budget_sources():
     sources = cost_sources()

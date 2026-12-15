@@ -147,3 +147,31 @@ def test_ask_route_names_a_destination_it_cannot_price():
 def test_ask_route_rejects_an_empty_request():
     assert client.post(ASK, json={"text": ""}).status_code == 422
     assert client.post(ASK, json={"text": "x"}).status_code == 422
+
+
+CITIES = "/api/v1/travel/plan/cities"
+COVERAGE = "/api/v1/travel/plan/coverage"
+
+
+def test_cities_route_returns_rows_with_their_evidence_tier():
+    body = client.get(CITIES, params={"q": "lisbon"}).json()
+    assert body["status"] == "success"
+    assert body["cities"][0]["name"] == "Lisbon"
+    assert body["cities"][0]["evidence_tier"] == 2
+    assert body["cities"][0]["evidence_label"] == "Country estimate"
+    assert "not a city fare" in body["cities"][0]["evidence_note"]
+
+
+def test_cities_route_puts_a_priced_destination_in_tier_one():
+    body = client.get(CITIES, params={"q": "manali"}).json()
+    assert body["cities"][0]["evidence_tier"] == 1
+    assert body["cities"][0]["starting_price"]["priced"] is True
+
+
+def test_coverage_route_publishes_the_numbers():
+    body = client.get(COVERAGE).json()
+    assert body["status"] == "success"
+    assert body["searchable_destinations"] > 5000
+    assert body["tier_one_cities"] == 4
+    assert body["countries_with_a_price_index"] >= 150
+    assert body["catalogue_source"]["licence"] == "CC BY 4.0"
