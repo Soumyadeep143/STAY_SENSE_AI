@@ -128,3 +128,4 @@
 .mode-image{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:#e6e4d9;display:block}
 .transport-photo figcaption{font-size:.68rem;line-height:1.4;color:var(--muted);margin-top:4px}
 .transport-body .transport-legs{margin:0;flex:1 1 200px}
+@media(max-width:659px){.line-photos{grid-template-columns:1fr;max-width:220px}}
