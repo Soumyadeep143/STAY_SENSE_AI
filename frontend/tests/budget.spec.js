@@ -140,3 +140,15 @@ test('the home shows a starting price from the engine and opens an example in on
   await expect(page.getByRole('tab',{name:'Overview'})).toBeVisible();
   await expect(page.getByRole('tabpanel')).toContainText('Mysuru');
 });
+
+test('the footer states where the numbers come from and lists the sources it read',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  const footer=page.locator('.site-footer');
+  await expect(footer).toContainText('licensed images');
+  await expect(footer).toContainText('none is presented as a property');
+  await footer.getByText('Data sources').click();
+  await expect(footer).toContainText('not a live fare');
+  await expect.poll(()=>footer.locator('details ul li').count()).toBeGreaterThan(0);
+  await expect(footer.locator('details ul li').first()).toContainText('read 20');
+});
