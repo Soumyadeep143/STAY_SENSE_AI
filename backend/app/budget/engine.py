@@ -1,0 +1,594 @@
+"""Deterministic budget engine for StaySense.
+
+Design rules, all enforced by tests:
+
+* Money is integer paise. No floats anywhere in the arithmetic.
+* Every figure carries an amount, a currency, a basis, a source and a status.
+  Nothing is presented as a live fare or as available inventory.
+* The four feasibility states come from the numbers, never from a wish to make a
+  destination look affordable. If the cheapest documented plan does not fit, the
+  answer is that it does not fit.
+* No network, no clock, no randomness, no language model.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+ENGINE_VERSION = "1.0.0"
+DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "budget" / "india-trip-costs.json"
+CONTINGENCY_PERCENT = 10
+MAX_TRAVELLERS = 12
+MAX_DAYS = 21
+MAX_BUDGET_RUPEES = 10_000_000
+SUPPORTED_CURRENCIES = ("INR",)
+
+# Status vocabulary. A plan's line is only as strong as its weakest input.
+STATUS_OFFICIAL = "official_published"
+STATUS_THIRD_PARTY = "third_party_listed"
+STATUS_INDICATIVE = "indicative"
+STATUS_STRENGTH = {STATUS_OFFICIAL: 3, STATUS_THIRD_PARTY: 2, STATUS_INDICATIVE: 1}
+
+
+class BudgetError(ValueError):
+    """A request the engine refuses to answer, with a reason a caller can show."""
+
+
+# --------------------------------------------------------------------------
+# data loading
+# --------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=1)
+def load_costs(path: str | None = None) -> dict[str, Any]:
+    data = json.loads(Path(path or DATA_PATH).read_text(encoding="utf-8"))
+    for key in ("version", "currency", "origins", "destinations"):
+        if key not in data:
+            raise BudgetError(f"cost dataset is missing {key}")
+    if data["currency"] not in SUPPORTED_CURRENCIES:
+        raise BudgetError("cost dataset currency is not supported")
+    for name, destination in data["destinations"].items():
+        if not destination.get("transport"):
+            raise BudgetError(f"{name} has no transport record")
+        if not destination.get("stays"):
+            raise BudgetError(f"{name} has no stay record")
+    return data
+
+
+def cost_sources() -> list[dict[str, Any]]:
+    """Every source behind the dataset, once each, for the UI's provenance list."""
+    seen: dict[str, dict[str, Any]] = {}
+    for destination in load_costs()["destinations"].values():
+        records = list(destination.get("transport", [])) + list(destination.get("stays", []))
+        records += list(destination.get("sightseeing", []))
+        for key in ("food_per_person_day", "local_transport_per_person_day"):
+            if destination.get(key):
+                records.append(destination[key])
+        for record in records:
+            source = record.get("source") or {}
+            url = source.get("url")
+            if not url:
+                continue
+            seen[url] = {
+                "publisher": source.get("publisher", ""),
+                "url": url,
+                "retrieved_at": source.get("retrieved_at", ""),
+                "status": record.get("status", STATUS_INDICATIVE),
+            }
+    return sorted(seen.values(), key=lambda item: item["url"])
+
+
+@dataclass(frozen=True)
+class Destination:
+    id: str
+    name: str
+    region: str
+    country: str
+    distance_km: int | None
+    raw: dict[str, Any] = field(repr=False, compare=False)
+
+    @property
+    def missing(self) -> list[str]:
+        gaps = []
+        if not self.raw.get("food_per_person_day"):
+            gaps.append("food")
+        if not self.raw.get("local_transport_per_person_day"):
+            gaps.append("local_transport")
+        if not self.raw.get("sightseeing"):
+            gaps.append("sightseeing")
+        return gaps
+
+
+def destinations() -> dict[str, Destination]:
+    found = {}
+    for key, raw in load_costs()["destinations"].items():
+        found[key] = Destination(
+            id=key,
+            name=raw["name"],
+            region=raw.get("region", ""),
+            country=raw.get("country", ""),
+            distance_km=raw.get("distance_from_origin_km"),
+            raw=raw,
+        )
+    return found
+
+
+# --------------------------------------------------------------------------
+# cost lines
+# --------------------------------------------------------------------------
+
+
+def _span(record: dict[str, Any], key: str) -> tuple[int, int]:
+    span = record[key]
+    low, high = int(span["low"]), int(span["high"])
+    if low < 0 or high < low:
+        raise BudgetError(f"{record.get('id', key)} has an invalid amount range")
+    return low, high
+
+
+def _weakest(*statuses: str) -> str:
+    return min(statuses, key=lambda status: STATUS_STRENGTH.get(status, 0))
+
+
+def cheapest_transport(destination: Destination) -> dict[str, Any]:
+    return min(
+        destination.raw["transport"],
+        key=lambda option: (_span(option, "per_person_one_way")[0], option["duration_hours"]),
+    )
+
+
+def cheapest_stay(destination: Destination) -> dict[str, Any]:
+    return min(destination.raw["stays"], key=lambda stay: _span(stay, "per_room_night")[0])
+
+
+def _line(
+    category: str,
+    label: str,
+    low: int,
+    high: int,
+    basis: str,
+    status: str,
+    source: dict[str, Any],
+    currency: str,
+) -> dict[str, Any]:
+    return {
+        "category": category,
+        "label": label,
+        "amount_low_paise": int(low),
+        "amount_high_paise": int(high),
+        "currency": currency,
+        "basis": basis,
+        "status": status,
+        "source": {
+            "publisher": source.get("publisher", ""),
+            "url": source.get("url", ""),
+            "retrieved_at": source.get("retrieved_at", ""),
+        },
+    }
+
+
+def trip_lines(
+    destination: Destination,
+    travellers: int,
+    days: int,
+    nights: int,
+    *,
+    paid_sightseeing: bool = True,
+    use_local_transport: bool = True,
+) -> list[dict[str, Any]]:
+    """The cost breakdown for one destination and party, at the cheapest documented options."""
+    currency = load_costs()["currency"]
+    rooms = math.ceil(travellers / 2)
+    lines: list[dict[str, Any]] = []
+
+    option = cheapest_transport(destination)
+    per_person_low, per_person_high = _span(option, "per_person_one_way")
+    lines.append(
+        _line(
+            "transport",
+            f"{option['label']}, return",
+            per_person_low * travellers * 2,
+            per_person_high * travellers * 2,
+            f"{option['basis']}. Return for {travellers} travellers: per-person one-way fare x 2 journeys.",
+            option["status"],
+            option["source"],
+            currency,
+        )
+    )
+
+    stay = cheapest_stay(destination)
+    room_low, room_high = _span(stay, "per_room_night")
+    lines.append(
+        _line(
+            "accommodation",
+            f"{stay['label']}, {nights} night{'s' if nights != 1 else ''}",
+            room_low * rooms * nights,
+            room_high * rooms * nights,
+            f"{stay['basis']}. {rooms} room{'s' if rooms != 1 else ''} x {nights} night{'s' if nights != 1 else ''} for {travellers} travellers, two to a room.",
+            stay["status"],
+            stay["source"],
+            currency,
+        )
+    )
+
+    food = destination.raw.get("food_per_person_day")
+    if food:
+        food_low, food_high = _span(food, "low") if False else (int(food["low"]), int(food["high"]))
+        lines.append(
+            _line(
+                "food",
+                f"Food, {days} day{'s' if days != 1 else ''}",
+                food_low * travellers * days,
+                food_high * travellers * days,
+                f"{food['basis']}. {travellers} travellers x {days} days.",
+                food["status"],
+                food["source"],
+                currency,
+            )
+        )
+
+    local = destination.raw.get("local_transport_per_person_day")
+    if local and use_local_transport:
+        local_low, local_high = int(local["low"]), int(local["high"])
+        lines.append(
+            _line(
+                "local_transport",
+                f"Local transport, {days} day{'s' if days != 1 else ''}",
+                local_low * travellers * days,
+                local_high * travellers * days,
+                f"{local['basis']}. {travellers} travellers x {days} days.",
+                local["status"],
+                local["source"],
+                currency,
+            )
+        )
+
+    if paid_sightseeing:
+        for sight in destination.raw.get("sightseeing", []):
+            fee_low, fee_high = _span(sight, "fee_per_person")
+            lines.append(
+                _line(
+                    "sightseeing",
+                    sight["label"],
+                    fee_low * travellers,
+                    fee_high * travellers,
+                    f"{sight['basis']}. {travellers} travellers.",
+                    sight["status"],
+                    sight["source"],
+                    currency,
+                )
+            )
+    return lines
+
+
+def _totals(lines: list[dict[str, Any]]) -> dict[str, int]:
+    subtotal_low = sum(line["amount_low_paise"] for line in lines)
+    subtotal_high = sum(line["amount_high_paise"] for line in lines)
+    contingency_low = subtotal_low * CONTINGENCY_PERCENT // 100
+    contingency_high = subtotal_high * CONTINGENCY_PERCENT // 100
+    return {
+        "subtotal_low_paise": subtotal_low,
+        "subtotal_high_paise": subtotal_high,
+        "contingency_low_paise": contingency_low,
+        "contingency_high_paise": contingency_high,
+        "floor_paise": subtotal_low + contingency_low,
+        "expected_paise": subtotal_high + contingency_high,
+    }
+
+
+def classify(budget_paise: int, floor_paise: int, expected_paise: int, bare_paise: int) -> str:
+    """One of within_budget, tight, over_budget, not_feasible. Order matters."""
+    if budget_paise >= expected_paise:
+        return "within_budget"
+    if budget_paise >= floor_paise:
+        return "tight"
+    if budget_paise >= bare_paise:
+        return "over_budget"
+    return "not_feasible"
+
+
+STATE_LABELS = {
+    "within_budget": "Within budget",
+    "tight": "Tight budget",
+    "over_budget": "Over budget, possible with adjustments",
+    "not_feasible": "Not feasible",
+    "not_estimated": "Not estimated",
+}
+
+
+def _ceiling_divide(total: int, count: int) -> int:
+    return -(-total // count)
+
+
+# --------------------------------------------------------------------------
+# the plan
+# --------------------------------------------------------------------------
+
+
+def _validate(request: dict[str, Any]) -> dict[str, Any]:
+    costs = load_costs()
+    origin = str(request.get("origin", "")).strip().lower()
+    if origin not in costs["origins"]:
+        raise BudgetError(f"origin must be one of: {', '.join(sorted(costs['origins']))}")
+
+    currency = str(request.get("currency", costs["currency"])).upper()
+    if currency not in SUPPORTED_CURRENCIES:
+        raise BudgetError(f"only {', '.join(SUPPORTED_CURRENCIES)} is supported in this build")
+
+    budget = request.get("budget") or {}
+    try:
+        amount = int(budget.get("amount", 0))
+    except (TypeError, ValueError):
+        raise BudgetError("budget amount must be a whole number of rupees") from None
+    if amount <= 0 or amount > MAX_BUDGET_RUPEES:
+        raise BudgetError(f"budget must be between 1 and {MAX_BUDGET_RUPEES} rupees")
+    scope = str(budget.get("scope", "total"))
+    if scope not in ("total", "per_person"):
+        raise BudgetError("budget scope must be total or per_person")
+
+    try:
+        travellers = int(request.get("travellers", 1))
+        days = int(request.get("days", 0))
+    except (TypeError, ValueError):
+        raise BudgetError("travellers and days must be whole numbers") from None
+    if not 1 <= travellers <= MAX_TRAVELLERS:
+        raise BudgetError(f"travellers must be between 1 and {MAX_TRAVELLERS}")
+    if not 2 <= days <= MAX_DAYS:
+        raise BudgetError(f"days must be between 2 and {MAX_DAYS}")
+
+    destination = request.get("destination")
+    if destination is not None:
+        destination = str(destination).strip().lower()
+        if destination not in costs["destinations"]:
+            raise BudgetError(
+                f"destination must be one of: {', '.join(sorted(costs['destinations']))}"
+            )
+
+    return {
+        "origin": origin,
+        "destination": destination,
+        "amount_rupees": amount,
+        "scope": scope,
+        "travellers": travellers,
+        "days": days,
+        "nights": days - 1,
+        "currency": currency,
+    }
+
+
+def _plan_for(
+    destination: Destination,
+    travellers: int,
+    days: int,
+    nights: int,
+    budget_total_paise: int,
+) -> dict[str, Any]:
+    lines = trip_lines(destination, travellers, days, nights)
+    totals = _totals(lines)
+    # The bare plan is the smallest trip the dataset can price: the shortest
+    # stay (2 days, 1 night), no paid sightseeing, everything else at its low end.
+    bare_lines = trip_lines(destination, travellers, 2, 1, paid_sightseeing=False)
+    bare = _totals(bare_lines)["floor_paise"]
+    state = classify(budget_total_paise, totals["floor_paise"], totals["expected_paise"], bare)
+
+    cheapest = cheapest_transport(destination)
+    window_hours = (days - 1) * 24
+    options = []
+    for option in destination.raw["transport"]:
+        low, high = _span(option, "per_person_one_way")
+        round_trip = option["duration_hours"] * 2
+        options.append(
+            {
+                "id": option["id"],
+                "mode": option["mode"],
+                "label": option["label"],
+                "legs": option["legs"],
+                "duration_hours": option["duration_hours"],
+                "round_trip_hours": round_trip,
+                "per_person_one_way_low_paise": low,
+                "per_person_one_way_high_paise": high,
+                "return_total_low_paise": low * travellers * 2,
+                "return_total_high_paise": high * travellers * 2,
+                "fits_trip_window": round_trip <= window_hours,
+                "basis": option["basis"],
+                "status": option["status"],
+                "source": option["source"],
+            }
+        )
+    fastest = min(options, key=lambda item: item["duration_hours"])
+
+    return {
+        "destination": {
+            "id": destination.id,
+            "name": destination.name,
+            "region": destination.region,
+            "country": destination.country,
+            "distance_from_origin_km": destination.distance_km,
+        },
+        "travellers": travellers,
+        "days": days,
+        "nights": nights,
+        "rooms": math.ceil(travellers / 2),
+        "lines": lines,
+        "contingency_percent": CONTINGENCY_PERCENT,
+        "totals": totals,
+        "per_person": {
+            "floor_paise": _ceiling_divide(totals["floor_paise"], travellers),
+            "expected_paise": _ceiling_divide(totals["expected_paise"], travellers),
+        },
+        "budget": {
+            "scope": None,
+            "total_paise": budget_total_paise,
+            "remaining_paise": budget_total_paise - totals["expected_paise"],
+            "deficit_vs_floor_paise": max(0, totals["floor_paise"] - budget_total_paise),
+            "deficit_vs_expected_paise": max(0, totals["expected_paise"] - budget_total_paise),
+        },
+        "feasibility": {
+            "state": state,
+            "label": STATE_LABELS[state],
+        },
+        "cheapest_plan": {
+            "bare_paise": bare,
+            "bare_nights": 1,
+            "description": "Cheapest documented combination: one night, the cheapest room and transport, food and local transport at the low end, no paid sightseeing.",
+        },
+        "transport": {
+            "cheapest_option_id": cheapest["id"],
+            "fastest_option_id": fastest["id"],
+            "options": options,
+            "trip_window_hours": window_hours,
+            "any_option_fits_window": any(item["fits_trip_window"] for item in options),
+        },
+        "duration": {
+            "trip_window_hours": window_hours,
+            "cheapest_round_trip_hours": cheapest["duration_hours"] * 2,
+            "fastest_round_trip_hours": fastest["duration_hours"] * 2,
+            "cheapest_fits_window": cheapest["duration_hours"] * 2 <= window_hours,
+        },
+    }
+
+
+def _adjustments(plan: dict[str, Any], budget_total_paise: int) -> list[dict[str, Any]]:
+    """Documented levers that lower the bill, with the saving each one carries."""
+    totals = plan["totals"]
+    deficit = max(0, totals["floor_paise"] - budget_total_paise)
+    ideas: list[dict[str, Any]] = []
+    if deficit == 0:
+        return ideas
+
+    for nights in range(plan["nights"] - 1, 0, -1):
+        shorter = _totals(trip_lines(destinations()[plan["destination"]["id"]], plan["travellers"], nights + 1, nights))
+        saving = totals["floor_paise"] - shorter["floor_paise"]
+        if saving <= 0:
+            continue
+        ideas.append(
+            {
+                "action": f"Shorten to {nights + 1} days and {nights} night{'s' if nights != 1 else ''}",
+                "saves_paise": saving,
+                "covers_deficit": saving >= deficit,
+                "note": "Fewer nights cut the room and the daily food and local transport lines.",
+            }
+        )
+        break
+
+    paid = [line for line in plan["lines"] if line["category"] == "sightseeing" and line["amount_low_paise"] > 0]
+    if paid:
+        saving = sum(line["amount_low_paise"] for line in paid)
+        ideas.append(
+            {
+                "action": "Skip the paid sightseeing tickets",
+                "saves_paise": saving,
+                "covers_deficit": saving >= deficit,
+                "note": "Free temples, viewpoints and markets stay in the plan.",
+            }
+        )
+    return ideas
+
+
+def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
+    """Answer one budget question. Pure function of the request and the dataset."""
+    clean = _validate(request)
+    travellers = clean["travellers"]
+    days = clean["days"]
+    nights = clean["nights"]
+    budget_total = clean["amount_rupees"] * 100
+    if clean["scope"] == "per_person":
+        budget_total *= travellers
+
+    found = destinations()
+    result: dict[str, Any] = {
+        "status": "ok",
+        "engine_version": ENGINE_VERSION,
+        "currency": clean["currency"],
+        "request": {
+            "origin": clean["origin"],
+            "destination": clean["destination"],
+            "budget": {
+                "amount_rupees": clean["amount_rupees"],
+                "scope": clean["scope"],
+                "total_paise": budget_total,
+            },
+            "travellers": travellers,
+            "days": days,
+            "nights": nights,
+        },
+        "sources": cost_sources(),
+        "data_notes": [
+            "No live fare, seat or room availability is used. Every figure is a dated public listing or a published tariff, marked with its status.",
+            "Contingency is 10 per cent of the subtotal and is included in both the floor and the expected total.",
+        ],
+    }
+
+    if clean["destination"]:
+        destination = found[clean["destination"]]
+        if destination.missing:
+            result["status"] = "incomplete_data"
+            result["plan"] = None
+            result["feasibility"] = {"state": "not_estimated", "label": STATE_LABELS["not_estimated"]}
+            result["missing_data"] = destination.missing
+            result["message"] = (
+                f"{destination.name} cannot be priced yet: the dataset has no {', '.join(destination.missing)} record. "
+                "Nothing is estimated in its place."
+            )
+            result["alternatives"] = _alternatives(found, clean, budget_total, exclude=destination.id)
+            return result
+
+        plan = _plan_for(destination, travellers, days, nights, budget_total)
+        plan["budget"]["scope"] = clean["scope"]
+        result["plan"] = plan
+        result["feasibility"] = plan["feasibility"]
+        result["adjustments"] = _adjustments(plan, budget_total)
+        result["alternatives"] = _alternatives(found, clean, budget_total, exclude=destination.id)
+        return result
+
+    result["plan"] = None
+    result["feasibility"] = {"state": "not_estimated", "label": STATE_LABELS["not_estimated"]}
+    result["alternatives"] = _alternatives(found, clean, budget_total, exclude=None)
+    result["message"] = "No destination was named, so this is the list of destinations ranked for the budget given."
+    return result
+
+
+def _alternatives(
+    found: dict[str, Destination],
+    clean: dict[str, Any],
+    budget_total: int,
+    exclude: str | None,
+) -> list[dict[str, Any]]:
+    rows = []
+    for key, destination in found.items():
+        if key == exclude or destination.missing:
+            continue
+        plan = _plan_for(destination, clean["travellers"], clean["days"], clean["nights"], budget_total)
+        fits_nights = 0
+        for nights in range(1, 15):
+            candidate = _totals(trip_lines(destination, clean["travellers"], nights + 1, nights))
+            if candidate["floor_paise"] <= budget_total:
+                fits_nights = nights
+        rows.append(
+            {
+                "id": key,
+                "name": destination.name,
+                "region": destination.region,
+                "floor_paise": plan["totals"]["floor_paise"],
+                "expected_paise": plan["totals"]["expected_paise"],
+                "state": plan["feasibility"]["state"],
+                "label": plan["feasibility"]["label"],
+                "shortfall_paise": max(0, plan["totals"]["floor_paise"] - budget_total),
+                "max_nights_that_fit": fits_nights,
+                "cheapest_transport": plan["transport"]["cheapest_option_id"],
+                "travel_hours": plan["duration"]["cheapest_round_trip_hours"],
+            }
+        )
+    order = {"within_budget": 0, "tight": 1, "over_budget": 2, "not_feasible": 3}
+    rows.sort(key=lambda row: (order[row["state"]], row["floor_paise"]))
+    return rows
+
+
+def plan_alternatives(request: dict[str, Any]) -> dict[str, Any]:
+    """Destinations ranked for a budget, with no destination named."""
+    return plan_trip({**request, "destination": None})

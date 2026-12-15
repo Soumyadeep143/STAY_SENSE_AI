@@ -3,6 +3,7 @@ import Explore from './Explore';
 import {Icon} from './icons';
 import {featured,stayKey} from './places';
 const Planner=lazy(()=>import('./Planner'));
+const Budget=lazy(()=>import('./Budget'));
 const Workspace=lazy(()=>import('./Workspace'));
 const Itinerary=lazy(()=>import('./Itinerary'));
 
@@ -19,6 +20,7 @@ class PanelBoundary extends Component {
 }
 const readRoute=()=>{
   const [name,encoded]=window.location.hash.slice(1).split('/');
+  if(name==='budget')return {name};
   if(name==='plan')return {name,encoded};
   if(name==='itinerary' || name==='history')return {name};
   if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}
@@ -51,14 +53,15 @@ export default function Shell() {
     const {hotel_name,city,country,area,price_usd}=stay;
     setPlan([...items,{id,day:1,label:hotel_name,stay:{hotel_name,city,country,area,price_usd}}],`${hotel_name} saved to Day 1.`);
   };
-  const links=[{hash:'#plan',name:'Plan a trip',icon:'map',current:route.name==='plan'},{hash:'#explore',name:'Explore',icon:'compass',current:['explore','destination'].includes(route.name)},{hash:'#history',name:'Recent searches',icon:'history',current:route.name==='history'},{hash:'#itinerary',name:'My itinerary',icon:'calendar',current:route.name==='itinerary'}];
+  const links=[{hash:'#budget',name:'Budget planner',icon:'sliders',current:route.name==='budget'},{hash:'#plan',name:'Itinerary builder',icon:'map',current:route.name==='plan'},{hash:'#explore',name:'Explore',icon:'compass',current:['explore','destination'].includes(route.name)},{hash:'#history',name:'Recent searches',icon:'history',current:route.name==='history'},{hash:'#itinerary',name:'My itinerary',icon:'calendar',current:route.name==='itinerary'}];
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content').focus();}}>Skip to content</a>
-    <header className="site-header"><div className="layout masthead"><a href="#plan" className="brand"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
-      <div className="mobile-controls"><a className="button primary mobile-plan" href="#plan">Plan a trip</a><button className="icon-button mobile-menu" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><Icon name={open?'close':'menu'}/></button></div>
+    <header className="site-header"><div className="layout masthead"><a href="#budget" className="brand"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
+      <div className="mobile-controls"><a className="button primary mobile-plan" href="#budget">Plan a trip</a><button className="icon-button mobile-menu" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><Icon name={open?'close':'menu'}/></button></div>
       <nav id="main-navigation" className={`main-nav${open?' is-open':''}`} aria-label="Main navigation" onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);const menu=document.querySelector('.mobile-menu');if(menu instanceof HTMLElement)menu.focus();}}}>{links.map(link=><a key={link.hash} href={link.hash} className={link.hash==='#itinerary'?'trip-nav':''} onClick={()=>setOpen(false)} aria-current={link.current?'page':undefined}><Icon name={link.icon} size={17}/>{link.name}{link.hash==='#itinerary'&&items.length>0&&<span className="plan-count">{items.length}</span>}</a>)}</nav>
     </div></header>
     <main id="content" tabIndex={-1}><PanelBoundary key={route.name}><Suspense fallback={<div className="layout empty-box" role="status">Loading your workspace…</div>}>
+      {route.name==='budget' && <Budget/>}
       {route.name==='plan' && <Planner key={route.encoded || 'planner'} encoded={route.encoded}/>}
       {route.name==='explore' && <Explore onSearch={search} onHistory={()=>go('#history')}/>}
       {route.name==='destination' && <Workspace key={route.place.city} destination={route.place} onSave={saveStay} saved={items.filter(i=>i.stay).map(i=>i.stay)}/>}

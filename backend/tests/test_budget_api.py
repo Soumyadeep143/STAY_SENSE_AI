@@ -1,0 +1,82 @@
+"""The public adapter routes for the budget planner."""
+
+import importlib.util
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+path = Path(__file__).resolve().parents[2] / "api" / "index.py"
+spec = importlib.util.spec_from_file_location("staysense_budget_adapter", path)
+adapter = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(adapter)
+client = TestClient(adapter.app)
+
+PLAN = "/api/v1/travel/plan/budget"
+SCENARIO_A = {
+    "origin": "bengaluru",
+    "destination": "manali",
+    "budget": {"amount": 5000, "scope": "total"},
+    "travellers": 2,
+    "days": 3,
+}
+
+
+def test_scenario_a_answers_over_http():
+    response = client.post(PLAN, json=SCENARIO_A)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["feasibility"]["state"] == "not_feasible"
+    assert body["plan"]["budget"]["deficit_vs_floor_paise"] == 1_249_000
+    assert body["plan"]["totals"]["floor_paise"] == 1_749_000
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_every_plan_line_is_labelled_over_http():
+    body = client.post(PLAN, json=SCENARIO_A).json()
+    assert body["plan"]["lines"]
+    for line in body["plan"]["lines"]:
+        assert line["status"] in {"official_published", "third_party_listed", "indicative"}
+        assert line["source"]["url"].startswith("https://")
+
+
+def test_destination_list_declares_what_is_missing():
+    body = client.get("/api/v1/travel/plan/destinations").json()
+    assert body["count"] == 4
+    coorg = next(item for item in body["destinations"] if item["id"] == "coorg")
+    assert "food" in coorg["missing_data"]
+    manali = next(item for item in body["destinations"] if item["id"] == "manali")
+    assert manali["missing_data"] == []
+
+
+def test_source_list_is_public_and_dated():
+    body = client.get("/api/v1/travel/plan/sources").json()
+    assert body["count"] == 9
+    for source in body["sources"]:
+        assert source["url"].startswith("https://")
+        assert source["retrieved_at"]
+
+
+def test_bad_payloads_are_rejected_without_leaking_internals():
+    for payload in (
+        {**SCENARIO_A, "budget": {"amount": 0, "scope": "total"}},
+        {**SCENARIO_A, "days": 1},
+        {**SCENARIO_A, "travellers": 99},
+        {**SCENARIO_A, "unknown": True},
+        {"origin": "bengaluru"},
+    ):
+        response = client.post(PLAN, json=payload)
+        assert response.status_code == 422
+        assert response.json()["message"] == "Invalid budget request."
+        assert "detail" not in response.json()
+
+
+def test_engine_refusals_come_back_as_a_plain_reason():
+    response = client.post(PLAN, json={**SCENARIO_A, "origin": "atlantis"})
+    assert response.status_code == 422
+    assert response.json()["message"].startswith("origin must be one of")
+
+
+def test_planner_routes_do_not_open_the_agent_surface():
+    for path in ("/api/v1/travel/plan/analyze", "/api/v1/travel/plan/stats", "/api/v1/travel/plan/agents"):
+        assert client.get(path).status_code == 404

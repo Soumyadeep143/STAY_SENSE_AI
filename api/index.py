@@ -14,7 +14,9 @@ from urllib.parse import parse_qsl, urlencode
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import ConfigDict, Field, model_validator
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
 from app.api.v1.gemini_endpoints import (
@@ -23,6 +25,8 @@ from app.api.v1.gemini_endpoints import (
     get_areas,
     get_cities,
 )
+from app.budget import BudgetError, cost_sources, plan_trip
+from app.budget.engine import destinations as budget_destinations
 from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -128,9 +132,70 @@ async def public_search(request: PublicSearch):
     return {'status': 'success' if hotels else 'no_results', 'total_results':len(hotels), 'hotels':hotels, 'source':source}
 
 
+# ---------------------------------------------------------------------------
+# Budget planner. Deterministic: the engine in backend/app/budget owns every
+# number, and this adapter only validates the request and shapes the response.
+# ---------------------------------------------------------------------------
+
+
+class BudgetAmount(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    amount: int = Field(gt=0, le=10_000_000, description='Whole rupees')
+    scope: Literal['total', 'per_person'] = 'total'
+
+
+class BudgetRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    origin: str = Field(min_length=1, max_length=40)
+    destination: str | None = Field(default=None, max_length=40)
+    budget: BudgetAmount
+    travellers: int = Field(default=1, ge=1, le=12)
+    days: int = Field(default=3, ge=2, le=21)
+    currency: Literal['INR'] = 'INR'
+
+
+def budget_error(error: BudgetError):
+    return JSONResponse({'status': 'error', 'message': str(error)}, status_code=422)
+
+
+@catalog.get('/api/v1/travel/plan/destinations')
+async def budget_destinations_list():
+    # What the engine can price today, and what each destination is missing.
+    # A destination with a gap is listed with that gap rather than estimated.
+    items = [
+        {
+            'id': destination.id,
+            'name': destination.name,
+            'region': destination.region,
+            'country': destination.country,
+            'distance_from_origin_km': destination.distance_km,
+            'transport_options': len(destination.raw['transport']),
+            'missing_data': destination.missing,
+        }
+        for destination in budget_destinations().values()
+    ]
+    return {'status': 'success', 'count': len(items), 'destinations': items}
+
+
+@catalog.get('/api/v1/travel/plan/sources')
+async def budget_sources():
+    sources = cost_sources()
+    return {'status': 'success', 'count': len(sources), 'sources': sources}
+
+
+@catalog.post('/api/v1/travel/plan/budget')
+async def budget_plan(request: BudgetRequest):
+    try:
+        plan = plan_trip(request.model_dump())
+    except BudgetError as error:
+        return budget_error(error)
+    return JSONResponse(plan, headers={'Cache-Control': 'no-store'})
+
+
 @catalog.exception_handler(RequestValidationError)
-async def validation_error(_request, _error):
-    return JSONResponse({'status': 'error', 'message': 'Invalid catalog filters.'}, status_code=422)
+async def validation_error(request, _error):
+    message = 'Invalid budget request.' if '/plan/' in str(request.url.path) else 'Invalid catalog filters.'
+    return JSONResponse({'status': 'error', 'message': message}, status_code=422)
 
 @catalog.exception_handler(HTTPException)
 async def public_handler_error(_request, error):

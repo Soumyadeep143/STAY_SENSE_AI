@@ -40,7 +40,13 @@ async function request(path, {body, signal} = {}) {
       cooldown.set(key,limit);
       throw limit;
     }
-    if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+    if (!response.ok) {
+      // The planner answers 422 with a reason a traveller can act on; the catalog
+      // routes answer with a generic message, so fall back to the status code.
+      let reason = '';
+      try { const body = await response.json(); reason = typeof body?.message === 'string' ? body.message : ''; } catch { /* Non-JSON error body. */ }
+      throw new Error(reason || `Catalog request failed (${response.status}).`);
+    }
     const result = await response.json();
     if (result.status === 'error') throw new Error('The catalog could not complete the request.');
     return result;
@@ -60,4 +66,25 @@ export async function searchCatalog(destination, data, signal) {
     room_type:data.roomType || null, english_friendly:data.english, family_friendly:data.family,
   }});
   return parse(result,value=>['success','no_results'].includes(value.status) && Number.isInteger(value.total_results) && value.total_results>=0 && hotels(value.hotels) && source(value.source));
+}
+
+/**
+ * Destinations the budget engine can price, with whatever each one is missing.
+ * @param {AbortSignal} [signal]
+ */
+export async function planDestinations(signal) {
+  const result = await request('/plan/destinations', {signal});
+  return parse(result, value=>value?.status==='success' && Array.isArray(value.destinations));
+}
+
+/**
+ * Ask the deterministic budget engine for one trip. The engine does the
+ * arithmetic; this module never adds up a cost itself.
+ * @param {{origin:string,destination:string|null,budget:{amount:number,scope:string},travellers:number,days:number}} payload
+ * @param {AbortSignal} [signal]
+ */
+export async function planBudget(payload, signal) {
+  const result = await request('/plan/budget', {signal, body: payload});
+  if (!result || !['ok','incomplete_data'].includes(result.status)) throw new Error('The budget engine returned an unexpected response.');
+  return result;
 }

@@ -1,0 +1,207 @@
+import {useEffect,useRef,useState} from 'react';
+import {CatalogRateLimit,planBudget,planDestinations} from './client';
+import {Retry} from './Retry';
+import {Icon} from './icons';
+
+const money = paise => `₹${new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(paise/100)}`;
+const span = (low,high) => low===high ? money(low) : `${money(low)} – ${money(high)}`;
+const STATUS = {official_published:'Published tariff',third_party_listed:'Dated listing',indicative:'Estimate'};
+const STATE_TONE = {within_budget:'good',tight:'warn',over_budget:'warn',not_feasible:'bad',not_estimated:'plain'};
+
+function Verdict({plan,budgetTotal}) {
+  const state=plan.feasibility.state, floor=plan.totals.floor_paise, expected=plan.totals.expected_paise;
+  const days=plan.days, nights=plan.nights, travellers=plan.travellers, name=plan.destination.name;
+  const deficit=plan.budget.deficit_vs_floor_paise;
+  const sentences={
+    within_budget:`${name} fits. ${travellers} ${travellers===1?'traveller':'travellers'} over ${days} days costs about ${money(expected)} at the upper end of the documented range, leaving ${money(budgetTotal-expected)} of your ${money(budgetTotal)}.`,
+    tight:`${name} fits only at the cheapest documented end: ${money(floor)} to ${money(expected)} against your ${money(budgetTotal)}. There is no room for a surprise on this trip.`,
+    over_budget:`${name} is over budget at ${days} days. The cheapest documented plan is ${money(floor)}, which is ${money(deficit)} more than your ${money(budgetTotal)}. A shorter stay does fit, listed below.`,
+    not_feasible:`${name} is not feasible on this budget. The cheapest documented plan for ${travellers} ${travellers===1?'traveller':'travellers'} over ${days} days is ${money(floor)}, which is ${money(deficit)} more than your ${money(budgetTotal)}.`,
+  };
+  return <section className="verdict" data-state={state} aria-live="polite">
+    <p className="eyebrow"><i/> {plan.destination.name.toUpperCase()} · {days} DAYS · {travellers} {travellers===1?'TRAVELLER':'TRAVELLERS'}</p>
+    <h2>{plan.feasibility.label}</h2>
+    <p>{sentences[state]}</p>
+    <dl className="verdict-figures">
+      <div><dt>Cheapest documented plan</dt><dd>{money(floor)}</dd></div>
+      <div><dt>Typical documented plan</dt><dd>{money(expected)}</dd></div>
+      <div><dt>Per person, cheapest</dt><dd>{money(plan.per_person.floor_paise)}</dd></div>
+      <div><dt>Your budget</dt><dd>{money(budgetTotal)}</dd></div>
+    </dl>
+  </section>;
+}
+
+function DurationWarning({plan}) {
+  const d=plan.duration;
+  if(d.cheapest_fits_window)return null;
+  const fastest=plan.transport.options.reduce((a,b)=>a.duration_hours<=b.duration_hours?a:b);
+  return <p className="budget-alert" role="status">
+    <Icon name="info" size={17}/> The cheapest journey is {d.cheapest_round_trip_hours} hours of travel each way, and a {plan.days}-day trip leaves {d.trip_window_hours} hours in total. {fastest.fits_trip_window?`${fastest.label} fits the window at ${fastest.duration_hours} hours each way, but costs ${span(fastest.per_person_one_way_low_paise,fastest.per_person_one_way_high_paise)} per person one way.`:'No option in the dataset fits this trip length.'}
+  </p>;
+}
+
+function CostLines({plan}) {
+  return <section className="budget-block" aria-labelledby="cost-heading">
+    <h3 id="cost-heading">Cost breakdown</h3>
+    <p className="help-copy">Each line shows the documented low and high for this party, what the number is based on, and how strong the source is. Contingency is {plan.contingency_percent} per cent.</p>
+    <table className="cost-table">
+      <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {plan.lines.map(line=><tr key={`${line.category}-${line.label}`}>
+          <td data-label="Item"><strong>{line.label}</strong><span className="cost-basis">{line.basis}</span></td>
+          <td data-label="Amount" className="num">{span(line.amount_low_paise,line.amount_high_paise)}</td>
+          <td data-label="Status"><span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></td>
+          <td data-label="Source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}<span className="sr-only"> (opens in a new tab)</span></a><span className="cost-basis source-date"> · read {line.source.retrieved_at}</span></td>
+        </tr>)}
+        <tr className="total-row"><td data-label="Item"><strong>Contingency and total</strong><span className="cost-basis">{plan.contingency_percent} per cent added to the subtotal</span></td><td data-label="Amount" className="num">{span(plan.totals.floor_paise,plan.totals.expected_paise)}</td><td data-label="Status"><span className="status-chip" data-status="indicative">Calculated</span></td><td data-label="Source"><span className="cost-basis">Engine v1.0.0, integer paise</span></td></tr>
+      </tbody>
+    </table>
+  </section>;
+}
+
+function Transport({plan}) {
+  return <section className="budget-block" aria-labelledby="transport-heading">
+    <h3 id="transport-heading">Ways to get there</h3>
+    <p className="help-copy">Every fare below is a dated public listing, not a live fare or a seat check. {plan.transport.any_option_fits_window?'At least one option fits your trip length.':'None of these options fits your trip length.'}</p>
+    <ul className="transport-list">
+      {plan.transport.options.map(option=><li key={option.id} data-cheapest={option.id===plan.transport.cheapest_option_id}>
+        <div className="transport-head"><strong>{option.label}</strong>{option.id===plan.transport.cheapest_option_id&&<span className="status-chip" data-status="indicative">Cheapest</span>}</div>
+        <dl>
+          <div><dt>Per person, one way</dt><dd>{span(option.per_person_one_way_low_paise,option.per_person_one_way_high_paise)}</dd></div>
+          <div><dt>Return for {plan.travellers}</dt><dd>{span(option.return_total_low_paise,option.return_total_high_paise)}</dd></div>
+          <div><dt>Each way</dt><dd>{option.duration_hours} h</dd></div>
+          <div><dt>Fits {plan.days} days</dt><dd>{option.fits_trip_window?'Yes':'No'}</dd></div>
+        </dl>
+        <ol className="transport-legs">{option.legs.map(leg=><li key={leg}>{leg}</li>)}</ol>
+        <p className="cost-basis">{option.basis}</p>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function Adjustments({adjustments}) {
+  if(!adjustments?.length)return null;
+  return <section className="budget-block" aria-labelledby="adjust-heading">
+    <h3 id="adjust-heading">What would bring this inside your budget</h3>
+    <ul className="adjust-list">{adjustments.map(idea=><li key={idea.action}><strong>{idea.action}</strong><span>{money(idea.saves_paise)} saved{idea.covers_deficit?', which closes the gap':''}. {idea.note}</span></li>)}</ul>
+  </section>;
+}
+
+function Alternatives({rows,budgetTotal}) {
+  if(!rows?.length)return null;
+  return <section className="budget-block" aria-labelledby="alt-heading">
+    <h3 id="alt-heading">Destinations priced for the same budget</h3>
+    <p className="help-copy">Same travellers, same number of days, same {money(budgetTotal)}. Ranked by the cheapest documented plan.</p>
+    <ul className="alt-list">{rows.map(row=><li key={row.id} data-state={row.state}>
+      <div><strong>{row.name}</strong><span className="alt-region">{row.region}</span></div>
+      <div className="alt-figures"><span>{money(row.floor_paise)} to {money(row.expected_paise)}</span><span className="status-chip" data-status={row.state==='within_budget'?'official_published':'indicative'}>{row.label}</span></div>
+      <p className="cost-basis">{row.max_nights_that_fit?`At least one night fits: up to ${row.max_nights_that_fit} night${row.max_nights_that_fit===1?'':'s'} inside ${money(budgetTotal)}.`:`Not affordable at this budget even for one night (${money(row.shortfall_paise)} short).`}</p>
+    </li>)}</ul>
+  </section>;
+}
+
+export default function Budget() {
+  const [form,setForm]=useState({origin:'bengaluru',destination:'manali',amount:'5000',scope:'total',travellers:'2',days:'3'});
+  const [places,setPlaces]=useState([]);
+  const [result,setResult]=useState(/** @type {{status:string,data?:any,message?:string,retryAt?:number}} */ ({status:'idle'}));
+  const [attempt,setAttempt]=useState(0);
+  const heading=useRef(null);
+
+  useEffect(()=>{
+    const controller=new AbortController();
+    planDestinations(controller.signal).then(r=>setPlaces(r.destinations)).catch(()=>setPlaces([]));
+    return ()=>controller.abort();
+  },[]);
+
+  async function submit(event) {
+    event.preventDefault();
+    setResult({status:'loading'});
+    try {
+      const data=await planBudget({
+        origin:form.origin,
+        destination:form.destination==='any'?null:form.destination,
+        budget:{amount:Number(form.amount),scope:form.scope},
+        travellers:Number(form.travellers),
+        days:Number(form.days),
+      });
+      setResult({status:'done',data});
+      requestAnimationFrame(()=>heading.current?.focus());
+    } catch (error) {
+      setResult({status:'error',message:error.message,retryAt:error instanceof CatalogRateLimit?error.retryAt:0});
+    }
+  }
+  const field=(key,event)=>setForm(previous=>({...previous,[key]:event.target.value}));
+  const plan=result.data?.plan;
+  const budgetTotal=result.data?.request?.budget?.total_paise;
+
+  return <section className="workspace layout budget-planner" aria-labelledby="budget-heading">
+    <header className="workspace-top">
+      <p className="eyebrow"><i/> BUDGET-FIRST PLANNING</p>
+      <h1 id="budget-heading" tabIndex={-1}>Can you actually afford this trip?</h1>
+      <p>Give a budget and a destination. The engine adds up transport, stay, food, local travel and entry fees from dated public sources, says whether the trip fits, and shows the gap when it does not.</p>
+    </header>
+
+    <div className="budget-grid">
+      <form className="budget-form" onSubmit={submit}>
+        <label>Starting from
+          <select value={form.origin} onChange={e=>field('origin',e)}>
+            <option value="bengaluru">Bengaluru</option>
+          </select>
+        </label>
+        <label>Destination
+          <select value={form.destination} onChange={e=>field('destination',e)}>
+            <option value="any">Not sure, show me what fits</option>
+            {places.map(place=><option key={place.id} value={place.id}>{place.name}{place.missing_data.length?' (pricing incomplete)':''}</option>)}
+            {!places.some(place=>place.id==='manali')&&<option value="manali">Manali</option>}
+            {!places.some(place=>place.id==='mysore')&&<option value="mysore">Mysuru</option>}
+            {!places.some(place=>place.id==='hampi')&&<option value="hampi">Hampi</option>}
+            {!places.some(place=>place.id==='coorg')&&<option value="coorg">Madikeri (Coorg)</option>}
+          </select>
+        </label>
+        <div className="budget-row">
+          <label>Budget (₹)
+            <input type="number" min="1" max="10000000" step="1" inputMode="numeric" value={form.amount} onChange={e=>field('amount',e)} required/>
+          </label>
+          <label>Budget covers
+            <select value={form.scope} onChange={e=>field('scope',e)}>
+              <option value="total">Whole group</option>
+              <option value="per_person">Per person</option>
+            </select>
+          </label>
+        </div>
+        <div className="budget-row">
+          <label>Travellers
+            <input type="number" min="1" max="12" step="1" inputMode="numeric" value={form.travellers} onChange={e=>field('travellers',e)} required/>
+          </label>
+          <label>Days
+            <input type="number" min="2" max="21" step="1" inputMode="numeric" value={form.days} onChange={e=>field('days',e)} required/>
+          </label>
+        </div>
+        <button className="button primary" type="submit" disabled={result.status==='loading'}>{result.status==='loading'?'Calculating…':'Check this trip'}</button>
+        <p className="help-copy">No live fares, no availability checks and no bookings. The engine refuses to invent a price: where the data is missing it says so.</p>
+      </form>
+
+      <div className="budget-results" aria-busy={result.status==='loading'}>
+        <h2 className="sr-only" tabIndex={-1} ref={heading}>Budget result</h2>
+        {result.status==='idle' && <div className="empty-box"><h3>Start with a budget</h3><p>The default is the trip people ask about most: Bengaluru to Manali, ₹5,000, two travellers, three days. Run it and see the honest answer.</p></div>}
+        {result.status==='loading' && <div className="empty-box" role="status"><p>Adding up transport, stay, food and entry fees…</p><div className="skeleton"/><div className="skeleton"/></div>}
+        {result.status==='error' && <div className="empty-box" role="alert"><h3>The budget engine did not answer</h3><p>{result.message}</p><Retry primary at={result.retryAt} onRetry={()=>setAttempt(attempt+1)} label="Try again"/></div>}
+        {result.status==='done' && result.data?.status==='incomplete_data' && <div className="empty-box"><h3>Not enough data to price this</h3><p>{result.data.message}</p><Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/></div>}
+        {result.status==='done' && plan && <>
+          <Verdict plan={plan} budgetTotal={budgetTotal}/>
+          <DurationWarning plan={plan}/>
+          <CostLines plan={plan}/>
+          <Transport plan={plan}/>
+          <Adjustments adjustments={result.data.adjustments}/>
+          <Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/>
+          <section className="budget-block" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Where these numbers come from</h3>
+            <ul className="source-list">{result.data.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.publisher}</a><span className="cost-basis"> read {source.retrieved_at} · <span className="status-chip" data-status={source.status}>{STATUS[source.status]}</span></span></li>)}</ul>
+            <ul className="note-list">{result.data.data_notes.map(note=><li key={note}>{note}</li>)}</ul>
+          </section>
+        </>}
+        {result.status==='done' && !plan && result.data?.status==='ok' && <Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/>}
+      </div>
+    </div>
+  </section>;
+}
