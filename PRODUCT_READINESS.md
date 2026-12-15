@@ -15,7 +15,7 @@ deployment of commit `ba3426a`, and locally with the commands in
 | Destinations priced | Manali, Mysuru, Hampi (Madikeri refused, no food record) | `GET /plan/destinations` |
 | Alternatives inside a budget | Implemented, tested, deployed | Hampi Rs 5,511 and Mysuru Rs 7,755 at 1 night for a Rs 5,000 budget |
 | Browser coverage | 8 tests, pass locally and against production | `frontend/tests/budget.spec.js` |
-| Licensed photographs | 8 images, CC BY / CC BY-SA / CC0, credited on page and in the API | `backend/data/budget/imagery.json`; `GET /plan/imagery` |
+| Licensed photographs | 16 images, CC BY / CC BY-SA / CC0, credited on page and in the API, each illustrative image carrying its label beside it | `backend/data/budget/imagery.json`; `GET /plan/imagery` |
 | Trip map | Leaflet and OpenStreetMap tiles, Wikidata coordinates, category filters, tile-failure message | `frontend/src/travel/BudgetMap.jsx` |
 | Google Places adapter | Built and switched off; reports the missing key and what it would return | `backend/app/providers/places.py`; `GET /plan/providers` |
 | Accommodation provider adapter | Built and switched off; reports no partnership | `backend/app/providers/stays.py` |

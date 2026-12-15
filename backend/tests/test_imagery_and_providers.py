@@ -60,19 +60,42 @@ def test_the_response_carries_the_credit_for_every_image_it_uses():
     assert set(image["key"] for image in result["licences"]) == used
 
 
-def test_a_stay_card_shows_the_area_and_never_a_property():
+def test_a_stay_card_labels_the_category_and_the_area_separately():
     plan = plan_trip(request())["plan"]
     stay = next(line for line in plan["lines"] if line["category"] == "accommodation")
-    assert stay["image"]["role"] == "area"
-    assert stay["image_label"] == "Area photograph, not the property"
+    assert stay["image"]["role"] == "category"
+    assert stay["image"]["label"] == "Illustrative of the category, not this property"
+    assert stay["area_image"]["role"] == "area"
+    assert stay["area_image"]["label"] == "Area photograph, not the property"
     assert "provider agreement" in stay["image_note"]
 
 
-def test_a_food_line_has_no_photograph_and_says_why():
+def test_a_food_line_shows_the_regional_dish_and_names_the_missing_provider():
     plan = plan_trip(request())["plan"]
     food = next(line for line in plan["lines"] if line["category"] == "food")
-    assert food["image"] is None
+    assert food["image"]["role"] == "dish"
+    assert food["image"]["label"] == "Illustrative of the dish, not a restaurant plate"
     assert "places provider key" in food["image_note"]
+
+
+def test_every_transport_option_shows_its_mode_with_the_service_caveat():
+    plan = plan_trip(request())["plan"]
+    for option in plan["transport"]["options"]:
+        assert option["image"]["role"] == "mode"
+        assert option["image"]["label"] == "Illustrative of the mode, not this service"
+
+
+def test_every_destination_can_illustrate_all_three_categories():
+    from app.budget.engine import destinations
+    from app.providers import imagery
+
+    for key, destination in destinations().items():
+        if destination.missing:
+            continue
+        assert imagery.mode_image("train"), key
+        assert imagery.dish_image(key), key
+        assert imagery.stay_category_image(key), key
+        assert imagery.destination_image(key), key
 
 
 def test_map_stops_use_real_coordinates_with_a_source():

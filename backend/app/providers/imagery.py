@@ -30,7 +30,7 @@ def load_imagery() -> dict:
     return data
 
 
-def image(key: str | None, *, role: str = "illustration") -> dict | None:
+def image(key: str | None, *, role: str = "illustration", label: str | None = None) -> dict | None:
     """A renderable image record, or None. Never returns an image without credit."""
     if not key:
         return None
@@ -46,6 +46,7 @@ def image(key: str | None, *, role: str = "illustration") -> dict | None:
         "kind": record["kind"],
         "subject": record["subject"],
         "caption": record["caption"],
+        "label": label,
         "width": widest,
         "height": round(widest / record["aspect"]),
         "src": f"/places/{key}-{widest}.webp",
@@ -55,14 +56,34 @@ def image(key: str | None, *, role: str = "illustration") -> dict | None:
 
 
 def destination_image(destination_id: str, *, role: str = "destination") -> dict | None:
-    return image(load_imagery()["by_destination"].get(destination_id), role=role)
+    return image(load_imagery()["by_destination"].get(destination_id), role=role,
+                 label="Photograph of the destination")
+
+
+def mode_image(mode: str) -> dict | None:
+    """A photograph of the mode of transport, never of the service being priced."""
+    primary = str(mode).split("+")[0]
+    key = load_imagery().get("by_mode", {}).get(primary)
+    return image(key, role="mode", label="Illustrative of the mode, not this service")
+
+
+def dish_image(destination_id: str) -> dict | None:
+    """A photograph of a regional dish, never of a restaurant's own plate."""
+    key = load_imagery().get("by_dish", {}).get(destination_id)
+    return image(key, role="dish", label="Illustrative of the dish, not a restaurant plate")
+
+
+def stay_category_image(destination_id: str) -> dict | None:
+    """A photograph of the kind of room the rate buys, never of the listed property."""
+    key = load_imagery().get("by_stay", {}).get(destination_id)
+    return image(key, role="category", label="Illustrative of the category, not this property")
 
 
 def area_image(destination_id: str) -> dict | None:
     """A licensed photograph of the area, used where a property photo would go."""
     data = load_imagery()
     key = data.get("by_area", {}).get(destination_id) or data["by_destination"].get(destination_id)
-    return image(key, role="area")
+    return image(key, role="area", label="Area photograph, not the property")
 
 
 def sightseeing_image(sightseeing_id: str) -> dict | None:

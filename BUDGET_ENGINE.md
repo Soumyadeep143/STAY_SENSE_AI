@@ -103,7 +103,7 @@ alternatives     Hampi Rs 5,511 (fits at 1 night), Mysuru Rs 7,755 (fits at 1 ni
 
 ## Photographs, the map and the provider adapters
 
-**Photographs.** Eight images, all from Wikimedia Commons under CC BY, CC BY-SA or
+**Photographs.** Sixteen images, all from Wikimedia Commons under CC BY, CC BY-SA or
 CC0, downloaded, resized to 480 and 960 wide, centre-cropped and stored in
 `frontend/public/places/`. `backend/data/budget/imagery.json` holds the author, the
 licence name, the licence URL and the Commons file page for each one, and the
@@ -112,20 +112,37 @@ every photograph, and the API repeats the same credit in `images` and `licences`
 
 | Key | Subject | Author | Licence |
 | --- | --- | --- | --- |
-| manali-hero | Deodar forest above Manali | Timothy Gonsalves | CC BY-SA 4.0 |
-| manali-hadimba | Hadimba Devi Temple | Itsarti | CC BY-SA 4.0 |
-| manali-rohtang | Rohtang pass road | Yann Forget | CC BY-SA 3.0 |
-| mysuru-palace | Mysuru Palace | Rubina Vincy | CC BY-SA 4.0 |
-| mysuru-palace-card | Mysuru Palace | Rubina Vincy | CC BY-SA 4.0 |
-| hampi-hero | Vittala Temple prayer hall | Ingo Mehling | CC BY-SA 4.0 |
-| hampi-vittala | Vittala Temple gopuram | Ingo Mehling | CC BY-SA 4.0 |
-| coorg-hero | Abbey Falls, Coorg | Reshmamohamed | CC0 |
+| coorg-hero | Coorg, Karnataka | Reshmamohamed | CC0 |
+| dish-coorg | Pandi curry, the Kodava pork dish of Coorg | Rupak76 | CC BY-SA 4.0 |
+| dish-hampi | A Kannada oota served on a banana leaf | Bhachitrak | CC BY-SA 4.0 |
+| dish-manali | Siddu, a steamed Himachali bread, served with ghee | Jagriti Zinta | CC BY-SA 4.0 |
+| dish-mysore | Masala dosa with chutney on a banana leaf | ideowl | CC BY 2.0 |
+| hampi-hero | Hampi, Karnataka | Ingo Mehling | CC BY-SA 4.0 |
+| hampi-vittala | Vittala Temple, Hampi | Ingo Mehling | CC BY-SA 4.0 |
+| manali-hadimba | Hadimba Devi Temple, Manali | Itsarti | CC BY-SA 4.0 |
+| manali-hero | Manali, Himachal Pradesh | Ganesh Mohan T | CC BY-SA 4.0 |
+| manali-rohtang | Rohtang Pass road | Yann Forget | CC BY-SA 3.0 |
+| mode-bus | A state-run coach on a mountain road | Gannu03 | CC BY-SA 4.0 |
+| mode-flight | A narrow-body airliner | Md Shaifuzzaman | CC BY-SA 4.0 |
+| mode-train | A train on the approach to a junction | Ravi Dwivedi | CC BY-SA 4.0 |
+| mysuru-palace | Mysuru Palace, Karnataka | Rubina Vincy | CC BY-SA 4.0 |
+| mysuru-palace-card | Mysuru Palace, Karnataka | Rubina Vincy | CC BY-SA 4.0 |
+| stay-budget | A simple budget room, of the kind the nightly rate pays for | McKay Savage from London, UK | CC BY 2.0 |
 
-A stay card shows the area photograph with the label "Area photograph, not the
-property" and a line saying room photography needs a provider agreement. A food
-line carries no photograph at all: it shows a designed plate that says "No dish
-photograph" and names the missing provider key. Transport shows mode icons, never a
-photograph of a specific operator's coach or train.
+
+Every image that stands in for something the product cannot verify carries a label
+rendered next to it, not in a footnote:
+
+| Where | Image | Label shown beside it |
+| --- | --- | --- |
+| Transport option | a train, a coach or an airliner | "Illustrative of the mode, not this service" |
+| Food line | the destination's regional dish | "Illustrative of the dish, not a restaurant plate" |
+| Stay card | a typical budget room | "Illustrative of the category, not this property" |
+| Stay card | the destination area | "Area photograph, not the property" |
+| Destination hero, attraction line, alternative card | the place itself | no caveat label; the subject is the place |
+
+Transport keeps its mode icons as a secondary mark. A food line still names the
+missing provider key, because restaurant names, menus and prices need one.
 
 **The map.** Leaflet with OpenStreetMap tiles and their attribution. Coordinates
 come from Wikidata and every pin names its Q-id in the page and in the API.

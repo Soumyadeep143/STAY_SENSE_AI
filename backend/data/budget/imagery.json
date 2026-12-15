@@ -146,6 +146,150 @@
         "file_page": "https://commons.wikimedia.org/wiki/File:Abbey_falls,_coorg.jpg",
         "source": "Wikimedia Commons"
       }
+    },
+    "mode-train": {
+      "file": "mode-train",
+      "kind": "card",
+      "subject": "A train on the approach to a junction",
+      "caption": "A train on the approach to a junction",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Ravi Dwivedi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Howrah_Barmer_Express_with_WAP-7_entering_Ghaziabad_Junction.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mode-bus": {
+      "file": "mode-bus",
+      "kind": "card",
+      "subject": "A state-run coach on a mountain road",
+      "caption": "A state-run coach on a mountain road",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Gannu03",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:HRTC_Bus_at_Parashar_01.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mode-flight": {
+      "file": "mode-flight",
+      "kind": "card",
+      "subject": "A narrow-body airliner",
+      "caption": "A narrow-body airliner",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Md Shaifuzzaman",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Airbus_A320-232_VT-IEZ_IndiGo_Airlines.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-manali": {
+      "file": "dish-manali",
+      "kind": "card",
+      "subject": "Siddu, a steamed Himachali bread, served with ghee",
+      "caption": "Siddu, a steamed Himachali bread, served with ghee",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Jagriti Zinta",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Siddu_and_ghee.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-mysore": {
+      "file": "dish-mysore",
+      "kind": "card",
+      "subject": "Masala dosa with chutney on a banana leaf",
+      "caption": "Masala dosa with chutney on a banana leaf",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "ideowl",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-hampi": {
+      "file": "dish-hampi",
+      "kind": "card",
+      "subject": "A Kannada oota served on a banana leaf",
+      "caption": "A Kannada oota served on a banana leaf",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Bhachitrak",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Kannadiga_Oota_on_a_banana_leaf.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-coorg": {
+      "file": "dish-coorg",
+      "kind": "card",
+      "subject": "Pandi curry, the Kodava pork dish of Coorg",
+      "caption": "Pandi curry, the Kodava pork dish of Coorg",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Rupak76",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pandi_Curry.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "stay-budget": {
+      "file": "stay-budget",
+      "kind": "card",
+      "subject": "A simple budget room, of the kind the nightly rate pays for",
+      "caption": "A simple budget room, of the kind the nightly rate pays for",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "McKay Savage from London, UK",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:India_-_Delhi_-_001_-_my_room_in_Paharganj_(2086441460).jpg",
+        "source": "Wikimedia Commons"
+      }
     }
   },
   "by_destination": {
@@ -165,5 +309,22 @@
     "mysore": "mysuru-palace-card",
     "hampi": "hampi-vittala",
     "coorg": "coorg-hero"
+  },
+  "by_mode": {
+    "train": "mode-train",
+    "bus": "mode-bus",
+    "flight": "mode-flight"
+  },
+  "by_dish": {
+    "manali": "dish-manali",
+    "mysore": "dish-mysore",
+    "hampi": "dish-hampi",
+    "coorg": "dish-coorg"
+  },
+  "by_stay": {
+    "manali": "stay-budget",
+    "mysore": "stay-budget",
+    "hampi": "stay-budget",
+    "coorg": "stay-budget"
   }
 }

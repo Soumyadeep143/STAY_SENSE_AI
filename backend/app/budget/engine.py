@@ -271,17 +271,15 @@ def trip_lines(
     # a food card carries no photograph at all and says why.
     for line in lines:
         if line["category"] == "accommodation":
-            area = imagery_provider.area_image(destination.id)
-            if area:
-                line["image"] = area
-                line["image_label"] = "Area photograph, not the property"
+            line["image"] = imagery_provider.stay_category_image(destination.id)
+            line["area_image"] = imagery_provider.area_image(destination.id)
             line["image_note"] = (
-                "Room photography and live availability need an accommodation provider agreement."
+                "Room photography and live availability for the listed property need an accommodation provider agreement."
             )
         if line["category"] == "food":
-            line["image"] = None
+            line["image"] = imagery_provider.dish_image(destination.id)
             line["image_note"] = (
-                "No licensed dish photograph. Dish photography, menus and prices need a places provider key."
+                "Restaurant names, menus and prices need a places provider key; the dish shown is the regional dish, not a plate from a listed restaurant."
             )
     return lines
 
@@ -459,6 +457,7 @@ def _plan_for(
                 "basis": option["basis"],
                 "status": option["status"],
                 "source": option["source"],
+                "image": imagery_provider.mode_image(option["mode"]),
             }
         )
     fastest = min(options, key=lambda item: item["duration_hours"])
@@ -637,6 +636,8 @@ def _image_provenance(plan: dict[str, Any]) -> tuple[list[dict], list[dict]]:
     seen: dict[str, dict] = {}
     candidates = [plan["destination"].get("image")]
     candidates += [line.get("image") for line in plan["lines"]]
+    candidates += [line.get("area_image") for line in plan["lines"]]
+    candidates += [option.get("image") for option in plan["transport"]["options"]]
     candidates += [stop.get("image") for stop in plan.get("map", {}).get("stops", [])]
     for image in candidates:
         if image and image.get("credit"):

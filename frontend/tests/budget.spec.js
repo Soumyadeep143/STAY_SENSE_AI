@@ -66,14 +66,13 @@ test('photographs load, every one is credited, and the map plots real pins',asyn
   await page.setViewportSize({width:1440,height:1000});
   await runScenario(page);
   await expect(page.getByRole('heading',{name:'Not feasible'})).toBeVisible();
-  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
-  await page.waitForTimeout(600);
+  for(let y=0;y<12000;y+=600){await page.evaluate(v=>window.scrollTo(0,v),y);await page.waitForTimeout(80);}
+  await page.waitForTimeout(500);
   await page.evaluate(()=>window.scrollTo(0,0));
   const images=page.locator('.budget-planner img[src^="/places/"]');
   const count=await images.count();
   expect(count).toBeGreaterThanOrEqual(3);
-  const unloaded=await images.evaluateAll(nodes=>nodes.filter(node=>!node.complete||node.naturalWidth===0).map(node=>node.getAttribute('src')));
-  expect(unloaded).toEqual([]);
+  await expect.poll(()=>images.evaluateAll(nodes=>nodes.filter(node=>node.complete&&node.naturalWidth>0).length),{timeout:15_000}).toBe(count);
   expect(await page.locator('.budget-planner .credit').count()).toBeGreaterThanOrEqual(count);
   await expect(page.locator('.line-photo img').first()).toBeVisible();
   await expect(page.locator('.leaflet-container')).toBeVisible();
@@ -103,5 +102,7 @@ test('provider-backed photography is declared unavailable, not faked',async({pag
   await providers.scrollIntoViewIfNeeded();
   await expect(providers).toContainText('No Google Places key is configured');
   await expect(providers).toContainText('No accommodation provider agreement');
-  await expect(page.locator('.plate').first()).toBeVisible();
+  await expect(page.getByText('Illustrative of the dish, not a restaurant plate').first()).toBeVisible();
+  await expect(page.getByText('Illustrative of the category, not this property').first()).toBeVisible();
+  await expect(page.getByText('Illustrative of the mode, not this service').first()).toBeVisible();
 });

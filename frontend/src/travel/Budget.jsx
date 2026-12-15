@@ -80,8 +80,12 @@ function CostLines({plan}) {
       <tbody>
         {plan.lines.map(line=><tr key={`${line.category}-${line.label}`}>
           <td data-label="Item">
-            {line.image?<figure className="line-photo"><Picture image={line.image} className="line-image" sizes="120px"/><figcaption>{line.image_label||line.image.subject}<Credit image={line.image}/></figcaption></figure>
-              :line.category==='food'?<div className="plate" role="img" aria-label="No licensed dish photograph available"><span>No dish photograph</span></div>:null}
+            {(line.image||line.area_image)&&<div className="line-photos">
+              {[line.image,line.area_image].filter(Boolean).map(image=><figure className="line-photo" key={`${image.key}-${image.role}`}>
+                <Picture image={image} className="line-image" sizes="120px"/>
+                <figcaption><span className="photo-label">{image.label}</span><Credit image={image}/></figcaption>
+              </figure>)}
+            </div>}
             <strong>{line.label}</strong><span className="cost-basis">{line.basis}</span>
             {line.image_note&&<span className="cost-basis line-note">{line.image_note}</span>}
           </td>
@@ -108,7 +112,13 @@ function Transport({plan}) {
           <div><dt>Each way</dt><dd>{option.duration_hours} h</dd></div>
           <div><dt>Fits {plan.days} days</dt><dd>{option.fits_trip_window?'Yes':'No'}</dd></div>
         </dl>
-        <ol className="transport-legs">{option.legs.map(leg=><li key={leg}>{leg}</li>)}</ol>
+        <div className="transport-body">
+          {option.image&&<figure className="transport-photo">
+            <Picture image={option.image} className="mode-image" sizes="(max-width:659px) 40vw, 150px"/>
+            <figcaption><span className="photo-label">{option.image.label}</span><Credit image={option.image}/></figcaption>
+          </figure>}
+          <ol className="transport-legs">{option.legs.map(leg=><li key={leg}>{leg}</li>)}</ol>
+        </div>
         <p className="cost-basis">{option.basis}</p>
       </li>)}
     </ul>
