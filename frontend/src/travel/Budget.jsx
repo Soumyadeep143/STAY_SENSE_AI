@@ -95,7 +95,7 @@ function Alternatives({rows,budgetTotal}) {
     <ul className="alt-list">{rows.map(row=><li key={row.id} data-state={row.state}>
       <div><strong>{row.name}</strong><span className="alt-region">{row.region}</span></div>
       <div className="alt-figures"><span>{money(row.floor_paise)} to {money(row.expected_paise)}</span><span className="status-chip" data-status={row.state==='within_budget'?'official_published':'indicative'}>{row.label}</span></div>
-      <p className="cost-basis">{row.max_nights_that_fit?`At least one night fits: up to ${row.max_nights_that_fit} night${row.max_nights_that_fit===1?'':'s'} inside ${money(budgetTotal)}.`:`Not affordable at this budget even for one night (${money(row.shortfall_paise)} short).`}</p>
+      <p className="cost-basis">{row.max_nights_that_fit?`Inside ${money(budgetTotal)} at up to ${row.max_nights_that_fit} night${row.max_nights_that_fit===1?'':'s'} (${row.max_nights_that_fit+1} days).`:`Not affordable at this budget even for one night (${money(row.shortfall_paise)} short).`}</p>
     </li>)}</ul>
   </section>;
 }

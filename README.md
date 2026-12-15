@@ -27,6 +27,18 @@
 
 ## ✨ Features
 
+### 💰 Budget-first planning (deterministic, shipped)
+- **Budget engine**: transport, stay, food, local travel and entry fees added up in
+  integer paise, with a 10 per cent contingency, on the server. No language model
+  touches the arithmetic.
+- **Four feasibility states**: within budget, tight, over budget with adjustments,
+  not feasible, decided by the numbers and never softened.
+- **Provenance on every line**: amount, currency, basis, source URL, the date the
+  source was read, and a status of published tariff, dated listing or estimate.
+- **Scenario A**: Bengaluru to Manali on Rs 5,000 for two over three days is
+  answered as not feasible, Rs 12,490 short, with alternatives that do fit. See
+  [BUDGET_ENGINE.md](BUDGET_ENGINE.md).
+
 ### 🤖 Multi-Agent Intelligence
 - **Planner Agent**: Strategic planning, intent analysis & tool orchestration
 - **Behavior Agent**: Human behavior analysis & compatibility matching

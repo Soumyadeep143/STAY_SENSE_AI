@@ -1,5 +1,35 @@
 # PRODUCT_READINESS: StaySense
 
+## Budget planner, added 15 December 2026
+
+Measured against production `https://staysense-soumyadeep.vercel.app` after the
+deployment of commit `ba3426a`, and locally with the commands in
+[BUDGET_ENGINE.md](BUDGET_ENGINE.md).
+
+| Capability | State | Evidence |
+| --- | --- | --- |
+| Deterministic budget engine | Implemented, tested, deployed | `backend/app/budget/engine.py`; 37 backend tests; live `POST /plan/budget` |
+| Four feasibility states | Implemented, tested, deployed | `classify()` boundaries covered directly; Scenario A returns `not_feasible` |
+| Per-line provenance | Implemented, tested, deployed | every line carries status, basis, publisher, URL and read date; a test asserts it |
+| Travel-time feasibility | Implemented, tested, deployed | Scenario A reports 114 h return against a 48 h window |
+| Destinations priced | Manali, Mysuru, Hampi (Madikeri refused, no food record) | `GET /plan/destinations` |
+| Alternatives inside a budget | Implemented, tested, deployed | Hampi Rs 5,511 and Mysuru Rs 7,755 at 1 night for a Rs 5,000 budget |
+| Browser coverage | 5 tests, pass locally and against production | `frontend/tests/budget.spec.js` |
+| Live fares, availability, booking | Not implemented | deliberately absent; `/live/status` still answers 503 |
+| Currencies other than INR | Not implemented | the API rejects any other currency with a reason |
+| Food and attraction discovery | Not implemented | next phase |
+| Day-by-day itinerary, map | Not implemented for India-first planning | the existing Paris/New York planner is unchanged |
+| Accounts, saved trips | Not implemented | browser-local only |
+
+Two things this work did not do. The existing Paris and New York planner is
+untouched, and the 248 sample stays are still labelled sample and still not
+bookable. The older collection errors in `backend/tests/test_agents.py`,
+`test_api.py`, `test_e2e.py`, `test_rag.py` and `test_rag_isolation.py` remain:
+they fail at import because `faiss`, `langchain_core` and the `backend` path are
+not present in this environment, and none of them was modified, skipped or
+rewritten.
+
+
 Measured on 15 December 2026 between 15:56 and 16:25 IST against PART 10 of the master engineering directive (re-issued that day at 15:56 IST). This file did not exist in the repository before this audit. Every number in it came from an HTTP call to the deployed service or from reading the code at the commit below. No claim is copied from a README.
 
 | Project | P0 | P1 | P2 | API | Security | Responsive | Tests | Deployment |

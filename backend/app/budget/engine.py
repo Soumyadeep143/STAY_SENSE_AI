@@ -542,6 +542,19 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
         plan["budget"]["scope"] = clean["scope"]
         result["plan"] = plan
         result["feasibility"] = plan["feasibility"]
+        # Only the pages this plan actually used, so the provenance list matches
+        # the numbers on screen.
+        used = {}
+        for line in plan["lines"]:
+            url = line["source"]["url"]
+            if url:
+                used[url] = {
+                    "publisher": line["source"]["publisher"],
+                    "url": url,
+                    "retrieved_at": line["source"]["retrieved_at"],
+                    "status": line["status"],
+                }
+        result["sources"] = sorted(used.values(), key=lambda item: item["url"])
         result["adjustments"] = _adjustments(plan, budget_total)
         result["alternatives"] = _alternatives(found, clean, budget_total, exclude=destination.id)
         return result
