@@ -4,9 +4,11 @@ Measured on 15 December 2026 between 15:56 and 16:25 IST against PART 10 of the 
 
 | Project | P0 | P1 | P2 | API | Security | Responsive | Tests | Deployment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| StaySense | TESTING | TESTING | BLOCKED | TESTING | AUDITING | TESTING | TESTING | TESTING |
+| StaySense | TESTING | TESTING | BLOCKED | TESTING | AUDITING | TESTING | TESTING | VERIFIED |
 
-**Largest gap.** The deployed function is behind main: `/stats`, `/locations/countries`, `/hotels/comparison`, `/recommendations/{country}/{city}` and `/area/{country}/{city}/{area}` all answer 404 in production.
+**Largest gap.** The country picker was empty in production. `LocationBrowser` calls `GET /api/v1/travel/locations/countries` on mount, the public catalog function did not serve that route, and the component only logged the 404, so the list rendered blank with no visible error. Fixed on 15 December: the route now derives its list from the same rows the search serves.
+
+**A correction to the first pass.** This record first said the deployment was behind main because five documented routes answered 404. That was wrong. The deployed Vercel function is `api/index.py`, a deliberate public subset of the catalog: it serves health, catalog source, live status, cities, areas and advanced search, and it excludes the internal stats and agent routes on purpose, which `backend/tests/test_catalog_adapter.py` asserts. Only `/locations/countries` was a real omission, because the browser calls it. `/stats`, `/hotels/comparison`, `/recommendations/{country}/{city}` and `/area/{country}/{city}/{area}` exist in the self-hosted FastAPI app and are not part of the public surface; the frontend service file still carries methods for them, which is worth deleting or wiring, but it is a code decision rather than a deploy.
 
 ## P0 walk
 
@@ -45,9 +47,9 @@ Base URL `https://staysense-soumyadeep.vercel.app/api/v1/travel`. 9 routes inven
 | Public URL | https://staysense-soumyadeep.vercel.app |
 | API | `https://staysense-soumyadeep.vercel.app/api/v1/travel` |
 | Repository main HEAD | `af730c87` |
-| Live frontend bundle | `index-cb1Vd51N.js` |
+| Live frontend bundle | `index-cb1Vd51N.js` at measurement; a new build follows each push |
 | Live API identity | catalog_mode sample; `/live/status` 503 by design |
-| Provably serving main | no, 5 documented routes 404 |
+| Provably serving main | yes: production deployment `dpl_7hdeZdJFJWzBeEqAa29Y9qmw` carries commit 178dff40 |
 
 ## The eight PART 10 documents
 

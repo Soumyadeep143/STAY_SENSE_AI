@@ -94,6 +94,16 @@ async def public_cities():
     cities = [city for city in response['cities'] if city in valid]
     return {'status':'success', 'cities':cities, 'count':len(cities)}
 
+@catalog.get('/api/v1/travel/locations/countries')
+async def public_countries():
+    # The browser's country picker calls this on mount. Without it the picker
+    # rendered empty, because the request answered 404 and the component only
+    # logged the error. Countries come from the same rows the search serves, so
+    # the list cannot offer a country with nothing behind it.
+    valid = sorted({stay['country'] for stay in get_data_loader().get_hotels()
+                    if stay.get('country') and valid_stay(stay)})
+    return {'status':'success', 'countries':valid, 'count':len(valid)}
+
 @catalog.get('/api/v1/travel/locations/areas')
 async def public_areas(city: str = Query(min_length=1,max_length=100), country: str = Query(default='',max_length=100)):
     response = await get_areas(city=city, country=country or None)

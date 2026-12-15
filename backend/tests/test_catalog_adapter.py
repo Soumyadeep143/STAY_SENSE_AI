@@ -63,3 +63,14 @@ def test_sample_source_fingerprint_and_live_data_separation():
     live = client.get('/api/v1/travel/live/status')
     assert live.status_code == 503
     assert live.json()['source'] is None and 'hotels' not in live.json()
+
+
+def test_public_country_list_comes_from_the_rows_the_search_serves():
+    data = client.get('/api/v1/travel/locations/countries').json()
+    assert data['status'] == 'success'
+    assert data['countries'] == sorted(data['countries'])
+    assert data['count'] == len(data['countries'])
+    assert 'Japan' in data['countries'] and 'Thailand' in data['countries']
+    assert len(data['countries']) == 33  # the 68 cities fall inside 33 countries
+    japan = client.post('/api/v1/travel/search/advanced', json={'country': 'Japan', 'city': 'Kyoto'}).json()
+    assert japan['hotels'] and all(hotel['country'] == 'Japan' for hotel in japan['hotels'])
