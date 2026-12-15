@@ -171,3 +171,6 @@
   .cost-published,.cost-source{max-width:34ch}
   .cost-row.total-row{padding:12px}
 }
+.cost-source{max-width:32ch}
+.cost-source .src-date{white-space:nowrap}
+.cost-source a{white-space:nowrap}

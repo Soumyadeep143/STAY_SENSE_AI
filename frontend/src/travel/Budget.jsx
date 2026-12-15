@@ -94,7 +94,7 @@ function CostLines({plan}) {
           <div className="cost-money">
             <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}</p>
             {line.published?.length>0&&<p className="cost-published">Published {line.published.map(item=>item.text).join(' + ')}</p>}
-            <p className="cost-source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}</a> · read {line.source.retrieved_at}</p>
+            <p className="cost-source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}</a> <span className="src-date">read {line.source.retrieved_at}</span></p>
           </div>
         </li>;
       })}
