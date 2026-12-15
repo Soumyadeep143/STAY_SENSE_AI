@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({channel:'chrome', args:['--no-sandbox']});
+const p = await b.newPage({viewport:{width:1440,height:1000}});
+p.on('console', m => console.log('CONSOLE', m.type(), m.text().slice(0,300)));
+p.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0,400)));
+await p.goto('http://127.0.0.1:8000/#budget', {waitUntil:'load'});
+await p.waitForTimeout(2500);
+console.log('LEN', (await p.evaluate(() => document.body.innerText.length)));
+console.log('TEXT', await p.evaluate(() => document.body.innerText.slice(0,500)));
+await b.close();

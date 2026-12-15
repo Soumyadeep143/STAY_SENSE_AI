@@ -234,3 +234,12 @@
 .example-go{display:inline-flex;align-items:center;gap:5px;color:var(--green)!important;font-weight:750}
 .home-how ol{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:.86rem;line-height:1.55;color:var(--muted)}
 .home-how strong{color:#1b3a30}
+
+/* Between the mobile menu and a wide desktop the nav row and the brand lockup
+   competed for the same line; the brand text lost and was clipped. */
+@media(min-width:660px) and (max-width:899px){
+  .brand>span{display:none}
+  .masthead{gap:8px}
+  .main-nav{gap:2px;min-width:0}
+  .main-nav a{padding:8px 9px;font-size:.8rem;white-space:nowrap}
+}
