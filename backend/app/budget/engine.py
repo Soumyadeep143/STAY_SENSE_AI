@@ -463,6 +463,7 @@ def _plan_for(
                 "round_trip_hours": round_trip,
                 "per_person_one_way_low_paise": low,
                 "per_person_one_way_high_paise": high,
+                "published": option.get("published", []),
                 "return_total_low_paise": low * travellers * 2,
                 "return_total_high_paise": high * travellers * 2,
                 "fits_trip_window": round_trip <= window_hours,
@@ -565,6 +566,186 @@ def _adjustments(plan: dict[str, Any], budget_total_paise: int) -> list[dict[str
     return ideas
 
 
+
+def starting_price(destination: Destination, travellers: int = 2, days: int = 3) -> dict[str, Any]:
+    """The cheapest documented plan for a short trip, so a card can say "from"."""
+    if destination.missing:
+        return {"priced": False, "reason": f"no {', '.join(destination.missing)} record in the dataset"}
+    lines = trip_lines(destination, travellers, days, days - 1)
+    totals = _totals(lines)
+    return {
+        "priced": True,
+        "travellers": travellers,
+        "days": days,
+        "floor_paise": totals["floor_paise"],
+        "expected_paise": totals["expected_paise"],
+        "per_person_floor_paise": totals["floor_paise"] // travellers,
+        "basis": f"Cheapest documented plan for {travellers} travellers over {days} days, contingency included.",
+    }
+
+
+def _sections(
+    destination: Destination,
+    travellers: int,
+    days: int,
+    nights: int,
+    plan: dict[str, Any],
+) -> dict[str, Any]:
+    """The material each tab of the trip dashboard shows. No new arithmetic
+    beyond multiplying a published per-unit figure by the party, and every
+    figure keeps the page it came from."""
+    rooms = plan["rooms"]
+    raw = destination.raw
+
+    stays = []
+    for stay in raw["stays"]:
+        low, high = _span(stay, "per_room_night")
+        stays.append(
+            {
+                "id": stay["id"],
+                "label": stay["label"],
+                "per_room_night_low_paise": low,
+                "per_room_night_high_paise": high,
+                "total_low_paise": low * rooms * nights,
+                "total_high_paise": high * rooms * nights,
+                "rooms": rooms,
+                "nights": nights,
+                "basis": stay["basis"],
+                "status": stay["status"],
+                "source": stay["source"],
+                "published": stay.get("published", []),
+                "image": imagery_provider.stay_category_image(destination.id),
+            }
+        )
+
+    food_raw = raw["food_per_person_day"]
+    food_low, food_high = int(food_raw["low"]), int(food_raw["high"])
+    local_raw = raw.get("local_transport_per_person_day")
+    local_low, local_high = ((int(local_raw["low"]), int(local_raw["high"])) if local_raw else (0, 0))
+    food = {
+        "per_person_day_low_paise": food_low,
+        "per_person_day_high_paise": food_high,
+        "total_low_paise": food_low * travellers * days,
+        "total_high_paise": food_high * travellers * days,
+        "basis": food_raw["basis"],
+        "status": food_raw["status"],
+        "source": food_raw["source"],
+        "published": food_raw.get("published", []),
+        "image": imagery_provider.dish_image(destination.id),
+        "local_transport": (
+            {
+                "per_person_day_low_paise": local_low,
+                "per_person_day_high_paise": local_high,
+                "basis": local_raw["basis"],
+                "source": local_raw["source"],
+                "published": local_raw.get("published", []),
+            }
+            if local_raw
+            else None
+        ),
+    }
+
+    attractions = []
+    for sight in raw["sightseeing"]:
+        fee_low = sight["fee_per_person"]["low"]
+        fee_high = sight["fee_per_person"]["high"]
+        attractions.append(
+            {
+                "id": sight["id"],
+                "label": sight["label"],
+                "free": fee_low == 0 and fee_high == 0,
+                "fee_per_person_low_paise": fee_low,
+                "fee_per_person_high_paise": fee_high,
+                "total_low_paise": fee_low * travellers,
+                "total_high_paise": fee_high * travellers,
+                "basis": sight["basis"],
+                "status": sight["status"],
+                "source": sight["source"],
+                "published": sight.get("published", []),
+                "coords": sight.get("coords"),
+                "image": imagery_provider.sightseeing_image(sight["id"]),
+            }
+        )
+
+    return {
+        "stays": {
+            "options": stays,
+            "provider": provider_status()["stays"],
+            "note": (
+                "One published budget band, not a property. Live rates, room photographs and "
+                "availability need an accommodation provider agreement; until then this is the "
+                "documented band for the category."
+            ),
+        },
+        "food": food,
+        "attractions": {
+            "items": attractions,
+            "note": (
+                "Entry costs are as published. Opening hours, tickets and restaurant menus need a "
+                "places provider key; the dish photograph shows the regional dish, not a plate "
+                "from a listed restaurant."
+            ),
+        },
+        "itinerary": _itinerary(destination, travellers, days, nights, plan, attractions),
+    }
+
+
+def _itinerary(
+    destination: Destination,
+    travellers: int,
+    days: int,
+    nights: int,
+    plan: dict[str, Any],
+    attractions: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """A shape for the days built only from what the dataset holds: the journey,
+    the nights, and the sights. No times are claimed and nothing is booked."""
+    cheapest = next(
+        (option for option in plan["transport"]["options"] if option["id"] == plan["transport"]["cheapest_option_id"]),
+        plan["transport"]["options"][0],
+    )
+    paid = [item for item in attractions if not item["free"]]
+    free = [item for item in attractions if item["free"]]
+    queue = free + paid
+    out_days = []
+    for day in range(1, days + 1):
+        items = []
+        if day == 1:
+            items.append(
+                {
+                    "kind": "travel",
+                    "title": cheapest["label"],
+                    "detail": f"{cheapest['duration_hours']} hours each way by the cheapest documented route. "
+                    + " ".join(cheapest["legs"]),
+                }
+            )
+            items.append(
+                {
+                    "kind": "stay",
+                    "title": f"Check in for {nights} night{'s' if nights != 1 else ''}",
+                    "detail": "Room band as published for the category.",
+                }
+            )
+        if queue:
+            sight = queue.pop(0)
+            items.append({"kind": "sight", "title": sight["label"], "detail": sight["basis"]})
+        if day == days:
+            items.append(
+                {
+                    "kind": "travel",
+                    "title": "Return journey",
+                    "detail": f"{cheapest['duration_hours']} hours back by the same documented route.",
+                }
+            )
+        out_days.append({"day": day, "items": items})
+    return {
+        "days": out_days,
+        "note": (
+            "A suggested shape for the days, built from the journey, the nights and the sights in the "
+            "dataset. No times, opening hours or bookings are claimed."
+        ),
+    }
+
 def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
     """Answer one budget question. Pure function of the request and the dataset."""
     clean = _validate(request)
@@ -616,6 +797,7 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
 
         plan = _plan_for(destination, travellers, days, nights, budget_total)
         plan["budget"]["scope"] = clean["scope"]
+        plan["sections"] = _sections(destination, travellers, days, nights, plan)
         result["plan"] = plan
         result["feasibility"] = plan["feasibility"]
         # Only the pages this plan actually used, so the provenance list matches

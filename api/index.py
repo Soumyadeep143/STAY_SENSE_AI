@@ -164,6 +164,9 @@ def budget_error(error: BudgetError):
 async def budget_destinations_list():
     # What the engine can price today, and what each destination is missing.
     # A destination with a gap is listed with that gap rather than estimated.
+    from app.budget.engine import starting_price
+    from app.providers import imagery
+
     items = [
         {
             'id': destination.id,
@@ -173,6 +176,8 @@ async def budget_destinations_list():
             'distance_from_origin_km': destination.distance_km,
             'transport_options': len(destination.raw['transport']),
             'missing_data': destination.missing,
+            'starting_price': starting_price(destination),
+            'image': imagery.destination_image(destination.id),
         }
         for destination in budget_destinations().values()
     ]

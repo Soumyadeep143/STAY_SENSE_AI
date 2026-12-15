@@ -222,6 +222,21 @@ export default function Budget() {
     }
   }
   const field=(key,event)=>setForm(previous=>({...previous,[key]:event.target.value}));
+
+  /** Open a worked example: fill the form the visitor sees, then run it. */
+  function runExample(preset) {
+    const next={...form,...preset};
+    setForm(next);
+    setResult({status:'loading'});
+    planBudget({
+      origin:next.origin,
+      destination:next.destination==='any'?null:next.destination,
+      budget:{amount:Number(next.amount),scope:next.scope},
+      travellers:Number(next.travellers),
+      days:Number(next.days),
+    }).then(data=>{setResult({status:'done',data});requestAnimationFrame(()=>heading.current?.focus());})
+      .catch(error=>setResult({status:'error',message:error.message,retryAt:error instanceof CatalogRateLimit?error.retryAt:0}));
+  }
   const plan=result.data?.plan;
   const budgetTotal=result.data?.request?.budget?.total_paise;
 
@@ -274,33 +289,274 @@ export default function Budget() {
 
       <div className="budget-results" aria-busy={result.status==='loading'}>
         <h2 className="sr-only" tabIndex={-1} ref={heading}>Budget result</h2>
-        {result.status==='idle' && <div className="empty-box"><h3>Start with a budget</h3><p>The default is the trip people ask about most: Bengaluru to Manali, ₹5,000, two travellers, three days. Run it and see the honest answer.</p></div>}
+        {result.status==='idle' && <Home places={places} onExample={runExample}/>}
         {result.status==='loading' && <div className="empty-box" role="status"><p>Adding up transport, stay, food and entry fees…</p><div className="skeleton"/><div className="skeleton"/></div>}
         {result.status==='error' && <div className="empty-box" role="alert"><h3>The budget engine did not answer</h3><p>{result.message}</p><Retry primary at={result.retryAt} onRetry={()=>setAttempt(attempt+1)} label="Try again"/></div>}
         {result.status==='done' && result.data?.status==='incomplete_data' && <div className="empty-box"><h3>Not enough data to price this</h3><p>{result.data.message}</p><Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/></div>}
         {result.status==='done' && plan && <>
-          <div className="budget-pin-wrap">
-            <div className="budget-pin" role="status">
-              <span>{plan.feasibility.label} · {plan.destination.name}</span>
-              <b>{span(plan.totals.floor_paise,plan.totals.expected_paise)} <span className="pin-vs">against {money(budgetTotal)}</span></b>
-            </div>
-          </div>
-          <Verdict plan={plan} budgetTotal={budgetTotal}/>
-          <DurationWarning plan={plan}/>
-          <CostLines plan={plan}/>
-          <TripMap plan={plan}/>
-          <Transport plan={plan}/>
-          <Adjustments adjustments={result.data.adjustments}/>
-          <Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/>
-          <Providers providers={result.data.providers}/>
-          <section className="budget-block" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Where these numbers come from</h3>
-            <ul className="source-list">{result.data.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.publisher}</a><span className="cost-basis"> read {source.retrieved_at} · <span className="status-chip" data-status={source.status}>{STATUS[source.status]}</span></span></li>)}</ul>
-            <ul className="note-list">{result.data.data_notes.map(note=><li key={note}>{note}</li>)}</ul>
-          </section>
+          <TripDashboard data={result.data} plan={plan} budgetTotal={budgetTotal}/>
         </>}
         {result.status==='done' && !plan && result.data?.status==='ok' && <Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/>}
       </div>
     </div>
   </section>;
+}
+
+
+const TABS = [
+  ['overview', 'Overview'],
+  ['transport', 'Transport'],
+  ['stays', 'Stays'],
+  ['food', 'Food'],
+  ['attractions', 'Attractions'],
+  ['itinerary', 'Itinerary'],
+  ['budget', 'Budget'],
+  ['map', 'Map'],
+];
+
+/** A provider gap, stated as what the panel would hold once the key exists. */
+function ProviderGap({title, provider}) {
+  if (!provider) return null;
+  return <div className="provider-gap" data-status={provider.status}>
+    <p className="eyebrow"><i/> NOT CONNECTED</p>
+    <strong>{title}</strong>
+    <p>{provider.message}</p>
+    <p className="cost-basis">Would contain: {provider.would_return.join(', ')}. Needs {provider.requires}.</p>
+  </div>;
+}
+
+function OverviewPanel({data, plan}) {
+  return <>
+    <Verdict plan={plan} budgetTotal={data.request.budget.total_paise}/>
+    <DurationWarning plan={plan}/>
+    <Adjustments adjustments={data.adjustments}/>
+    <Alternatives rows={data.alternatives} budgetTotal={data.request.budget.total_paise}/>
+    <Providers providers={data.providers}/>
+  </>;
+}
+
+function TransportPanel({plan}) {
+  const options = plan.transport.options;
+  return <section className="budget-block">
+    <div className="block-head">
+      <h3>Every way there, side by side</h3>
+      <p className="help-copy">Every fare is a dated public listing, not a live fare or a seat check. Times are the documented journey length, not a timetable.</p>
+    </div>
+    <div className="mode-grid">
+      {options.map(option => <article className="mode-card" key={option.id} data-cheapest={option.id === plan.transport.cheapest_option_id}>
+        {option.image && <figure className="mode-photo">
+          <Picture image={option.image} className="mode-image" sizes="(max-width:659px) 92vw, 300px"/>
+          <figcaption><span className="photo-label">{option.image.label}</span><Credit image={option.image}/></figcaption>
+        </figure>}
+        <div className="mode-head">
+          <ModeIcon mode={option.mode}/>
+          <strong>{option.label}</strong>
+          {option.id === plan.transport.cheapest_option_id && <span className="status-chip" data-status="indicative">Cheapest</span>}
+        </div>
+        <dl className="mode-figures">
+          <div><dt>Each way</dt><dd>{option.duration_hours} h</dd></div>
+          <div><dt>Changes</dt><dd>{Math.max(0, option.legs.length - 1)}</dd></div>
+          <div><dt>Per person, one way</dt><dd>{span(option.per_person_one_way_low_paise, option.per_person_one_way_high_paise)}</dd></div>
+          <div><dt>Return for {plan.travellers}</dt><dd>{span(option.return_total_low_paise, option.return_total_high_paise)}</dd></div>
+          <div><dt>Fits {plan.days} days</dt><dd>{option.fits_trip_window ? 'Yes' : 'No'}</dd></div>
+        </dl>
+        <ol className="transport-legs">{option.legs.map(leg => <li key={leg}>{leg}</li>)}</ol>
+        {option.published?.length > 0 && <p className="cost-published">Published {option.published.map(item => item.text).join(' + ')}</p>}
+        <p className="cost-basis">{option.basis}</p>
+        <p className="cost-source"><a href={option.source.url} target="_blank" rel="noreferrer">{option.source.publisher}</a> <span className="src-date">read {option.source.retrieved_at}</span></p>
+      </article>)}
+    </div>
+  </section>;
+}
+
+function StaysPanel({plan}) {
+  const stays = plan.sections.stays;
+  return <section className="budget-block">
+    <div className="block-head">
+      <h3>Where the room money goes</h3>
+      <p className="help-copy">{stays.note}</p>
+    </div>
+    <ul className="stay-panel">
+      {stays.options.map(stay => <li key={stay.id}>
+        {stay.image && <figure className="stay-photo">
+          <Picture image={stay.image} className="stay-image" sizes="(max-width:659px) 92vw, 320px"/>
+          <figcaption><span className="photo-label">{stay.image.label}</span><Credit image={stay.image}/></figcaption>
+        </figure>}
+        <div>
+          <strong>{stay.label}</strong>
+          <dl className="mode-figures">
+            <div><dt>Per room, per night</dt><dd>{span(stay.per_room_night_low_paise, stay.per_room_night_high_paise)}</dd></div>
+            <div><dt>{stay.rooms} room{stay.rooms === 1 ? '' : 's'} for {stay.nights} night{stay.nights === 1 ? '' : 's'}</dt><dd>{span(stay.total_low_paise, stay.total_high_paise)}</dd></div>
+          </dl>
+          {stay.published?.length > 0 && <p className="cost-published">Published {stay.published.map(item => item.text).join(' + ')}</p>}
+          <p className="cost-basis">{stay.basis}</p>
+          <p className="cost-source"><a href={stay.source.url} target="_blank" rel="noreferrer">{stay.source.publisher}</a> <span className="src-date">read {stay.source.retrieved_at}</span></p>
+        </div>
+      </li>)}
+    </ul>
+    <ProviderGap title="Property photographs, live rates and availability" provider={stays.provider}/>
+  </section>;
+}
+
+function FoodPanel({plan}) {
+  const food = plan.sections.food;
+  return <section className="budget-block">
+    <div className="block-head">
+      <h3>Food and getting around town</h3>
+      <p className="help-copy">Daily bands as published, multiplied by the party and the days. Restaurant names, menus and prices need a places provider key.</p>
+    </div>
+    <div className="food-panel">
+      {food.image && <figure className="food-photo">
+        <Picture image={food.image} className="food-image" sizes="(max-width:659px) 92vw, 320px"/>
+        <figcaption><span className="photo-label">{food.image.label}</span><Credit image={food.image}/></figcaption>
+      </figure>}
+      <div>
+        <dl className="mode-figures">
+          <div><dt>Per person, per day</dt><dd>{span(food.per_person_day_low_paise, food.per_person_day_high_paise)}</dd></div>
+          <div><dt>{plan.travellers} travellers, {plan.days} days</dt><dd>{span(food.total_low_paise, food.total_high_paise)}</dd></div>
+          {food.local_transport && <div><dt>Local travel, per person, per day</dt><dd>{span(food.local_transport.per_person_day_low_paise, food.local_transport.per_person_day_high_paise)}</dd></div>}
+        </dl>
+        {food.published?.length > 0 && <p className="cost-published">Published {food.published.map(item => item.text).join(' + ')}</p>}
+        <p className="cost-basis">{food.basis}</p>
+        <p className="cost-source"><a href={food.source.url} target="_blank" rel="noreferrer">{food.source.publisher}</a> <span className="src-date">read {food.source.retrieved_at}</span></p>
+        {food.local_transport && <>
+          <p className="cost-basis">{food.local_transport.basis}</p>
+          <p className="cost-source"><a href={food.local_transport.source.url} target="_blank" rel="noreferrer">{food.local_transport.source.publisher}</a> <span className="src-date">read {food.local_transport.source.retrieved_at}</span></p>
+        </>}
+      </div>
+    </div>
+    <div className="provider-gap" data-status="provider_not_configured">
+      <p className="eyebrow"><i/> NOT CONNECTED</p>
+      <strong>Restaurants, menus and dish prices</strong>
+      <p>Named restaurants with menus, opening hours and current dish prices need a places provider key. Until one is connected this tab shows the published daily band and a photograph of the regional dish, not a restaurant plate.</p>
+      <p className="cost-basis">Would contain: named places, menu prices, opening hours, ratings. Needs GOOGLE_PLACES_API_KEY.</p>
+    </div>
+  </section>;
+}
+
+function AttractionsPanel({plan}) {
+  const attractions = plan.sections.attractions;
+  return <section className="budget-block">
+    <div className="block-head">
+      <h3>What to see, and what it costs</h3>
+      <p className="help-copy">{attractions.note}</p>
+    </div>
+    <ul className="sight-list">
+      {attractions.items.map(item => <li key={item.id}>
+        {item.image && <figure className="sight-photo">
+          <Picture image={item.image} className="sight-image" sizes="160px"/>
+          <figcaption><Credit image={item.image}/></figcaption>
+        </figure>}
+        <div>
+          <strong>{item.label}</strong>
+          <span className="status-chip" data-status={item.free ? 'official_published' : item.status}>{item.free ? 'Free' : STATUS[item.status]}</span>
+          <dl className="mode-figures">
+            <div><dt>Per person</dt><dd>{item.free ? 'Free' : span(item.fee_per_person_low_paise, item.fee_per_person_high_paise)}</dd></div>
+            <div><dt>For {plan.travellers}</dt><dd>{item.free ? 'Free' : span(item.total_low_paise, item.total_high_paise)}</dd></div>
+          </dl>
+          {item.published?.length > 0 && <p className="cost-published">Published {item.published.map(entry => entry.text).join(' + ')}</p>}
+          <p className="cost-basis">{item.basis}</p>
+          <p className="cost-source"><a href={item.source.url} target="_blank" rel="noreferrer">{item.source.publisher}</a> <span className="src-date">read {item.source.retrieved_at}</span></p>
+        </div>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function ItineraryPanel({plan}) {
+  const itinerary = plan.sections.itinerary;
+  return <section className="budget-block">
+    <div className="block-head">
+      <h3>Day by day</h3>
+      <p className="help-copy">{itinerary.note}</p>
+    </div>
+    <ol className="day-list">
+      {itinerary.days.map(day => <li key={day.day}>
+        <h4>Day {day.day}</h4>
+        <ul>{day.items.map(item => <li key={item.title} data-kind={item.kind}><strong>{item.title}</strong><span className="cost-basis">{item.detail}</span></li>)}</ul>
+      </li>)}
+    </ol>
+  </section>;
+}
+
+function TripDashboard({data, plan, budgetTotal}) {
+  const [tab, setTab] = useState('overview');
+  const active = TABS.find(entry => entry[0] === tab);
+  return <div className="trip-dash">
+    <div className="budget-pin-wrap">
+      <div className="budget-pin" role="status">
+        <span>{plan.feasibility.label} · {plan.destination.name}</span>
+        <b>{span(plan.totals.floor_paise, plan.totals.expected_paise)} <span className="pin-vs">against {money(budgetTotal)}</span></b>
+      </div>
+    </div>
+    <div className="trip-tabs" role="tablist" aria-label="Trip sections">
+      {TABS.map(([id, label]) => <button key={id} type="button" role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls={`panel-${id}`} className="trip-tab" data-active={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+    </div>
+    <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="trip-panel" tabIndex={0}>
+      <h2 className="sr-only">{active ? active[1] : ''}</h2>
+      {tab === 'overview' && <OverviewPanel data={data} plan={plan}/>}
+      {tab === 'transport' && <TransportPanel plan={plan}/>}
+      {tab === 'stays' && <StaysPanel plan={plan}/>}
+      {tab === 'food' && <FoodPanel plan={plan}/>}
+      {tab === 'attractions' && <AttractionsPanel plan={plan}/>}
+      {tab === 'itinerary' && <ItineraryPanel plan={plan}/>}
+      {tab === 'budget' && <CostLines plan={plan}/>}
+      {tab === 'map' && <TripMap plan={plan}/>}
+    </div>
+    <section className="budget-block" aria-labelledby="notes-heading">
+      <h3 id="notes-heading">Where these numbers come from</h3>
+      <ul className="source-list">{data.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.publisher}</a><span className="cost-basis"> read {source.retrieved_at} · <span className="status-chip" data-status={source.status}>{STATUS[source.status]}</span></span></li>)}</ul>
+      <ul className="note-list">{data.data_notes.map(note => <li key={note}>{note}</li>)}</ul>
+    </section>
+  </div>;
+}
+
+const EXAMPLES = [
+  { id: 'manali', title: 'Bengaluru to Manali', line: '₹5,000, 2 travellers, 3 days', preset: { destination: 'manali', amount: '5000', travellers: '2', days: '3', scope: 'total' } },
+  { id: 'mysore', title: 'Bengaluru to Mysuru', line: '₹12,000, 2 travellers, 3 days', preset: { destination: 'mysore', amount: '12000', travellers: '2', days: '3', scope: 'total' } },
+  { id: 'hampi', title: 'Bengaluru to Hampi', line: '₹9,000, 2 travellers, 3 days', preset: { destination: 'hampi', amount: '9000', travellers: '2', days: '3', scope: 'total' } },
+];
+
+function Home({places, onExample}) {
+  const priced = places.filter(place => place.starting_price?.priced);
+  return <div className="home">
+    <section className="home-cards-block" aria-labelledby="home-destinations">
+      <div className="block-head">
+        <h2 id="home-destinations">Destinations the engine can price today</h2>
+        <p className="help-copy">A starting price is the cheapest documented plan for two travellers over three days, contingency included. It is a dated public listing, not a live fare.</p>
+      </div>
+      <ul className="home-cards">
+        {places.map(place => <li key={place.id}>
+          <button type="button" className="home-card" onClick={() => onExample({ destination: place.id })}>
+            {place.image ? <Picture image={place.image} className="home-card-image" sizes="(max-width:659px) 92vw, 280px"/> : <span className="home-card-empty" aria-hidden="true"><Icon name="compass" size={26}/></span>}
+            <strong>{place.name}</strong>
+            <span className="home-region">{place.region}</span>
+            {place.starting_price?.priced
+              ? <span className="home-from">from {money(place.starting_price.floor_paise)}<small> for {place.starting_price.travellers} travellers, {place.starting_price.days} days</small></span>
+              : <span className="home-from">Not priced yet<small> {place.starting_price?.reason}</small></span>}
+          </button>
+        </li>)}
+      </ul>
+    </section>
+
+    <section className="home-examples" aria-labelledby="home-examples-heading">
+      <h2 id="home-examples-heading">Three trips to open</h2>
+      <ul>{EXAMPLES.map(example => <li key={example.id}>
+        <button type="button" className="example-card" onClick={() => onExample(example.preset)}>
+          <strong>{example.title}</strong>
+          <span>{example.line}</span>
+          <span className="example-go">Open<Icon name="arrow" size={16}/></span>
+        </button>
+      </li>)}</ul>
+    </section>
+
+    <section className="home-how" aria-labelledby="home-how-heading">
+      <h2 id="home-how-heading">How the numbers are tiered</h2>
+      <ol>
+        <li><strong>Tier 1, city sources.</strong> What you are looking at: a dated page for this city, cited row by row with the date it was read. {priced.length} of {places.length} destinations here have it.</li>
+        <li><strong>Tier 2, country estimates.</strong> Where no city source exists, a country-level published index can stand in, and it is labelled as a country estimate everywhere it appears. No country average is shown as a city fare.</li>
+        <li><strong>Tier 3, provider prices.</strong> A connected provider would supply live fares and rooms, and those would supersede both tiers and be marked as live. No provider is connected yet.</li>
+      </ol>
+    </section>
+  </div>;
 }

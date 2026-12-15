@@ -23,11 +23,12 @@ for(const [width,height] of [[390,844],[1440,900]]){
     await expect(page.locator('.verdict')).toContainText('₹17,490');
     await expect(page.locator('.verdict')).toContainText('₹12,490');
     await expect(page.locator('.budget-alert')).toContainText('114 hours');
+    await expect(page.locator('.alt-list')).toContainText('Hampi');
+    await expect(page.locator('.alt-list')).toContainText('Mysuru');
+    await page.getByRole('tab',{name:'Budget'}).click();
     await expect(page.getByRole('heading',{name:'Cost breakdown'})).toBeVisible();
     await expect(page.locator('.cost-row')).toHaveCount(7);
     await expect(page.getByText('Dated listing').first()).toBeVisible();
-    await expect(page.locator('.alt-list')).toContainText('Hampi');
-    await expect(page.locator('.alt-list')).toContainText('Mysuru');
     await noOverflow(page);
     if(folder)await page.screenshot({path:`${folder}/budget-${width}.png`,fullPage:true,animations:'disabled'});
     expect(failures).toEqual([]);
@@ -47,7 +48,7 @@ test('per-person budget is treated as a group budget',async({page})=>{
 test('no destination named lists what the budget buys',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#budget');
-  await page.getByLabel('Destination').selectOption('any');
+  await page.locator('form').getByLabel('Destination').selectOption('any');
   await page.getByRole('button',{name:'Check this trip'}).click();
   await expect(page.getByRole('heading',{name:'Destinations priced for the same budget'})).toBeVisible();
   await expect(page.locator('.alt-list li').first()).toContainText('Hampi');
@@ -56,7 +57,7 @@ test('no destination named lists what the budget buys',async({page})=>{
 test('a destination with missing data refuses to price it',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#budget');
-  await page.getByLabel('Destination').selectOption('coorg');
+  await page.locator('form').getByLabel('Destination').selectOption('coorg');
   await page.getByRole('button',{name:'Check this trip'}).click();
   await expect(page.getByRole('heading',{name:'Not enough data to price this'})).toBeVisible();
   await expect(page.locator('.budget-results')).toContainText('no food');
@@ -66,6 +67,7 @@ test('photographs load, every one is credited, and the map plots real pins',asyn
   await page.setViewportSize({width:1440,height:1000});
   await runScenario(page);
   await expect(page.getByRole('heading',{name:'Not feasible'})).toBeVisible();
+  await page.getByRole('tab',{name:'Budget'}).click();
   for(let y=0;y<12000;y+=600){await page.evaluate(v=>window.scrollTo(0,v),y);await page.waitForTimeout(80);}
   await page.waitForTimeout(500);
   await page.evaluate(()=>window.scrollTo(0,0));
@@ -75,6 +77,7 @@ test('photographs load, every one is credited, and the map plots real pins',asyn
   await expect.poll(()=>images.evaluateAll(nodes=>nodes.filter(node=>node.complete&&node.naturalWidth>0).length),{timeout:15_000}).toBe(count);
   expect(await page.locator('.budget-planner .credit').count()).toBeGreaterThanOrEqual(count);
   await expect(page.locator('.cost-thumb img').first()).toBeVisible();
+  await page.getByRole('tab',{name:'Map'}).click();
   await expect(page.locator('.leaflet-container')).toBeVisible();
   await expect(page.locator('.map-stops li')).toHaveCount(3);
   await expect(page.getByText('OpenStreetMap contributors').first()).toBeVisible();
@@ -102,7 +105,38 @@ test('provider-backed photography is declared unavailable, not faked',async({pag
   await providers.scrollIntoViewIfNeeded();
   await expect(providers).toContainText('No Google Places key is configured');
   await expect(providers).toContainText('No accommodation provider agreement');
+  await page.getByRole('tab',{name:'Food'}).click();
   await expect(page.getByText('Illustrative of the dish, not a restaurant plate').first()).toBeVisible();
+  await page.getByRole('tab',{name:'Stays'}).click();
   await expect(page.getByText('Illustrative of the category, not this property').first()).toBeVisible();
+  await page.getByRole('tab',{name:'Transport'}).click();
   await expect(page.getByText('Illustrative of the mode, not this service').first()).toBeVisible();
+});
+
+test('every tab of a generated trip holds real content, never an empty panel',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await runScenario(page);
+  for(const name of ['Overview','Transport','Stays','Food','Attractions','Itinerary','Budget','Map']){
+    await page.getByRole('tab',{name}).click();
+    const panel=page.getByRole('tabpanel');
+    await expect(panel).toBeVisible();
+    const text=(await panel.innerText()).trim();
+    expect(text.length, name).toBeGreaterThan(120);
+  }
+  await page.getByRole('tab',{name:'Transport'}).click();
+  await expect(page.getByRole('tabpanel')).toContainText('Published');
+  await page.getByRole('tab',{name:'Itinerary'}).click();
+  await expect(page.getByRole('tabpanel')).toContainText('Day 1');
+  await page.getByRole('tab',{name:'Map'}).click();
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+});
+
+test('the home shows a starting price from the engine and opens an example in one click',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  await expect(page.getByRole('heading',{name:/Destinations the engine can price today/})).toBeVisible();
+  await expect(page.locator('.home-from').first()).toContainText('from ₹');
+  await page.getByRole('button',{name:/Bengaluru to Mysuru/}).click();
+  await expect(page.getByRole('tab',{name:'Overview'})).toBeVisible();
+  await expect(page.getByRole('tabpanel')).toContainText('Mysuru');
 });
