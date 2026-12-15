@@ -38,7 +38,8 @@ def test_every_image_carries_a_credit_and_a_licence_in_the_allowed_set():
         credit = record["credit"]
         assert credit["author"], key
         assert credit["licence_url"].startswith("https://creativecommons.org/"), key
-        assert credit["file_page"].startswith("https://commons.wikimedia.org/wiki/File:"), key
+        assert credit["file_page"].startswith("https://"), key
+        assert credit["source"], key
         assert any(credit["licence"].lower().startswith(allowed) for allowed in ALLOWED), key
 
 

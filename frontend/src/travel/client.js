@@ -8,6 +8,36 @@ const source = value => value?.kind==='sample' && value.availability==='not_chec
 
 const cooldown = new Map();
 
+/**
+ * A 30-second timeout that also works where AbortSignal.timeout or
+ * AbortSignal.any is missing. Older Safari lacks both, and without this the
+ * fetch throws before it is sent, which reads to a visitor as a dead page.
+ * @param {AbortSignal} [signal]
+ * @param {number} [ms]
+ */
+function guard(signal, ms = 30_000) {
+  if (typeof AbortSignal !== 'undefined'
+      && typeof AbortSignal.timeout === 'function'
+      && typeof AbortSignal.any === 'function') {
+    const timeout = AbortSignal.timeout(ms);
+    return { signal: signal ? AbortSignal.any([signal, timeout]) : timeout, done: () => {} };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new DOMException('The request took too long.', 'TimeoutError')), ms);
+  const relay = () => controller.abort(signal.reason);
+  if (signal) {
+    if (signal.aborted) relay();
+    else signal.addEventListener('abort', relay, { once: true });
+  }
+  return {
+    signal: controller.signal,
+    done: () => {
+      clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', relay);
+    },
+  };
+}
+
 export class CatalogRateLimit extends Error {
   constructor(retryAfter, now=Date.now()) {
     super('The catalog is limiting requests. Wait before trying again.');
@@ -27,13 +57,13 @@ async function request(path, {body, signal} = {}) {
   const blocked=cooldown.get(key);
   if(blocked?.retryAt>Date.now()) throw blocked;
   cooldown.delete(key);
-  const timeout = AbortSignal.timeout(30_000);
+  const gate = guard(signal);
   try {
     const response = await fetch(`${apiOrigin}/api/v1/travel${path}`, {
       method: body ? 'POST' : 'GET',
       headers: body ? {'Content-Type':'application/json'} : undefined,
       body: body ? JSON.stringify(body) : undefined,
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: gate.signal,
     });
     if (response.status===429) {
       const limit=new CatalogRateLimit(response.headers.get('Retry-After'));
@@ -53,6 +83,8 @@ async function request(path, {body, signal} = {}) {
   } catch (error) {
     if (error instanceof CatalogRateLimit || error.name === 'AbortError') throw error;
     throw new Error(error.name === 'TimeoutError' ? 'The catalog is taking longer than usual. Try again.' : 'The catalog could not be reached. Try searching again.');
+  } finally {
+    gate.done();
   }
 }
 export async function getCities(signal) { return parse(await (!standalone ? request('/locations/cities', {signal}) : (await snapshot()).snapshotCities(signal)), value=>strings(value.cities)); }

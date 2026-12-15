@@ -19,7 +19,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Manali_8.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "manali-hadimba": {
       "file": "manali-hadimba",
@@ -37,7 +39,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Hadimba_Devi_Temple_Manali.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "manali-rohtang": {
       "file": "manali-rohtang",
@@ -55,7 +59,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Rainbow_from_Rohtang_pass_road,_1.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "mysuru-palace": {
       "file": "mysuru-palace",
@@ -73,7 +79,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "mysuru-palace-card": {
       "file": "mysuru-palace-card",
@@ -91,7 +99,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "hampi-hero": {
       "file": "hampi-hero",
@@ -109,7 +119,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Prayer_Hall.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "hampi-vittala": {
       "file": "hampi-vittala",
@@ -127,7 +139,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Entrance_Gopuram.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "coorg-hero": {
       "file": "coorg-hero",
@@ -145,7 +159,9 @@
         "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "file_page": "https://commons.wikimedia.org/wiki/File:Abbey_falls,_coorg.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "mode-train": {
       "file": "mode-train",
@@ -163,7 +179,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Howrah_Barmer_Express_with_WAP-7_entering_Ghaziabad_Junction.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "mode-bus": {
       "file": "mode-bus",
@@ -181,7 +199,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:HRTC_Bus_at_Parashar_01.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "mode-flight": {
       "file": "mode-flight",
@@ -199,7 +219,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Airbus_A320-232_VT-IEZ_IndiGo_Airlines.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "dish-manali": {
       "file": "dish-manali",
@@ -217,25 +239,30 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Siddu_and_ghee.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "dish-mysore": {
       "file": "dish-mysore",
       "kind": "card",
-      "subject": "Masala dosa with chutney on a banana leaf",
-      "caption": "Masala dosa with chutney on a banana leaf",
+      "subject": "Masala dosa with sambar and chutney",
+      "caption": "Masala dosa served with sambar and chutney",
       "widths": [
         960,
         480
       ],
       "aspect": 1.3333,
       "credit": {
-        "author": "ideowl",
-        "licence": "CC BY 2.0",
-        "licence_url": "https://creativecommons.org/licenses/by/2.0",
-        "file_page": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg",
-        "source": "Wikimedia Commons"
-      }
+        "author": "noii's",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "file_page": "https://www.flickr.com/photos/17306001@N00/3704648410",
+        "source": "Flickr, found through Openverse"
+      },
+      "licence_verified_at": "2026-12-15",
+      "landing_page": "https://www.flickr.com/photos/17306001@N00/3704648410",
+      "found_via": "Openverse"
     },
     "dish-hampi": {
       "file": "dish-hampi",
@@ -253,7 +280,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Kannadiga_Oota_on_a_banana_leaf.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "dish-coorg": {
       "file": "dish-coorg",
@@ -271,7 +300,9 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:Pandi_Curry.jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
     },
     "stay-budget": {
       "file": "stay-budget",
@@ -289,7 +320,30 @@
         "licence_url": "https://creativecommons.org/licenses/by/2.0",
         "file_page": "https://commons.wikimedia.org/wiki/File:India_-_Delhi_-_001_-_my_room_in_Paharganj_(2086441460).jpg",
         "source": "Wikimedia Commons"
-      }
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "manali-area": {
+      "file": "manali-area",
+      "kind": "hero",
+      "subject": "Kullu Valley near Manali",
+      "caption": "The Kullu valley below Manali, Himachal Pradesh",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "UnpetitproleX",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "file_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
+        "source": "Wikimedia Commons, found through Openverse"
+      },
+      "licence_verified_at": "2026-12-15",
+      "landing_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
+      "found_via": "Openverse"
     }
   },
   "by_destination": {
@@ -305,7 +359,7 @@
     "hampi-asi-ticket": "hampi-vittala"
   },
   "by_area": {
-    "manali": "manali-hadimba",
+    "manali": "manali-area",
     "mysore": "mysuru-palace-card",
     "hampi": "hampi-vittala",
     "coorg": "coorg-hero"

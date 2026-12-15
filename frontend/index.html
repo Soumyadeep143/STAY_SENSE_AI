@@ -10,6 +10,55 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="max-width:36rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui,sans-serif;color:#203730">
+        StaySense needs JavaScript to plan a trip. Turn it on and reload this page.
+      </p>
+    </noscript>
+    <div id="boot-error" hidden style="max-width:36rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui,sans-serif;color:#203730">
+      <h1 style="font-size:1.4rem;margin:0 0 .5rem">StaySense did not start</h1>
+      <p style="margin:0 0 1rem">The page loaded but the app could not run. This is usually a stale cached copy after an update.</p>
+      <p style="margin:0"><a href="/#budget" style="color:#19443a;font-weight:700">Open the planner again</a></p>
+    </div>
+    <script>
+      // A stale cached index.html points at asset files that no longer exist, and
+      // the page then renders blank with no explanation. Reload once with a
+      // cache-busting query, and if that still fails, say so on the page.
+      (function () {
+        var shown = false;
+        function show() {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (root && root.hasChildNodes()) return;
+          shown = true;
+          var box = document.getElementById('boot-error');
+          if (box) box.hidden = false;
+        }
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (!target || target.tagName !== 'SCRIPT') return;
+          try {
+            if (!sessionStorage.getItem('staysense-reload')) {
+              sessionStorage.setItem('staysense-reload', '1');
+              location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+              return;
+            }
+          } catch (error) { /* storage blocked: fall through to the message */ }
+          show();
+        }, true);
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.hasChildNodes()) {
+              try { sessionStorage.removeItem('staysense-reload'); } catch (error) { /* ignore */ }
+            } else {
+              show();
+            }
+          }, 2500);
+        });
+        setTimeout(show, 12000);
+      }());
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

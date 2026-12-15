@@ -91,7 +91,7 @@ def test_provider_routes_state_what_is_missing():
 
 def test_imagery_route_publishes_the_licence_list():
     body = client.get("/api/v1/travel/plan/imagery").json()
-    assert body["count"] == 16
+    assert body["count"] == 17
     for image in body["images"]:
         assert image["author"] and image["licence"] and image["file_page"]
 
