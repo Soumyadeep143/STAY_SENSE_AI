@@ -175,3 +175,32 @@ def test_coverage_route_publishes_the_numbers():
     assert body["tier_one_cities"] == 4
     assert body["countries_with_a_price_index"] >= 150
     assert body["catalogue_source"]["licence"] == "CC BY 4.0"
+
+
+FEATURED = "/api/v1/travel/plan/featured"
+
+
+def test_featured_route_carries_a_tier_on_every_card_and_no_fare_for_estimates():
+    body = client.get(FEATURED).json()
+    assert body["status"] == "success"
+    assert body["count"] >= 8
+    tiers = {card["evidence_tier"] for card in body["cards"]}
+    assert tiers == {1, 2}
+    for card in body["cards"]:
+        if card["evidence_tier"] == 2:
+            assert "starting_price" not in card
+            assert card["country_price_index"] > 0
+
+
+def test_estimate_route_says_no_live_price_applies():
+    body = client.get("/api/v1/travel/plan/estimate", params={"city": "Lisbon"}).json()
+    assert body["status"] == "ok"
+    assert body["live"]["status"] == "unavailable"
+    assert body["live"]["applied"] is False
+    assert "dated public listing" in body["live"]["note"]
+
+
+def test_providers_route_names_the_live_feed_state():
+    body = client.get("/api/v1/travel/plan/providers").json()
+    assert body["providers"]["live_prices"]["status"] == "unavailable"
+    assert body["providers"]["live_prices"]["requires"] == "TRAVEL_PRICE_FEED_API_KEY"

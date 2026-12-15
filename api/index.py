@@ -206,8 +206,22 @@ async def budget_country_estimate(city: str, travellers: int = 2, days: int = 3)
     # as an estimate, and travel to the country is excluded rather than guessed.
     from app.budget import estimate as country_estimate
 
+    from app.budget import live
+
     result = country_estimate.estimate(city, travellers=max(1, min(travellers, 12)), days=max(2, min(days, 21)))
+    if result.get('status') == 'ok':
+        result = live.merge_plan(result, city)
     return JSONResponse(result, headers={'Cache-Control': 'no-store'})
+
+
+@catalog.get('/api/v1/travel/plan/featured')
+async def budget_featured():
+    # Destination cards for the home page, each carrying its evidence tier. A
+    # country estimate appears as an index and never as a starting fare.
+    from app.budget import catalog as world_catalog
+
+    cards = world_catalog.featured()
+    return {'status': 'success', 'count': len(cards), 'cards': cards, 'tiers': world_catalog.TIER_LABEL}
 
 
 @catalog.get('/api/v1/travel/plan/coverage')
@@ -227,7 +241,9 @@ async def budget_sources():
 async def budget_providers():
     # Each adapter says whether it is switched on and what it would return. No
     # key, no data: the page shows the reason instead of a photo or a rating.
-    return {'status': 'success', 'providers': provider_status()}
+    from app.providers import live_prices
+
+    return {'status': 'success', 'providers': {**provider_status(), 'live_prices': live_prices.status()}}
 
 
 @catalog.get('/api/v1/travel/plan/imagery')
@@ -248,10 +264,16 @@ async def budget_ask(request: AskRequest):
 
 @catalog.post('/api/v1/travel/plan/budget')
 async def budget_plan(request: BudgetRequest):
+    from app.budget import live
+
     try:
         plan = plan_trip(request.model_dump())
     except BudgetError as error:
         return budget_error(error)
+    priced = plan.get('plan') or {}
+    city = (priced.get('destination') or {}).get('name') or request.destination or request.origin
+    if priced.get('lines'):
+        plan['plan'] = live.merge_plan(priced, city)
     return JSONResponse(plan, headers={'Cache-Control': 'no-store'})
 
 

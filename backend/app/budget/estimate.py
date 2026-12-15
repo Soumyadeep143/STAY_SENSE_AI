@@ -98,10 +98,11 @@ def estimate(city_name: str, travellers: int = 2, days: int = 3) -> dict[str, An
         lines.append({
             "category": "accommodation",
             "label": f"Room, {nights} nights, {rooms} room{'s' if rooms > 1 else ''}",
-            "amount_low": round(stay["low"] * index * rooms * nights),
-            "amount_high": round(stay["high"] * index * rooms * nights),
+            "amount_low_paise": round(stay["low"] * index * rooms * nights),
+            "amount_high_paise": round(stay["high"] * index * rooms * nights),
             "currency": "INR",
             "status": STATUS,
+            "evidence_tier": TIER,
             "basis": (
                 f"India's documented budget room of {_rupees(stay['low'])}-{_rupees(stay['high'])} per room per night "
                 f"× {rooms} room{'s' if rooms > 1 else ''} × {nights} nights × the country index {index}× India."
@@ -115,10 +116,11 @@ def estimate(city_name: str, travellers: int = 2, days: int = 3) -> dict[str, An
         lines.append({
             "category": key,
             "label": f"{label}, {days} days",
-            "amount_low": round(record["low"] * index * travellers * days),
-            "amount_high": round(record["high"] * index * travellers * days),
+            "amount_low_paise": round(record["low"] * index * travellers * days),
+            "amount_high_paise": round(record["high"] * index * travellers * days),
             "currency": "INR",
             "status": STATUS,
+            "evidence_tier": TIER,
             "basis": (
                 f"India's documented {label.lower()} of {_rupees(record['low'])}-{_rupees(record['high'])} per person per day "
                 f"× {travellers} travellers × {days} days × the country index {index}× India."
@@ -130,10 +132,11 @@ def estimate(city_name: str, travellers: int = 2, days: int = 3) -> dict[str, An
         lines.append({
             "category": "sightseeing",
             "label": "Entry fees",
-            "amount_low": round(fees["low"] * index * travellers),
-            "amount_high": round(fees["high"] * index * travellers),
+            "amount_low_paise": round(fees["low"] * index * travellers),
+            "amount_high_paise": round(fees["high"] * index * travellers),
             "currency": "INR",
             "status": STATUS,
+            "evidence_tier": TIER,
             "basis": (
                 f"India's documented entry fees of {_rupees(fees['low'])}-{_rupees(fees['high'])} per person "
                 f"× {travellers} travellers × the country index {index}× India."

@@ -190,3 +190,26 @@ def coverage(non_indian_sample: int = 20) -> dict:
         "non_indian_sample": sample,
         "non_indian_sample_tiers": sample_tiers,
     }
+
+
+FEATURED = (
+    "Manali", "Mysuru", "Hampi", "Madikeri (Coorg)",
+    "Kathmandu", "Lisbon", "Tokyo", "Bangkok", "Istanbul", "Hanoi",
+)
+
+
+def featured(limit: int = 10) -> list[dict]:
+    """A fixed, named list of places, each resolved through the catalogue.
+
+    Nothing is invented: a name the catalogue does not hold is left out, and each
+    card carries the tier and the note that goes with it.
+    """
+    cards = []
+    for name in FEATURED:
+        city = get(name)
+        if city is None:
+            continue
+        cards.append(city)
+        if len(cards) >= limit:
+            break
+    return cards

@@ -15,8 +15,9 @@ def test_a_city_with_no_record_gets_a_labelled_country_estimate():
     assert len(result['lines']) == 4
     for line in result['lines']:
         assert line['status'] == 'country_estimate'
+        assert line['evidence_tier'] == 2
         assert 'country index' in line['basis']
-        assert line['amount_low'] <= line['amount_high']
+        assert line['amount_low_paise'] <= line['amount_high_paise']
 
 
 def test_international_transport_is_excluded_rather_than_guessed():
@@ -58,4 +59,4 @@ def test_the_estimate_scales_with_travellers_and_days():
     food_short = next(line for line in short['lines'] if line['category'] == 'food')
     food_long = next(line for line in long['lines'] if line['category'] == 'food')
     # Twice the people and twice the days is four times the food, up to rounding.
-    assert food_long['amount_low'] == pytest.approx(food_short['amount_low'] * 4, rel=0.001)
+    assert food_long['amount_low_paise'] == pytest.approx(food_short['amount_low_paise'] * 4, rel=0.001)

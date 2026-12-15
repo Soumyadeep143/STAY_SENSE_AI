@@ -1,12 +1,12 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,askTrip,estimateCountry,planBudget,planDestinations,searchCities} from './client';
+import {CatalogRateLimit,askTrip,estimateCountry,featuredDestinations,planBudget,planDestinations,searchCities} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
 
 const money = paise => `₹${new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(paise/100)}`;
 const span = (low,high) => low===high ? money(low) : `${money(low)} – ${money(high)}`;
-const STATUS = {official_published:'Published tariff',third_party_listed:'Dated listing',indicative:'Estimate'};
+const STATUS = {official_published:'Published tariff',third_party_listed:'Dated listing',indicative:'Estimate',country_estimate:'Country estimate',live:'Live price'};
 
 /** A licensed photograph, lazy-loaded, with a fallback that never fakes one. */
 function Picture({image,className,sizes='(max-width:659px) 92vw, 460px'}) {
@@ -304,12 +304,13 @@ function CountryEstimate({city, travellers, days}) {
       <ul className="estimate-lines">
         {data.lines.map(line=><li key={line.category}>
           <span>{line.label}</span>
-          <strong>{money(line.amount_low)} – {money(line.amount_high)}</strong>
+          <strong>{money(line.amount_low_paise)} – {money(line.amount_high_paise)}</strong>
           <span className="estimate-basis">{line.basis}</span>
         </li>)}
       </ul>
       <p className="estimate-excluded"><Icon name="info" size={16}/> {data.excluded.international_transport}</p>
       <p className="estimate-source">Country index {data.country_index}× India · {data.index_source.name}, read {data.index_source.retrieved_at}</p>
+      {data.live&&<p className="estimate-live" data-applied={data.live.applied}>{data.live.note}</p>}
     </>}
     {data?.status&&data.status!=='ok'&&<p className="ask-question"><Icon name="info" size={17}/> {data.message}</p>}
   </div>;
@@ -465,7 +466,7 @@ export default function Budget() {
 
       <div className="budget-results" aria-busy={result.status==='loading'}>
         <h2 className="sr-only" tabIndex={-1} ref={heading}>Budget result</h2>
-        {result.status==='idle' && <Home places={places} onExample={runExample}/>}
+        {result.status==='idle' && <Home places={places} onExample={runExample} onPick={pickCity}/>}
         {result.status==='loading' && <div className="empty-box" role="status"><p>Adding up transport, stay, food and entry fees…</p><div className="skeleton"/><div className="skeleton"/></div>}
         {result.status==='error' && <div className="empty-box" role="alert"><h3>The budget engine did not answer</h3><p>{result.message}</p><Retry primary at={result.retryAt} onRetry={()=>setAttempt(attempt+1)} label="Try again"/></div>}
         {result.status==='done' && result.data?.status==='incomplete_data' && <div className="empty-box"><h3>Not enough data to price this</h3><p>{result.data.message}</p><Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/></div>}
@@ -693,8 +694,14 @@ const EXAMPLES = [
   { id: 'hampi', title: 'Bengaluru to Hampi', line: '₹9,000, 2 travellers, 3 days', preset: { destination: 'hampi', amount: '9000', travellers: '2', days: '3', scope: 'total' } },
 ];
 
-function Home({places, onExample}) {
+function Home({places, onExample, onPick}) {
   const priced = places.filter(place => place.starting_price?.priced);
+  const [world,setWorld]=useState([]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    featuredDestinations(controller.signal).then(data=>setWorld(data.cards)).catch(()=>setWorld([]));
+    return ()=>controller.abort();
+  },[]);
   return <div className="home">
     <section className="home-cards-block" aria-labelledby="home-destinations">
       <div className="block-head">
@@ -714,6 +721,24 @@ function Home({places, onExample}) {
         </li>)}
       </ul>
     </section>
+
+    {world.length>0&&<section className="home-cards-block" aria-labelledby="home-world">
+      <div className="block-head">
+        <h2 id="home-world">Anywhere else</h2>
+        <p className="help-copy">Places with no city cost record. A country estimate is the published price index for that country, indexed to India, and it is labelled as an estimate everywhere it appears. It is never shown as a city fare, and travel to the country is not included.</p>
+      </div>
+      <ul className="home-cards">
+        {world.filter(card=>card.evidence_tier!==1).map(card=><li key={card.id}>
+          <button type="button" className="home-card" onClick={()=>onPick(card)}>
+            <span className="home-card-empty" aria-hidden="true"><Icon name="compass" size={26}/></span>
+            <strong>{card.name}</strong>
+            <span className="home-region">{card.country}</span>
+            <span className="chip" data-tone="warn">{card.evidence_label}</span>
+            <span className="home-from">{card.country_price_index}× India<small> country price index, not a city fare</small></span>
+          </button>
+        </li>)}
+      </ul>
+    </section>}
 
     <section className="home-examples" aria-labelledby="home-examples-heading">
       <h2 id="home-examples-heading">Three trips to open</h2>

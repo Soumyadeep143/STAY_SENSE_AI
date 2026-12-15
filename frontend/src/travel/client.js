@@ -142,3 +142,10 @@ export async function estimateCountry(city, travellers, days, signal) {
   if (!result || !result.status) throw new Error('The estimate did not answer.');
   return result;
 }
+
+/** Home destination cards, each carrying the evidence tier behind it. */
+export async function featuredDestinations(signal) {
+  const result = await request('/plan/featured', {signal});
+  if (!result || result.status !== 'success') throw new Error('The destination cards did not answer.');
+  return result;
+}

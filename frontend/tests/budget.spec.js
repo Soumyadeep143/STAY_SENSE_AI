@@ -217,3 +217,25 @@ test('a country estimate is labelled as an estimate and leaves travel out rather
   await expect(estimate).toContainText('No fare source is connected');
   await expect(estimate).toContainText('World Bank');
 });
+
+test('home cards for places without a cost record carry the tier and no fare',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  const world=page.locator('.home-cards-block').nth(1);
+  await expect(world).toContainText('Country estimate');
+  await expect(world).toContainText('not a city fare');
+  await expect(world).not.toContainText('from ₹');
+  await expect(world.locator('button').first()).toContainText('India');
+});
+
+test('the estimate says no live price applies when no provider is connected',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  await page.fill('#city-input','lisbon');
+  await expect(page.locator('.city-results li').first()).toContainText('Country estimate');
+  await page.locator('.city-results li').first().locator('button').click();
+  await page.getByRole('button',{name:'Estimate the cost of being there'}).click();
+  const live=page.locator('.estimate-live');
+  await expect(live).toContainText('dated public listing');
+  await expect(live).toHaveAttribute('data-applied','false');
+});
