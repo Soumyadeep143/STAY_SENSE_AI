@@ -118,3 +118,4 @@
 .provider-list li{border:1px solid var(--border);border-radius:12px;padding:11px 12px;font-size:.85rem;line-height:1.5}
 .provider-list strong{display:block;margin-bottom:4px;color:var(--green)}
 .provider-list p{margin:4px 0 0;color:var(--muted)}
+@media(min-width:660px){.verdict-image{max-height:240px}}
