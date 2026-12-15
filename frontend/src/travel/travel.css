@@ -242,4 +242,5 @@
   .masthead{gap:8px}
   .main-nav{gap:2px;min-width:0}
   .main-nav a{padding:8px 9px;font-size:.8rem;white-space:nowrap}
+  .main-nav a svg{display:none}
 }
