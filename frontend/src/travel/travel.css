@@ -318,4 +318,7 @@
 .estimate-live[data-applied=true]{color:#1d6b3f;font-weight:600}
 .home-card .chip{align-self:flex-start;margin-top:2px}
 .home-card .chip{align-self:start;justify-self:start;width:auto;max-width:100%}
-.home-card .home-card-empty{height:96px}
+.home-card-credit{margin:5px 2px 0;font-size:.63rem;line-height:1.4;color:#5b6c62}
+.home-card-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.home-cards>li{display:flex;flex-direction:column;min-width:0}
+.home-cards>li>.home-card{flex:1 1 auto}

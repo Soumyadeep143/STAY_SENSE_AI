@@ -9,6 +9,7 @@ only when all four fields are present.
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -84,6 +85,16 @@ def area_image(destination_id: str) -> dict | None:
     data = load_imagery()
     key = data.get("by_area", {}).get(destination_id) or data["by_destination"].get(destination_id)
     return image(key, role="area", label="Area photograph, not the property")
+
+
+def _slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-")
+
+
+def city_image(city_name: str) -> dict | None:
+    """A licensed photograph of the city itself, never of a property or a rate."""
+    key = load_imagery().get("by_city", {}).get(_slug(city_name))
+    return image(key, role="city", label="Photograph of the city, not of any property or price")
 
 
 def sightseeing_image(sightseeing_id: str) -> dict | None:

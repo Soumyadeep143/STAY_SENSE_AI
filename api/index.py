@@ -220,7 +220,10 @@ async def budget_featured():
     # country estimate appears as an index and never as a starting fare.
     from app.budget import catalog as world_catalog
 
-    cards = world_catalog.featured()
+    cards = [
+        {**card, 'image': licensed_imagery.city_image(card['name'])}
+        for card in world_catalog.featured()
+    ]
     return {'status': 'success', 'count': len(cards), 'cards': cards, 'tiers': world_catalog.TIER_LABEL}
 
 

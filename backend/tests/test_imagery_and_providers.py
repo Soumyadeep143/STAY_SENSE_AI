@@ -164,3 +164,17 @@ def test_an_image_reference_without_credit_is_refused(tmp_path, monkeypatch):
             imagery.load_imagery()
     finally:
         imagery.load_imagery.cache_clear()
+
+
+def test_every_featured_city_carries_a_credited_photograph():
+    from app.budget import catalog as world_catalog
+
+    cards = world_catalog.featured()
+    world = [card for card in cards if card["evidence_tier"] != 1]
+    assert world, "the featured list holds no world cities"
+    for card in world:
+        image = imagery.city_image(card["name"])
+        assert image, card["name"]
+        assert image["src"].startswith("/places/city-")
+        assert image["credit"]["author"] and image["credit"]["file_page"].startswith("https://commons.wikimedia.org/")
+        assert image["label"], card["name"]

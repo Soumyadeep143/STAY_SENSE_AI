@@ -24,6 +24,13 @@ function Credit({image}) {
   return <p className="credit"><a href={c.file_page} target="_blank" rel="noreferrer">{c.author}</a> · <a href={c.licence_url} target="_blank" rel="noreferrer">{c.licence}</a> · {c.source}</p>;
 }
 
+/** The credit line under a home card photograph. A card is a button, so the links sit outside it. */
+function CardCredit({image}) {
+  if(!image?.credit)return null;
+  const c=image.credit;
+  return <p className="home-card-credit"><a href={c.file_page} target="_blank" rel="noreferrer">{c.author}</a> · <a href={c.licence_url} target="_blank" rel="noreferrer">{c.licence}</a> · {c.source}</p>;
+}
+
 const MODE_ICON = {
   train:<><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 16l-2 4m8-4 2 4"/></>,
   bus:<><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 10h16M8 16v3m8-3v3"/></>,
@@ -718,6 +725,7 @@ function Home({places, onExample, onPick}) {
               ? <span className="home-from">from {money(place.starting_price.floor_paise)}<small> for {place.starting_price.travellers} travellers, {place.starting_price.days} days</small></span>
               : <span className="home-from">Not priced yet<small> {place.starting_price?.reason}</small></span>}
           </button>
+          <CardCredit image={place.image}/>
         </li>)}
       </ul>
     </section>
@@ -730,12 +738,15 @@ function Home({places, onExample, onPick}) {
       <ul className="home-cards">
         {world.filter(card=>card.evidence_tier!==1).map(card=><li key={card.id}>
           <button type="button" className="home-card" onClick={()=>onPick(card)}>
-            <span className="home-card-empty" aria-hidden="true"><Icon name="compass" size={26}/></span>
+            {card.image
+              ? <Picture image={card.image} className="home-card-image" sizes="(max-width:659px) 42vw, 280px"/>
+              : <span className="home-card-empty" aria-hidden="true"><Icon name="compass" size={26}/></span>}
             <strong>{card.name}</strong>
             <span className="home-region">{card.country}</span>
             <span className="chip" data-tone="warn">{card.evidence_label}</span>
             <span className="home-from">{card.country_price_index}× India<small> country price index, not a city fare</small></span>
           </button>
+          <CardCredit image={card.image}/>
         </li>)}
       </ul>
     </section>}
