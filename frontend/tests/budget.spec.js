@@ -24,7 +24,7 @@ for(const [width,height] of [[390,844],[1440,900]]){
     await expect(page.locator('.verdict')).toContainText('₹12,490');
     await expect(page.locator('.budget-alert')).toContainText('114 hours');
     await expect(page.getByRole('heading',{name:'Cost breakdown'})).toBeVisible();
-    await expect(page.locator('.cost-table tbody tr')).toHaveCount(7);
+    await expect(page.locator('.cost-row')).toHaveCount(7);
     await expect(page.getByText('Dated listing').first()).toBeVisible();
     await expect(page.locator('.alt-list')).toContainText('Hampi');
     await expect(page.locator('.alt-list')).toContainText('Mysuru');
@@ -74,7 +74,7 @@ test('photographs load, every one is credited, and the map plots real pins',asyn
   expect(count).toBeGreaterThanOrEqual(3);
   await expect.poll(()=>images.evaluateAll(nodes=>nodes.filter(node=>node.complete&&node.naturalWidth>0).length),{timeout:15_000}).toBe(count);
   expect(await page.locator('.budget-planner .credit').count()).toBeGreaterThanOrEqual(count);
-  await expect(page.locator('.line-photo img').first()).toBeVisible();
+  await expect(page.locator('.cost-thumb img').first()).toBeVisible();
   await expect(page.locator('.leaflet-container')).toBeVisible();
   await expect(page.locator('.map-stops li')).toHaveCount(3);
   await expect(page.getByText('OpenStreetMap contributors').first()).toBeVisible();

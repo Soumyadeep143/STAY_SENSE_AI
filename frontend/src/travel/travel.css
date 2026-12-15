@@ -135,3 +135,39 @@
 .line-photos .line-photo figcaption{margin-top:0}
 
 .published{display:block;font-size:.7rem;line-height:1.4;font-weight:600;color:#5d5540;margin-top:3px;white-space:normal}
+
+/* One rhythm for the planner: same radius, border, padding and type scale everywhere. */
+.budget-planner{--card-r:16px;--card-b:1px solid var(--border);--card-pad:16px;--caption:.73rem;--label:.64rem}
+.budget-planner .verdict,.budget-planner .budget-block,.budget-planner .budget-form,.budget-planner .empty-box{border-radius:var(--card-r);border:var(--card-b);padding:var(--card-pad);background:var(--white)}
+.budget-planner .budget-results{gap:14px}
+.block-head h3{margin-bottom:3px}
+.block-head .help-copy{margin-bottom:2px}
+.budget-pin{position:sticky;top:6px;z-index:6;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;background:#1d4a3c;color:#f7fbf3;border-radius:12px;padding:9px 13px;font-size:.79rem;line-height:1.3;box-shadow:0 8px 20px #16362b1f}
+.budget-pin b{font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
+.budget-pin .pin-vs{font-weight:400;opacity:.85;font-size:.76rem}
+.cost-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.cost-row{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(140px,auto);gap:14px;align-items:start;padding:14px 0;border-top:1px solid #ececdf}
+.cost-row:first-child{border-top:0;padding-top:4px}
+.cost-thumb{width:88px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e8e7d9}
+.cost-thumb-image{width:100%;height:100%;object-fit:cover;display:block}
+.cost-thumb-empty{display:grid;place-items:center;width:100%;height:100%;color:#93a08c}
+.cost-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-weight:750;font-size:.95rem;line-height:1.35;color:#1b3a30}
+.cost-main .cost-basis{font-size:var(--caption);margin-top:4px}
+.cost-photo{margin-top:7px;font-size:.66rem;line-height:1.45;color:#6f6851}
+.cost-photo .photo-label{display:inline-block;margin:0 5px 0 0;padding:1px 4px}
+.cost-photo .credit{display:inline;margin:0;font-size:.66rem}
+.cost-money{display:grid;gap:3px;justify-items:end;text-align:right;min-width:0}
+.cost-range{font-variant-numeric:tabular-nums;font-weight:760;font-size:1rem;line-height:1.2;white-space:nowrap;color:#173a2f}
+.cost-published{font-size:.71rem;font-weight:600;line-height:1.4;color:#6a6144;max-width:26ch}
+.cost-source{font-size:.67rem;line-height:1.4;color:var(--muted);max-width:26ch}
+.cost-source a{font-weight:700}
+.cost-row.total-row{border-top:2px solid var(--border);margin-top:8px;padding:14px 12px 12px;background:#f7f8f0;border-radius:12px}
+.verdict-photo-slot{margin-top:14px}
+@media(max-width:659px){
+  .cost-row{grid-template-columns:72px minmax(0,1fr);gap:10px}
+  .cost-thumb{width:72px}
+  .cost-money{grid-column:1/-1;justify-items:end;text-align:right;border-top:1px dashed #e4e5d6;padding-top:8px;margin-top:2px}
+  .cost-range{font-size:1.06rem}
+  .cost-published,.cost-source{max-width:34ch}
+  .cost-row.total-row{padding:12px}
+}

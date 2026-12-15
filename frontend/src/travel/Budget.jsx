@@ -46,10 +46,6 @@ function Verdict({plan,budgetTotal}) {
     not_feasible:`${name} is not feasible on this budget. The cheapest documented plan for ${travellers} ${travellers===1?'traveller':'travellers'} over ${days} days is ${money(floor)}, which is ${money(deficit)} more than your ${money(budgetTotal)}.`,
   };
   return <section className="verdict" data-state={state} aria-live="polite">
-    {plan.destination.image&&<figure className="verdict-photo">
-      <Picture image={plan.destination.image} className="verdict-image" sizes="(max-width:659px) 92vw, 620px"/>
-      <figcaption>{plan.destination.image.subject} · destination photograph<Credit image={plan.destination.image}/></figcaption>
-    </figure>}
     <p className="eyebrow"><i/> {plan.destination.name.toUpperCase()} · {days} DAYS · {travellers} {travellers===1?'TRAVELLER':'TRAVELLERS'}</p>
     <h2>{plan.feasibility.label}</h2>
     <p>{sentences[state]}</p>
@@ -58,6 +54,10 @@ function Verdict({plan,budgetTotal}) {
       <div><dt>Typical documented plan</dt><dd>{money(expected)}</dd></div>
       <div><dt>Per person, cheapest</dt><dd>{money(plan.per_person.floor_paise)}</dd></div>
       <div><dt>Your budget</dt><dd>{money(budgetTotal)}</dd></div>
+      {plan.destination.image&&<div className="verdict-photo-slot"><figure className="verdict-photo">
+        <Picture image={plan.destination.image} className="verdict-image" sizes="(max-width:659px) 92vw, 620px"/>
+        <figcaption>{plan.destination.image.subject} · destination photograph<Credit image={plan.destination.image}/></figcaption>
+      </figure></div>}
     </dl>
   </section>;
 }
@@ -73,33 +73,43 @@ function DurationWarning({plan}) {
 
 function CostLines({plan}) {
   return <section className="budget-block" aria-labelledby="cost-heading">
-    <h3 id="cost-heading">Cost breakdown</h3>
-    <p className="help-copy">Each line shows the documented low and high for this party, what the number is based on, and how strong the source is. Contingency is {plan.contingency_percent} per cent.</p>
-    <div className="cost-table-scroll">
-    <table className="cost-table">
-      <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
-      <tbody>
-        {plan.lines.map(line=><tr key={`${line.category}-${line.label}`}>
-          <td data-label="Item">
-            {(line.image||line.area_image)&&<div className="line-photos">
-              {[line.image,line.area_image].filter(Boolean).map(image=><figure className="line-photo" key={`${image.key}-${image.role}`}>
-                <Picture image={image} className="line-image" sizes="120px"/>
-                <figcaption><span className="photo-label">{image.label}</span><Credit image={image}/></figcaption>
-              </figure>)}
-            </div>}
-            <strong>{line.label}</strong><span className="cost-basis">{line.basis}</span>
-            {line.image_note&&<span className="cost-basis line-note">{line.image_note}</span>}
-          </td>
-          <td data-label="Amount" className="num">{span(line.amount_low_paise,line.amount_high_paise)}
-            {line.published?.length>0&&<span className="published" title={line.published.map(item=>`${item.label}: ${item.text}`).join(' · ')}>Published: {line.published.map(item=>item.text).join(' + ')}</span>}
-          </td>
-          <td data-label="Status"><span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></td>
-          <td data-label="Source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}<span className="sr-only"> (opens in a new tab)</span></a><span className="cost-basis source-date"> · read {line.source.retrieved_at}</span></td>
-        </tr>)}
-        <tr className="total-row"><td data-label="Item"><strong>Contingency and total</strong><span className="cost-basis">{plan.contingency_percent} per cent added to the subtotal</span></td><td data-label="Amount" className="num">{span(plan.totals.floor_paise,plan.totals.expected_paise)}</td><td data-label="Status"><span className="status-chip" data-status="indicative">Calculated</span></td><td data-label="Source"><span className="cost-basis">Engine v1.0.0, integer paise</span></td></tr>
-      </tbody>
-    </table>
+    <div className="block-head">
+      <h3 id="cost-heading">Cost breakdown</h3>
+      <p className="help-copy">Each row shows the range for this party, the figure the source publishes, and how strong that source is. Contingency is {plan.contingency_percent} per cent.</p>
     </div>
+    <ol className="cost-list">
+      {plan.lines.map(line=>{
+        const image=line.image||line.area_image;
+        return <li className="cost-row" key={`${line.category}-${line.label}`}>
+          <div className="cost-thumb">
+            {image?<Picture image={image} className="cost-thumb-image" sizes="88px"/>
+              :<span className="cost-thumb-empty" aria-hidden="true"><ModeIcon mode={line.category==='transport'?'bus':'bus'}/></span>}
+          </div>
+          <div className="cost-main">
+            <p className="cost-name">{line.label}<span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></p>
+            <p className="cost-basis">{line.basis}</p>
+            {line.image_note&&<p className="cost-basis line-note">{line.image_note}</p>}
+            {image&&<p className="cost-photo"><span className="photo-label">{image.label}</span><Credit image={image}/></p>}
+          </div>
+          <div className="cost-money">
+            <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}</p>
+            {line.published?.length>0&&<p className="cost-published">Published {line.published.map(item=>item.text).join(' + ')}</p>}
+            <p className="cost-source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}</a> · read {line.source.retrieved_at}</p>
+          </div>
+        </li>;
+      })}
+      <li className="cost-row total-row">
+        <div className="cost-thumb"><span className="cost-thumb-empty" aria-hidden="true"><Icon name="info" size={18}/></span></div>
+        <div className="cost-main">
+          <p className="cost-name">Contingency and total<span className="status-chip" data-status="indicative">Calculated</span></p>
+          <p className="cost-basis">{plan.contingency_percent} per cent added to the subtotal, cheapest documented plan to typical documented plan. Engine v1.0.0, integer paise.</p>
+        </div>
+        <div className="cost-money">
+          <p className="cost-range">{span(plan.totals.floor_paise,plan.totals.expected_paise)}</p>
+          <p className="cost-published">Not a quote</p>
+        </div>
+      </li>
+    </ol>
   </section>;
 }
 
@@ -262,6 +272,10 @@ export default function Budget() {
         {result.status==='error' && <div className="empty-box" role="alert"><h3>The budget engine did not answer</h3><p>{result.message}</p><Retry primary at={result.retryAt} onRetry={()=>setAttempt(attempt+1)} label="Try again"/></div>}
         {result.status==='done' && result.data?.status==='incomplete_data' && <div className="empty-box"><h3>Not enough data to price this</h3><p>{result.data.message}</p><Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/></div>}
         {result.status==='done' && plan && <>
+          <div className="budget-pin" role="status">
+            <span>{plan.feasibility.label} · {plan.destination.name}</span>
+            <b>{span(plan.totals.floor_paise,plan.totals.expected_paise)} <span className="pin-vs">against {money(budgetTotal)}</span></b>
+          </div>
           <Verdict plan={plan} budgetTotal={budgetTotal}/>
           <DurationWarning plan={plan}/>
           <CostLines plan={plan}/>
