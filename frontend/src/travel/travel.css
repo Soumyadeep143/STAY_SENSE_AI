@@ -244,3 +244,12 @@
   .main-nav a{padding:8px 9px;font-size:.8rem;white-space:nowrap}
   .main-nav a svg{display:none}
 }
+
+/* Three footer blocks in one row squeezed the two disclosure summaries into a
+   sliver; give each a floor and keep the summary on one line. */
+@media(min-width:660px){
+  .footer-inner{align-items:flex-start;gap:28px}
+  .footer-inner>div{flex:1 1 300px;min-width:260px}
+  .footer-inner>details{flex:1 1 240px;min-width:220px}
+  .footer-inner summary{white-space:nowrap}
+}
