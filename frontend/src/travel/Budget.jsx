@@ -522,8 +522,8 @@ function Home({places, onExample}) {
   return <div className="home">
     <section className="home-cards-block" aria-labelledby="home-destinations">
       <div className="block-head">
-        <h2 id="home-destinations">Destinations the engine can price today</h2>
-        <p className="help-copy">A starting price is the cheapest documented plan for two travellers over three days, contingency included. It is a dated public listing, not a live fare.</p>
+        <h2 id="home-destinations">Destinations in the dataset</h2>
+        <p className="help-copy">A starting price is the cheapest documented plan for two travellers over three days, contingency included, from a dated public listing, not a live fare. A destination the dataset cannot fully price says what it is missing instead.</p>
       </div>
       <ul className="home-cards">
         {places.map(place => <li key={place.id}>
