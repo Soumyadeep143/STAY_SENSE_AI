@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,askTrip,planBudget,planDestinations} from './client';
+import {CatalogRateLimit,askTrip,planBudget,planDestinations,searchCities} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
@@ -243,6 +243,47 @@ function AskBox({value,onChange,onSubmit,state,onUseExample}) {
   </section>;
 }
 
+const TIER_TONE = {1:'good',2:'warn',3:'plain'};
+
+/** Search any destination in the world; each result says which evidence it has. */
+function CitySearch({onPick}) {
+  const [query,setQuery]=useState('');
+  const [state,setState]=useState({status:'idle',cities:[]});
+  useEffect(()=>{
+    const text=query.trim();
+    if(text.length<2){setState({status:'idle',cities:[]});return;}
+    const controller=new AbortController();
+    const timer=setTimeout(()=>{
+      setState(previous=>({...previous,status:'loading'}));
+      searchCities(text,controller.signal)
+        .then(data=>setState({status:'done',cities:data.cities}))
+        .catch(error=>{if(error.name!=='AbortError')setState({status:'error',cities:[],message:error.message});});
+    },220);
+    return ()=>{clearTimeout(timer);controller.abort();};
+  },[query]);
+  return <section className="city-search" aria-labelledby="city-search-heading">
+    <div className="block-head">
+      <h2 id="city-search-heading">Anywhere in the world</h2>
+      <p className="help-copy">Every result says what the evidence behind it is. City sources price the trip; a country estimate is labelled as one; where neither exists the row says a provider is needed.</p>
+    </div>
+    <label className="visually-hidden" htmlFor="city-input">Search a destination</label>
+    <input id="city-input" type="search" value={query} placeholder="Search a city or a country" autoComplete="off"
+      onChange={event=>setQuery(event.target.value)}/>
+    {state.status==='error'&&<p className="ask-error" role="alert">{state.message}</p>}
+    {state.status==='done'&&state.cities.length===0&&<p className="city-empty">No place in the catalogue matches “{query}”.</p>}
+    {state.cities.length>0&&<ul className="city-results">
+      {state.cities.map(city=><li key={`${city.id}-${city.name}`}>
+        <button type="button" onClick={()=>onPick(city)}>
+          <span className="city-name">{city.name}</span>
+          <span className="city-country">{city.country}</span>
+          <span className="chip" data-tone={TIER_TONE[city.evidence_tier]}>{city.evidence_label}</span>
+          {city.starting_price?.priced&&<span className="city-price">from {money(city.starting_price.floor_paise)}</span>}
+        </button>
+      </li>)}
+    </ul>}
+  </section>;
+}
+
 export default function Budget() {
   const [form,setForm]=useState({origin:'bengaluru',destination:'manali',amount:'5000',scope:'total',travellers:'2',days:'3'});
   const [places,setPlaces]=useState([]);
@@ -250,6 +291,8 @@ export default function Budget() {
   const [attempt,setAttempt]=useState(0);
   const [ask,setAsk]=useState(/** @type {{text:string,status:string,data?:any,message?:string}} */ ({text:'',status:'idle'}));
   const heading=useRef(null);
+  const formRef=useRef(null);
+  const [picked,setPicked]=useState(null);
 
   useEffect(()=>{
     const controller=new AbortController();
@@ -275,6 +318,16 @@ export default function Budget() {
     }
   }
   const field=(key,event)=>setForm(previous=>({...previous,[key]:event.target.value}));
+
+  /** A catalogue row: a priced destination fills the form, anything else says why it cannot. */
+  function pickCity(city) {
+    setPicked(city);
+    if(city.destination_id){
+      setForm(previous=>({...previous,destination:city.destination_id}));
+      setResult({status:'idle'});
+      requestAnimationFrame(()=>formRef.current?.scrollIntoView({block:'center',behavior:'smooth'}));
+    }
+  }
 
   /** The traveller's sentence: read it, fill the form from it, then price it. */
   async function submitAsk(event) {
@@ -331,8 +384,14 @@ export default function Budget() {
     <AskBox value={ask.text} onChange={event=>setAsk({text:event.target.value,status:'idle'})} onSubmit={submitAsk}
       state={ask} onUseExample={text=>setAsk({text,status:'idle'})}/>
 
+    <CitySearch onPick={pickCity}/>
+    {picked&&!picked.destination_id&&<p className="city-picked" role="status">
+      <Icon name="info" size={17}/> <strong>{picked.name}, {picked.country}</strong> {picked.evidence_note}
+      {picked.evidence_tier===2&&' A trip there can be estimated from the country index once the estimate path is switched on; today it is not priced.'}
+    </p>}
+
     <div className="budget-grid">
-      <form className="budget-form" onSubmit={submit}>
+      <form className="budget-form" onSubmit={submit} ref={formRef}>
         <label>Starting from
           <select value={form.origin} onChange={e=>field('origin',e)}>
             <option value="bengaluru">Bengaluru</option>

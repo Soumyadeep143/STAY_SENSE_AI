@@ -186,3 +186,19 @@ test('a missing essential is asked for once instead of guessed',async({page})=>{
   await expect(page.locator('.ask-question')).toContainText('total budget in rupees');
   await expect(page.locator('.verdict')).toHaveCount(0);
 });
+
+test('the world search returns every row with the evidence tier behind it',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  await page.fill('#city-input','lisbon');
+  const rows=page.locator('.city-results li');
+  await expect(rows.first()).toContainText('Lisbon');
+  await expect(rows.first()).toContainText('Country estimate');
+  await expect(rows.first()).not.toContainText('from ₹');
+  await rows.first().locator('button').click();
+  await expect(page.locator('.city-picked')).toContainText('not a city fare');
+  await page.fill('#city-input','manali');
+  await expect(page.locator('.city-results li').first()).toContainText('City sources');
+  await page.locator('.city-results li').first().locator('button').click();
+  await expect(page.locator('select').nth(1)).toHaveValue('manali');
+});

@@ -85,6 +85,7 @@ def _with_tier(city: dict) -> dict:
     if tier == TIER_ONE:
         destination = city.get("priced_destination") or priced_cities()[city["name"].lower()]
         record["evidence_note"] = f"Dated cost record for {destination.name}."
+        record["destination_id"] = destination.id
         record["starting_price"] = engine.starting_price(destination)
     elif tier == TIER_TWO:
         level = price_levels()["countries"][city["iso3"]]

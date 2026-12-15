@@ -127,3 +127,10 @@ export async function askTrip(text, signal) {
   if (!result || !['success','needs_more','unknown_destination','unknown_origin','cannot_price'].includes(result.status)) throw new Error('The reader returned an unexpected response.');
   return result;
 }
+
+/** The world catalogue: every row carries the evidence tier behind it. */
+export async function searchCities(query, signal) {
+  const result = await request(`/plan/cities?${new URLSearchParams({q: query, limit: '8'})}`, {signal});
+  if (!result || result.status !== 'success') throw new Error('The destination catalogue did not answer.');
+  return result;
+}
