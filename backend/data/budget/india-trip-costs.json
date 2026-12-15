@@ -36,7 +36,17 @@
             "publisher": "TravelTriangle",
             "url": "https://traveltriangle.com/himachal-tourism/manali/how-to-reach-from-bangalore",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Sleeper fare, Bengaluru to Chandigarh",
+              "text": "Rs 950 to 1,050"
+            },
+            {
+              "label": "Bus, Chandigarh to Manali",
+              "text": "Rs 700 to 1,500"
+            }
+          ]
         },
         {
           "id": "manali-flight-bus",
@@ -57,7 +67,13 @@
             "publisher": "TravelTriangle",
             "url": "https://traveltriangle.com/himachal-tourism/manali/how-to-reach-from-bangalore",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "One-way flight, Bengaluru to Bhuntar or Delhi",
+              "text": "Rs 9,000 to 18,000"
+            }
+          ]
         }
       ],
       "stays": [
@@ -74,7 +90,13 @@
             "publisher": "Travel On Call",
             "url": "https://traveloncall.in/manali-trip-cost-guide/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Budget hostel or guesthouse, per room per night",
+              "text": "Rs 500 to 1,200"
+            }
+          ]
         }
       ],
       "food_per_person_day": {
@@ -86,7 +108,13 @@
           "publisher": "Travel On Call",
           "url": "https://traveloncall.in/manali-trip-cost-guide/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "Budget food, per person per day",
+            "text": "Rs 300 to 500"
+          }
+        ]
       },
       "local_transport_per_person_day": {
         "low": 90000,
@@ -97,7 +125,13 @@
           "publisher": "Travel On Call",
           "url": "https://traveloncall.in/manali-trip-cost-guide/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "Local taxi, full day, whole group",
+            "text": "Rs 1,800 to 2,500"
+          }
+        ]
       },
       "sightseeing": [
         {
@@ -123,7 +157,13 @@
               "url": "https://www.wikidata.org/wiki/Q15223867",
               "label": "Hidimba Devi Temple, Dhungri Manali"
             }
-          }
+          },
+          "published": [
+            {
+              "label": "Hadimba Temple, Van Vihar and Mall Road",
+              "text": "free or very minimal entry fees"
+            }
+          ]
         },
         {
           "id": "manali-rohtang-permit",
@@ -148,7 +188,13 @@
               "url": "https://www.wikidata.org/wiki/Q633415",
               "label": "Rohtang Pass"
             }
-          }
+          },
+          "published": [
+            {
+              "label": "Rohtang Pass permit, per person",
+              "text": "Rs 550 to 700"
+            }
+          ]
         }
       ],
       "coords": {
@@ -186,7 +232,13 @@
             "publisher": "Explore Karnataka",
             "url": "https://explorekarnataka.in/mysuru-trip-cost/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Bengaluru to Mysuru return, four train seats",
+              "text": "Rs 400 to 1,300"
+            }
+          ]
         }
       ],
       "stays": [
@@ -203,7 +255,13 @@
             "publisher": "Explore Karnataka, citing the KSTDC tariff",
             "url": "https://explorekarnataka.in/mysuru-trip-cost/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "KSTDC Mayura Hoysala, non-AC double",
+              "text": "Rs 1,259 plus tax"
+            }
+          ]
         },
         {
           "id": "mysore-simple-room",
@@ -218,7 +276,13 @@
             "publisher": "Explore Karnataka",
             "url": "https://explorekarnataka.in/mysuru-trip-cost/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Simple room, one night",
+              "text": "Rs 1,300 to 2,500"
+            }
+          ]
         }
       ],
       "food_per_person_day": {
@@ -230,7 +294,13 @@
           "publisher": "Explore Karnataka",
           "url": "https://explorekarnataka.in/mysuru-trip-cost/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "Food, two days, two people",
+            "text": "Rs 1,800 to 2,600"
+          }
+        ]
       },
       "local_transport_per_person_day": {
         "low": 17500,
@@ -241,7 +311,13 @@
           "publisher": "Explore Karnataka",
           "url": "https://explorekarnataka.in/mysuru-trip-cost/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "Autos or KSTDC day tour, two people",
+            "text": "Rs 700 to 1,200"
+          }
+        ]
       },
       "sightseeing": [
         {
@@ -267,7 +343,13 @@
               "url": "https://www.wikidata.org/wiki/Q456575",
               "label": "Mysore Palace"
             }
-          }
+          },
+          "published": [
+            {
+              "label": "Mysuru Palace, Indian adult",
+              "text": "Rs 150 per head"
+            }
+          ]
         }
       ],
       "coords": {
@@ -306,7 +388,17 @@
             "publisher": "Trip Under, citing ConfirmTkt read on 5 November 2026",
             "url": "https://tripunder.com/routes/bangalore-to-hampi/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Sleeper, KSR Bengaluru to Hosapete",
+              "text": "Rs 260"
+            },
+            {
+              "label": "3A, KSR Bengaluru to Hosapete",
+              "text": "Rs 685"
+            }
+          ]
         }
       ],
       "stays": [
@@ -323,7 +415,13 @@
             "publisher": "Wanderlust Trail",
             "url": "https://wanderlusttrail.com/hampi-on-a-budget-cheap-accommodation-and-heritage-sightseeing/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Guesthouse or homestay, Hampi Bazaar, per night",
+              "text": "Rs 600 to 1,500"
+            }
+          ]
         }
       ],
       "food_per_person_day": {
@@ -335,7 +433,13 @@
           "publisher": "Trip Under",
           "url": "https://tripunder.com/routes/bangalore-to-hampi/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "A day in Hampi on a shoestring, covering bed, food, local transport and entry fees",
+            "text": "about Rs 900 a day"
+          }
+        ]
       },
       "local_transport_per_person_day": {
         "low": 10000,
@@ -346,7 +450,13 @@
           "publisher": "Trip Under, citing Wikivoyage for the bus fare",
           "url": "https://tripunder.com/routes/bangalore-to-hampi/",
           "retrieved_at": "2026-12-15"
-        }
+        },
+        "published": [
+          {
+            "label": "Local bus to Hampi Bazaar",
+            "text": "about Rs 17"
+          }
+        ]
       },
       "sightseeing": [
         {
@@ -372,7 +482,13 @@
               "url": "https://www.wikidata.org/wiki/Q97440907",
               "label": "Vitthala Temple, Hampi"
             }
-          }
+          },
+          "published": [
+            {
+              "label": "ASI ticket covering Vittala Temple, Lotus Mahal and Elephant Stables",
+              "text": "Rs 40 cash or Rs 35 online"
+            }
+          ]
         }
       ],
       "coords": {
@@ -410,7 +526,13 @@
             "publisher": "Distances Data",
             "url": "https://distancesdata.com/bangalore-to-coorg-distance/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Ordinary KSRTC fare, Bengaluru to Madikeri",
+              "text": "Rs 373"
+            }
+          ]
         }
       ],
       "stays": [
@@ -427,7 +549,13 @@
             "publisher": "Coorg Homestays",
             "url": "https://coorghomestays.com/listings/abbihomestay/",
             "retrieved_at": "2026-12-15"
-          }
+          },
+          "published": [
+            {
+              "label": "Homestay double, per night",
+              "text": "Rs 1,000"
+            }
+          ]
         }
       ],
       "food_per_person_day": null,

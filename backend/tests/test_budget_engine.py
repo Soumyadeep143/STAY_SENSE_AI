@@ -269,3 +269,23 @@ def test_dataset_records_all_declare_a_status_and_a_source():
             record = destination.get(key)
             if record is not None:
                 assert record["source"]["url"].startswith("https://"), name
+
+
+def test_every_line_shows_the_published_figure_verbatim_beside_the_modelled_range():
+    plan = plan_trip(request())["plan"]
+    for line in plan["lines"]:
+        assert line["published"], line["category"]
+        for item in line["published"]:
+            assert item["text"].strip(), line["category"]
+            assert item["source_url"].startswith("https://")
+            assert item["retrieved_at"]
+    transport = next(line for line in plan["lines"] if line["category"] == "transport")
+    assert [item["text"] for item in transport["published"]] == ["Rs 950 to 1,050", "Rs 700 to 1,500"]
+    assert transport["amount_low_paise"] == 660_000  # the modelled figure is separate from the published one
+
+
+def test_a_published_figure_is_never_rewritten_into_the_modelled_amount():
+    plan = plan_trip(request())["plan"]
+    for line in plan["lines"]:
+        for item in line["published"]:
+            assert "₹" not in item["text"], (line["category"], item["text"])

@@ -158,8 +158,15 @@ def _line(
     status: str,
     source: dict[str, Any],
     currency: str,
+    published: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     return {
+        # The figures exactly as the page publishes them, so any number on screen
+        # can be checked against the page it came from.
+        "published": [
+            {**item, "source_url": source.get("url", ""), "retrieved_at": source.get("retrieved_at", "")}
+            for item in (published or [])
+        ],
         "category": category,
         "label": label,
         "amount_low_paise": int(low),
@@ -201,6 +208,7 @@ def trip_lines(
             option["status"],
             option["source"],
             currency,
+            option.get("published"),
         )
     )
 
@@ -216,6 +224,7 @@ def trip_lines(
             stay["status"],
             stay["source"],
             currency,
+            stay.get("published"),
         )
     )
 
@@ -232,6 +241,7 @@ def trip_lines(
                 food["status"],
                 food["source"],
                 currency,
+                food.get("published"),
             )
         )
 
@@ -248,6 +258,7 @@ def trip_lines(
                 local["status"],
                 local["source"],
                 currency,
+                local.get("published"),
             )
         )
 
@@ -263,6 +274,7 @@ def trip_lines(
                 sight["status"],
                 sight["source"],
                 currency,
+                sight.get("published"),
             )
             entry["record_id"] = sight["id"]
             entry["image"] = imagery_provider.sightseeing_image(sight["id"])

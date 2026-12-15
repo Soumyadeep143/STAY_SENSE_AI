@@ -101,3 +101,11 @@ def test_plan_over_http_carries_images_with_credits():
     assert body["images"]
     assert all(image["file_page"].startswith("https://commons.wikimedia.org/") for image in body["images"])
     assert body["plan"]["map"]["stops"]
+
+
+def test_published_figures_survive_into_the_api_response():
+    body = client.post(PLAN, json=SCENARIO_A).json()
+    transport = next(line for line in body["plan"]["lines"] if line["category"] == "transport")
+    assert transport["published"][0]["text"] == "Rs 950 to 1,050"
+    assert transport["published"][0]["source_url"].startswith("https://")
+    assert all(line["published"] for line in body["plan"]["lines"])

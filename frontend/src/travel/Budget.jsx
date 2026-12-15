@@ -89,7 +89,9 @@ function CostLines({plan}) {
             <strong>{line.label}</strong><span className="cost-basis">{line.basis}</span>
             {line.image_note&&<span className="cost-basis line-note">{line.image_note}</span>}
           </td>
-          <td data-label="Amount" className="num">{span(line.amount_low_paise,line.amount_high_paise)}</td>
+          <td data-label="Amount" className="num">{span(line.amount_low_paise,line.amount_high_paise)}
+            {line.published?.length>0&&<span className="published" title={line.published.map(item=>`${item.label}: ${item.text}`).join(' · ')}>Published: {line.published.map(item=>item.text).join(' + ')}</span>}
+          </td>
           <td data-label="Status"><span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></td>
           <td data-label="Source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}<span className="sr-only"> (opens in a new tab)</span></a><span className="cost-basis source-date"> · read {line.source.retrieved_at}</span></td>
         </tr>)}
