@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "retrieved_at": "2026-12-15",
+  "licence_policy": "Only CC BY, CC BY-SA, CC0 or public-domain files on Wikimedia Commons. Every entry carries its author, licence name, licence URL and the Commons file page. Photographs are resized and centre-cropped; nothing is retouched.",
+  "images": {
+    "manali-hero": {
+      "file": "manali-hero",
+      "kind": "hero",
+      "subject": "Manali, Himachal Pradesh",
+      "caption": "Deodar forest in monsoon mist above Manali",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Timothy Gonsalves",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Grass_Deodar_Monsoon_Mist_Manali_Sep20_R16_04026.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "manali-hadimba": {
+      "file": "manali-hadimba",
+      "kind": "card",
+      "subject": "Hadimba Devi Temple, Manali",
+      "caption": "The cedar-wood Hadimba Devi temple",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Itsarti",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hadimba_Devi_Temple_Manali.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "manali-rohtang": {
+      "file": "manali-rohtang",
+      "kind": "card",
+      "subject": "Rohtang Pass road",
+      "caption": "A rainbow over the Rohtang pass road",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Yann Forget",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Rainbow_from_Rohtang_pass_road,_1.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mysuru-palace": {
+      "file": "mysuru-palace",
+      "kind": "hero",
+      "subject": "Mysuru Palace, Karnataka",
+      "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Rubina Vincy",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mysuru-palace-card": {
+      "file": "mysuru-palace-card",
+      "kind": "card",
+      "subject": "Mysuru Palace, Karnataka",
+      "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Rubina Vincy",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "hampi-hero": {
+      "file": "hampi-hero",
+      "kind": "hero",
+      "subject": "Hampi, Karnataka",
+      "caption": "The prayer hall at the Vittala Temple, Hampi",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Ingo Mehling",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Prayer_Hall.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "hampi-vittala": {
+      "file": "hampi-vittala",
+      "kind": "card",
+      "subject": "Vittala Temple, Hampi",
+      "caption": "The Vittala Temple entrance gopuram",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Ingo Mehling",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Entrance_Gopuram.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "coorg-hero": {
+      "file": "coorg-hero",
+      "kind": "hero",
+      "subject": "Coorg, Karnataka",
+      "caption": "Abbey Falls near Madikeri in Coorg",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Reshmamohamed",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Abbey_falls,_coorg.jpg",
+        "source": "Wikimedia Commons"
+      }
+    }
+  },
+  "by_destination": {
+    "manali": "manali-hero",
+    "mysore": "mysuru-palace",
+    "hampi": "hampi-hero",
+    "coorg": "coorg-hero"
+  },
+  "by_sightseeing": {
+    "manali-hadimba": "manali-hadimba",
+    "manali-rohtang-permit": "manali-rohtang",
+    "mysore-palace": "mysuru-palace-card",
+    "hampi-asi-ticket": "hampi-vittala"
+  },
+  "by_area": {
+    "manali": "manali-hadimba",
+    "mysore": "mysuru-palace-card",
+    "hampi": "hampi-vittala",
+    "coorg": "coorg-hero"
+  }
+}

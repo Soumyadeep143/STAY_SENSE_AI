@@ -20,6 +20,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from ..providers import imagery as imagery_provider
+from ..providers import provider_status
+
 ENGINE_VERSION = "1.0.0"
 DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "budget" / "india-trip-costs.json"
 CONTINGENCY_PERCENT = 10
@@ -251,19 +254,77 @@ def trip_lines(
     if paid_sightseeing:
         for sight in destination.raw.get("sightseeing", []):
             fee_low, fee_high = _span(sight, "fee_per_person")
-            lines.append(
-                _line(
-                    "sightseeing",
-                    sight["label"],
-                    fee_low * travellers,
-                    fee_high * travellers,
-                    f"{sight['basis']}. {travellers} travellers.",
-                    sight["status"],
-                    sight["source"],
-                    currency,
-                )
+            entry = _line(
+                "sightseeing",
+                sight["label"],
+                fee_low * travellers,
+                fee_high * travellers,
+                f"{sight['basis']}. {travellers} travellers.",
+                sight["status"],
+                sight["source"],
+                currency,
+            )
+            entry["record_id"] = sight["id"]
+            entry["image"] = imagery_provider.sightseeing_image(sight["id"])
+            lines.append(entry)
+    # Licensed photographs only. A stay card shows the area, never a property;
+    # a food card carries no photograph at all and says why.
+    for line in lines:
+        if line["category"] == "accommodation":
+            area = imagery_provider.area_image(destination.id)
+            if area:
+                line["image"] = area
+                line["image_label"] = "Area photograph, not the property"
+            line["image_note"] = (
+                "Room photography and live availability need an accommodation provider agreement."
+            )
+        if line["category"] == "food":
+            line["image"] = None
+            line["image_note"] = (
+                "No licensed dish photograph. Dish photography, menus and prices need a places provider key."
             )
     return lines
+
+
+def _map_stops(destination: Destination) -> dict[str, Any]:
+    """Real coordinates from Wikidata, and the categories that have none yet."""
+    stops = []
+    centre = destination.raw.get("coords")
+    if centre:
+        stops.append({
+            "id": f"area-{destination.id}",
+            "kind": "area",
+            "label": f"{destination.name} (area)",
+            "lat": centre["lat"],
+            "lon": centre["lon"],
+            "source": centre["source"],
+            "image": imagery_provider.destination_image(destination.id, role="area"),
+        })
+    for sight in destination.raw.get("sightseeing", []):
+        coords = sight.get("coords")
+        if not coords:
+            continue
+        stops.append({
+            "id": sight["id"],
+            "kind": "attraction",
+            "label": sight["label"],
+            "lat": coords["lat"],
+            "lon": coords["lon"],
+            "source": coords["source"],
+            "image": imagery_provider.sightseeing_image(sight["id"]),
+        })
+    return {
+        "center": {"lat": centre["lat"], "lon": centre["lon"]} if centre else None,
+        "stops": stops,
+        "categories": sorted({stop["kind"] for stop in stops}),
+        "attribution": "OpenStreetMap contributors",
+        "attribution_url": "https://www.openstreetmap.org/copyright",
+        "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "unavailable_categories": [
+            {"kind": "stay", "reason": "No accommodation provider agreement, so no property pins."},
+            {"kind": "food", "reason": "No places provider key, so no restaurant pins."},
+        ],
+    }
 
 
 def _totals(lines: list[dict[str, Any]]) -> dict[str, int]:
@@ -409,7 +470,10 @@ def _plan_for(
             "region": destination.region,
             "country": destination.country,
             "distance_from_origin_km": destination.distance_km,
+            "coords": destination.raw.get("coords"),
+            "image": imagery_provider.destination_image(destination.id),
         },
+        "map": _map_stops(destination),
         "travellers": travellers,
         "days": days,
         "nights": nights,
@@ -518,6 +582,7 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
             "nights": nights,
         },
         "sources": cost_sources(),
+        "providers": provider_status(),
         "data_notes": [
             "No live fare, seat or room availability is used. Every figure is a dated public listing or a published tariff, marked with its status.",
             "Contingency is 10 per cent of the subtotal and is included in both the floor and the expected total.",
@@ -555,6 +620,7 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
                     "status": line["status"],
                 }
         result["sources"] = sorted(used.values(), key=lambda item: item["url"])
+        result["images"], result["licences"] = _image_provenance(plan)
         result["adjustments"] = _adjustments(plan, budget_total)
         result["alternatives"] = _alternatives(found, clean, budget_total, exclude=destination.id)
         return result
@@ -564,6 +630,20 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
     result["alternatives"] = _alternatives(found, clean, budget_total, exclude=None)
     result["message"] = "No destination was named, so this is the list of destinations ranked for the budget given."
     return result
+
+
+def _image_provenance(plan: dict[str, Any]) -> tuple[list[dict], list[dict]]:
+    """Every image the response carries, with the credit that must be shown with it."""
+    seen: dict[str, dict] = {}
+    candidates = [plan["destination"].get("image")]
+    candidates += [line.get("image") for line in plan["lines"]]
+    candidates += [stop.get("image") for stop in plan.get("map", {}).get("stops", [])]
+    for image in candidates:
+        if image and image.get("credit"):
+            seen[image["key"]] = {"key": image["key"], "role": image["role"],
+                                  "subject": image["subject"], **image["credit"]}
+    images = sorted(seen.values(), key=lambda item: item["key"])
+    return images, images
 
 
 def _alternatives(
@@ -595,6 +675,8 @@ def _alternatives(
                 "max_nights_that_fit": fits_nights,
                 "cheapest_transport": plan["transport"]["cheapest_option_id"],
                 "travel_hours": plan["duration"]["cheapest_round_trip_hours"],
+                "coords": destination.raw.get("coords"),
+                "image": imagery_provider.destination_image(destination.id, role="card"),
             }
         )
     order = {"within_budget": 0, "tight": 1, "over_budget": 2, "not_feasible": 3}

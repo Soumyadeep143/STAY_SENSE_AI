@@ -1,11 +1,38 @@
-import {useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {CatalogRateLimit,planBudget,planDestinations} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
+const BudgetMap=lazy(()=>import('./BudgetMap'));
 
 const money = paise => `₹${new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(paise/100)}`;
 const span = (low,high) => low===high ? money(low) : `${money(low)} – ${money(high)}`;
 const STATUS = {official_published:'Published tariff',third_party_listed:'Dated listing',indicative:'Estimate'};
+
+/** A licensed photograph, lazy-loaded, with a fallback that never fakes one. */
+function Picture({image,className,sizes='(max-width:659px) 92vw, 460px'}) {
+  const [failed,setFailed]=useState(false);
+  if(!image)return null;
+  if(failed)return <div className={`picture-fallback ${className||''}`} role="img" aria-label={`${image.subject}. The photograph could not load.`}><span>Photograph could not load</span></div>;
+  return <img className={className} src={image.src} srcSet={image.srcset} sizes={sizes} width={image.width} height={image.height}
+    alt={image.caption||image.subject} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>;
+}
+
+/** The credit line that must travel with every photograph. */
+function Credit({image}) {
+  if(!image?.credit)return null;
+  const c=image.credit;
+  return <p className="credit"><a href={c.file_page} target="_blank" rel="noreferrer">{c.author}</a> · <a href={c.licence_url} target="_blank" rel="noreferrer">{c.licence}</a> · {c.source}</p>;
+}
+
+const MODE_ICON = {
+  train:<><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 16l-2 4m8-4 2 4"/></>,
+  bus:<><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 10h16M8 16v3m8-3v3"/></>,
+  flight:<path d="M3 13h18M8 13 5 6h3l4 7m4 0 3-7h3l-4 7M3 17h18"/>,
+};
+function ModeIcon({mode}) {
+  const parts=String(mode).split('+');
+  return <span className="mode-icon" aria-hidden="true">{parts.map((part,index)=><svg key={part+index} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{MODE_ICON[part]||MODE_ICON.bus}</svg>)}</span>;
+}
 const STATE_TONE = {within_budget:'good',tight:'warn',over_budget:'warn',not_feasible:'bad',not_estimated:'plain'};
 
 function Verdict({plan,budgetTotal}) {
@@ -19,6 +46,10 @@ function Verdict({plan,budgetTotal}) {
     not_feasible:`${name} is not feasible on this budget. The cheapest documented plan for ${travellers} ${travellers===1?'traveller':'travellers'} over ${days} days is ${money(floor)}, which is ${money(deficit)} more than your ${money(budgetTotal)}.`,
   };
   return <section className="verdict" data-state={state} aria-live="polite">
+    {plan.destination.image&&<figure className="verdict-photo">
+      <Picture image={plan.destination.image} className="verdict-image" sizes="(max-width:659px) 92vw, 620px"/>
+      <figcaption>{plan.destination.image.subject} · destination photograph<Credit image={plan.destination.image}/></figcaption>
+    </figure>}
     <p className="eyebrow"><i/> {plan.destination.name.toUpperCase()} · {days} DAYS · {travellers} {travellers===1?'TRAVELLER':'TRAVELLERS'}</p>
     <h2>{plan.feasibility.label}</h2>
     <p>{sentences[state]}</p>
@@ -48,7 +79,12 @@ function CostLines({plan}) {
       <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
       <tbody>
         {plan.lines.map(line=><tr key={`${line.category}-${line.label}`}>
-          <td data-label="Item"><strong>{line.label}</strong><span className="cost-basis">{line.basis}</span></td>
+          <td data-label="Item">
+            {line.image?<figure className="line-photo"><Picture image={line.image} className="line-image" sizes="120px"/><figcaption>{line.image_label||line.image.subject}<Credit image={line.image}/></figcaption></figure>
+              :line.category==='food'?<div className="plate" role="img" aria-label="No licensed dish photograph available"><span>No dish photograph</span></div>:null}
+            <strong>{line.label}</strong><span className="cost-basis">{line.basis}</span>
+            {line.image_note&&<span className="cost-basis line-note">{line.image_note}</span>}
+          </td>
           <td data-label="Amount" className="num">{span(line.amount_low_paise,line.amount_high_paise)}</td>
           <td data-label="Status"><span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></td>
           <td data-label="Source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}<span className="sr-only"> (opens in a new tab)</span></a><span className="cost-basis source-date"> · read {line.source.retrieved_at}</span></td>
@@ -65,7 +101,7 @@ function Transport({plan}) {
     <p className="help-copy">Every fare below is a dated public listing, not a live fare or a seat check. {plan.transport.any_option_fits_window?'At least one option fits your trip length.':'None of these options fits your trip length.'}</p>
     <ul className="transport-list">
       {plan.transport.options.map(option=><li key={option.id} data-cheapest={option.id===plan.transport.cheapest_option_id}>
-        <div className="transport-head"><strong>{option.label}</strong>{option.id===plan.transport.cheapest_option_id&&<span className="status-chip" data-status="indicative">Cheapest</span>}</div>
+        <div className="transport-head"><span className="transport-title"><ModeIcon mode={option.mode}/><strong>{option.label}</strong></span>{option.id===plan.transport.cheapest_option_id&&<span className="status-chip" data-status="indicative">Cheapest</span>}</div>
         <dl>
           <div><dt>Per person, one way</dt><dd>{span(option.per_person_one_way_low_paise,option.per_person_one_way_high_paise)}</dd></div>
           <div><dt>Return for {plan.travellers}</dt><dd>{span(option.return_total_low_paise,option.return_total_high_paise)}</dd></div>
@@ -76,6 +112,29 @@ function Transport({plan}) {
         <p className="cost-basis">{option.basis}</p>
       </li>)}
     </ul>
+  </section>;
+}
+
+function TripMap({plan}) {
+  if(!plan.map?.stops?.length)return null;
+  return <section className="budget-block" aria-labelledby="map-heading">
+    <h3 id="map-heading">Where the stops are</h3>
+    <p className="help-copy">Coordinates from Wikidata, tiles from OpenStreetMap. Pins exist only for places whose coordinates are recorded.</p>
+    <Suspense fallback={<p className="help-copy" role="status">Loading the map…</p>}><BudgetMap mapData={plan.map}/></Suspense>
+  </section>;
+}
+
+function Providers({providers}) {
+  if(!providers)return null;
+  const rows=[['places',providers.places],['stays',providers.stays]];
+  return <section className="budget-block" aria-labelledby="providers-heading">
+    <h3 id="providers-heading">What needs a provider</h3>
+    <ul className="provider-list">{rows.map(([key,provider])=><li key={key} data-status={provider.status}>
+      <strong>{key==='places'?'Place photos, hours and ratings':'Property photos, rates and availability'}</strong>
+      <span className="status-chip" data-status={provider.status==='configured'?'official_published':'indicative'}>{provider.status==='configured'?'Configured':'Not connected'}</span>
+      <p>{provider.message}</p>
+      <p className="cost-basis">Would return: {provider.would_return.join(', ')} · needs {provider.requires}</p>
+    </li>)}</ul>
   </section>;
 }
 
@@ -93,6 +152,7 @@ function Alternatives({rows,budgetTotal}) {
     <h3 id="alt-heading">Destinations priced for the same budget</h3>
     <p className="help-copy">Same travellers, same number of days, same {money(budgetTotal)}. Ranked by the cheapest documented plan.</p>
     <ul className="alt-list">{rows.map(row=><li key={row.id} data-state={row.state}>
+      {row.image&&<figure className="alt-photo"><Picture image={row.image} className="alt-image" sizes="200px"/><figcaption><Credit image={row.image}/></figcaption></figure>}
       <div><strong>{row.name}</strong><span className="alt-region">{row.region}</span></div>
       <div className="alt-figures"><span>{money(row.floor_paise)} to {money(row.expected_paise)}</span><span className="status-chip" data-status={row.state==='within_budget'?'official_published':'indicative'}>{row.label}</span></div>
       <p className="cost-basis">{row.max_nights_that_fit?`Inside ${money(budgetTotal)} at up to ${row.max_nights_that_fit} night${row.max_nights_that_fit===1?'':'s'} (${row.max_nights_that_fit+1} days).`:`Not affordable at this budget even for one night (${money(row.shortfall_paise)} short).`}</p>
@@ -191,9 +251,11 @@ export default function Budget() {
           <Verdict plan={plan} budgetTotal={budgetTotal}/>
           <DurationWarning plan={plan}/>
           <CostLines plan={plan}/>
+          <TripMap plan={plan}/>
           <Transport plan={plan}/>
           <Adjustments adjustments={result.data.adjustments}/>
           <Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/>
+          <Providers providers={result.data.providers}/>
           <section className="budget-block" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Where these numbers come from</h3>
             <ul className="source-list">{result.data.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.publisher}</a><span className="cost-basis"> read {source.retrieved_at} · <span className="status-chip" data-status={source.status}>{STATUS[source.status]}</span></span></li>)}</ul>

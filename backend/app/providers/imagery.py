@@ -1,0 +1,77 @@
+"""Licensed imagery from Wikimedia Commons.
+
+Every image here was downloaded from Commons under CC BY, CC BY-SA, CC0 or a
+public-domain mark, resized and centre-cropped, and stored with its author,
+licence name, licence URL and the Commons file page. The product renders an image
+only when all four fields are present.
+"""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "budget" / "imagery.json"
+ALLOWED_LICENCES = ("cc by", "cc by-sa", "cc0", "public domain")
+REQUIRED_CREDIT = ("author", "licence", "licence_url", "file_page", "source")
+
+
+@lru_cache(maxsize=1)
+def load_imagery() -> dict:
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    for key, image_record in data["images"].items():
+        credit = image_record.get("credit", {})
+        missing = [field for field in REQUIRED_CREDIT if not credit.get(field)]
+        if missing:
+            raise ValueError(f"image {key} is missing credit fields: {', '.join(missing)}")
+        if not any(credit["licence"].lower().startswith(allowed) for allowed in ALLOWED_LICENCES):
+            raise ValueError(f"image {key} carries a licence outside the allowed set: {credit['licence']}")
+    return data
+
+
+def image(key: str | None, *, role: str = "illustration") -> dict | None:
+    """A renderable image record, or None. Never returns an image without credit."""
+    if not key:
+        return None
+    data = load_imagery()
+    record = data["images"].get(key)
+    if not record:
+        return None
+    widths = record["widths"]
+    widest = max(widths)
+    return {
+        "key": key,
+        "role": role,
+        "kind": record["kind"],
+        "subject": record["subject"],
+        "caption": record["caption"],
+        "width": widest,
+        "height": round(widest / record["aspect"]),
+        "src": f"/places/{key}-{widest}.webp",
+        "srcset": ", ".join(f"/places/{key}-{width}.webp {width}w" for width in sorted(widths)),
+        "credit": dict(record["credit"]),
+    }
+
+
+def destination_image(destination_id: str, *, role: str = "destination") -> dict | None:
+    return image(load_imagery()["by_destination"].get(destination_id), role=role)
+
+
+def area_image(destination_id: str) -> dict | None:
+    """A licensed photograph of the area, used where a property photo would go."""
+    data = load_imagery()
+    key = data.get("by_area", {}).get(destination_id) or data["by_destination"].get(destination_id)
+    return image(key, role="area")
+
+
+def sightseeing_image(sightseeing_id: str) -> dict | None:
+    return image(load_imagery()["by_sightseeing"].get(sightseeing_id), role="attraction")
+
+
+def all_credits() -> list[dict]:
+    """The licence list the page and the API both publish."""
+    rows = []
+    for key, record in load_imagery()["images"].items():
+        rows.append({"key": key, "subject": record["subject"], **record["credit"]})
+    return sorted(rows, key=lambda row: row["key"])

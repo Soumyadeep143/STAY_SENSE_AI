@@ -100,6 +100,54 @@ travel           cheapest 114 h return against a 48 h window
 alternatives     Hampi Rs 5,511 (fits at 1 night), Mysuru Rs 7,755 (fits at 1 night)
 ```
 
+
+## Photographs, the map and the provider adapters
+
+**Photographs.** Eight images, all from Wikimedia Commons under CC BY, CC BY-SA or
+CC0, downloaded, resized to 480 and 960 wide, centre-cropped and stored in
+`frontend/public/places/`. `backend/data/budget/imagery.json` holds the author, the
+licence name, the licence URL and the Commons file page for each one, and the
+loader refuses an entry missing any of them. The page shows a credit line under
+every photograph, and the API repeats the same credit in `images` and `licences`.
+
+| Key | Subject | Author | Licence |
+| --- | --- | --- | --- |
+| manali-hero | Deodar forest above Manali | Timothy Gonsalves | CC BY-SA 4.0 |
+| manali-hadimba | Hadimba Devi Temple | Itsarti | CC BY-SA 4.0 |
+| manali-rohtang | Rohtang pass road | Yann Forget | CC BY-SA 3.0 |
+| mysuru-palace | Mysuru Palace | Rubina Vincy | CC BY-SA 4.0 |
+| mysuru-palace-card | Mysuru Palace | Rubina Vincy | CC BY-SA 4.0 |
+| hampi-hero | Vittala Temple prayer hall | Ingo Mehling | CC BY-SA 4.0 |
+| hampi-vittala | Vittala Temple gopuram | Ingo Mehling | CC BY-SA 4.0 |
+| coorg-hero | Abbey Falls, Coorg | Reshmamohamed | CC0 |
+
+A stay card shows the area photograph with the label "Area photograph, not the
+property" and a line saying room photography needs a provider agreement. A food
+line carries no photograph at all: it shows a designed plate that says "No dish
+photograph" and names the missing provider key. Transport shows mode icons, never a
+photograph of a specific operator's coach or train.
+
+**The map.** Leaflet with OpenStreetMap tiles and their attribution. Coordinates
+come from Wikidata and every pin names its Q-id in the page and in the API.
+Categories with real coordinates (area, attraction) get filter checkboxes;
+categories without them (stay, food) are named as unavailable rather than filled
+with invented pins. Tile failure shows a message and keeps the coordinate list
+usable.
+
+**Provider adapters, switched off.** `backend/app/providers/places.py` reads
+`GOOGLE_PLACES_API_KEY` and, when it is absent, reports `provider_not_configured`
+with the fields it would return (photo references, opening hours, rating and
+review count). With a key it calls the Places API (New) text search and tags every
+result with the provider as its source; that network path has not been exercised
+against a live key, because there is no key for this deployment.
+`backend/app/providers/stays.py` reports `no_provider_partnership` until an
+approved accommodation agreement exists. Both statuses are published at
+`GET /api/v1/travel/plan/providers` and inside every plan response.
+
+The rendering rule is enforced twice: the imagery loader will not produce an image
+record without a complete credit, and the page renders a provider-supplied image
+only from an adapter that has a key.
+
 ## Request and response
 
 ```json

@@ -26,6 +26,8 @@ from app.api.v1.gemini_endpoints import (
     get_cities,
 )
 from app.budget import BudgetError, cost_sources, plan_trip
+from app.providers import imagery as licensed_imagery
+from app.providers import provider_status
 from app.budget.engine import destinations as budget_destinations
 from app.services.dynamic_data_loader import get_data_loader
 
@@ -181,6 +183,19 @@ async def budget_destinations_list():
 async def budget_sources():
     sources = cost_sources()
     return {'status': 'success', 'count': len(sources), 'sources': sources}
+
+
+@catalog.get('/api/v1/travel/plan/providers')
+async def budget_providers():
+    # Each adapter says whether it is switched on and what it would return. No
+    # key, no data: the page shows the reason instead of a photo or a rating.
+    return {'status': 'success', 'providers': provider_status()}
+
+
+@catalog.get('/api/v1/travel/plan/imagery')
+async def budget_imagery():
+    credits = licensed_imagery.all_credits()
+    return {'status': 'success', 'count': len(credits), 'policy': licensed_imagery.load_imagery()['licence_policy'], 'images': credits}
 
 
 @catalog.post('/api/v1/travel/plan/budget')

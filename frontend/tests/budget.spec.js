@@ -61,3 +61,47 @@ test('a destination with missing data refuses to price it',async({page})=>{
   await expect(page.getByRole('heading',{name:'Not enough data to price this'})).toBeVisible();
   await expect(page.locator('.budget-results')).toContainText('no food');
 });
+
+test('photographs load, every one is credited, and the map plots real pins',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await runScenario(page);
+  await expect(page.getByRole('heading',{name:'Not feasible'})).toBeVisible();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await page.waitForTimeout(600);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const images=page.locator('.budget-planner img[src^="/places/"]');
+  const count=await images.count();
+  expect(count).toBeGreaterThanOrEqual(3);
+  const unloaded=await images.evaluateAll(nodes=>nodes.filter(node=>!node.complete||node.naturalWidth===0).map(node=>node.getAttribute('src')));
+  expect(unloaded).toEqual([]);
+  expect(await page.locator('.budget-planner .credit').count()).toBeGreaterThanOrEqual(count);
+  await expect(page.locator('.line-photo img').first()).toBeVisible();
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+  await expect(page.locator('.map-stops li')).toHaveCount(3);
+  await expect(page.getByText('OpenStreetMap contributors').first()).toBeVisible();
+  const pinsBefore=await page.locator('.leaflet-interactive').count();
+  expect(pinsBefore).toBe(3);
+  await page.getByRole('checkbox',{name:/Attraction/}).uncheck();
+  await page.waitForTimeout(300);
+  expect(await page.locator('.leaflet-interactive').count()).toBe(1);
+});
+
+test('a failed photograph falls back without breaking the page',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.route('**/places/*.webp',route=>route.abort());
+  await page.goto('/#budget');
+  await page.getByRole('button',{name:'Check this trip'}).click();
+  await expect(page.getByRole('heading',{name:'Not feasible'})).toBeVisible();
+  await expect(page.locator('.picture-fallback').first()).toBeVisible();
+  await expect(page.locator('.verdict')).toContainText('₹17,490');
+});
+
+test('provider-backed photography is declared unavailable, not faked',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await runScenario(page);
+  const providers=page.locator('.provider-list');
+  await providers.scrollIntoViewIfNeeded();
+  await expect(providers).toContainText('No Google Places key is configured');
+  await expect(providers).toContainText('No accommodation provider agreement');
+  await expect(page.locator('.plate').first()).toBeVisible();
+});

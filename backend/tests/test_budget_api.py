@@ -80,3 +80,24 @@ def test_engine_refusals_come_back_as_a_plain_reason():
 def test_planner_routes_do_not_open_the_agent_surface():
     for path in ("/api/v1/travel/plan/analyze", "/api/v1/travel/plan/stats", "/api/v1/travel/plan/agents"):
         assert client.get(path).status_code == 404
+
+
+def test_provider_routes_state_what_is_missing():
+    body = client.get("/api/v1/travel/plan/providers").json()
+    assert body["providers"]["places"]["status"] == "unavailable"
+    assert body["providers"]["places"]["requires"] == "GOOGLE_PLACES_API_KEY"
+    assert body["providers"]["stays"]["code"] == "no_provider_partnership"
+
+
+def test_imagery_route_publishes_the_licence_list():
+    body = client.get("/api/v1/travel/plan/imagery").json()
+    assert body["count"] == 8
+    for image in body["images"]:
+        assert image["author"] and image["licence"] and image["file_page"]
+
+
+def test_plan_over_http_carries_images_with_credits():
+    body = client.post(PLAN, json=SCENARIO_A).json()
+    assert body["images"]
+    assert all(image["file_page"].startswith("https://commons.wikimedia.org/") for image in body["images"])
+    assert body["plan"]["map"]["stops"]
