@@ -279,9 +279,11 @@ export default function Budget() {
         {result.status==='error' && <div className="empty-box" role="alert"><h3>The budget engine did not answer</h3><p>{result.message}</p><Retry primary at={result.retryAt} onRetry={()=>setAttempt(attempt+1)} label="Try again"/></div>}
         {result.status==='done' && result.data?.status==='incomplete_data' && <div className="empty-box"><h3>Not enough data to price this</h3><p>{result.data.message}</p><Alternatives rows={result.data.alternatives} budgetTotal={budgetTotal}/></div>}
         {result.status==='done' && plan && <>
-          <div className="budget-pin" role="status">
-            <span>{plan.feasibility.label} · {plan.destination.name}</span>
-            <b>{span(plan.totals.floor_paise,plan.totals.expected_paise)} <span className="pin-vs">against {money(budgetTotal)}</span></b>
+          <div className="budget-pin-wrap">
+            <div className="budget-pin" role="status">
+              <span>{plan.feasibility.label} · {plan.destination.name}</span>
+              <b>{span(plan.totals.floor_paise,plan.totals.expected_paise)} <span className="pin-vs">against {money(budgetTotal)}</span></b>
+            </div>
           </div>
           <Verdict plan={plan} budgetTotal={budgetTotal}/>
           <DurationWarning plan={plan}/>
