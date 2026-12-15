@@ -109,3 +109,41 @@ def test_published_figures_survive_into_the_api_response():
     assert transport["published"][0]["text"] == "Rs 950 to 1,050"
     assert transport["published"][0]["source_url"].startswith("https://")
     assert all(line["published"] for line in body["plan"]["lines"])
+
+
+ASK = "/api/v1/travel/plan/ask"
+
+
+def test_ask_route_answers_with_the_engine_plan_and_its_reading():
+    response = client.post(ASK, json={"text": "I am travelling from Bangalore to Manali for 3 days with 2 people, budget 5000 rupees"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    assert body["understood"]["destination"] == "Manali"
+    assert body["understood"]["travellers"] == 2
+    assert body["plan"]["plan"]["feasibility"]["state"] == "not_feasible"
+    assert body["plan"]["plan"]["totals"]["floor_paise"] == 1749000
+    assert {item["field"] for item in body["reading"]} >= {"destination", "budget", "travellers", "days"}
+
+
+def test_ask_route_asks_for_one_missing_detail_instead_of_planning():
+    response = client.post(ASK, json={"text": "Manali for 3 days with 2 people"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "needs_more"
+    assert body["question"]["field"] == "budget"
+    assert "plan" not in body
+
+
+def test_ask_route_names_a_destination_it_cannot_price():
+    response = client.post(ASK, json={"text": "I want to go to Goa for 4 days with 20000 rupees for two people"})
+    body = response.json()
+    assert body["status"] == "unknown_destination"
+    assert "Goa" in body["note"]
+    assert len(body["alternatives"]) == 4
+    assert "plan" not in body
+
+
+def test_ask_route_rejects_an_empty_request():
+    assert client.post(ASK, json={"text": ""}).status_code == 422
+    assert client.post(ASK, json={"text": "x"}).status_code == 422

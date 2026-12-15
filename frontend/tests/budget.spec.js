@@ -152,3 +152,37 @@ test('the footer states where the numbers come from and lists the sources it rea
   await expect.poll(()=>footer.locator('details ul li').count()).toBeGreaterThan(0);
   await expect(footer.locator('details ul li').first()).toContainText('read 20');
 });
+
+test('a trip typed in plain words is read back, then priced by the same engine',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  await page.fill('#ask-input','I am travelling from Bangalore to Manali with a friend. My budget is ₹5,000 for 3 days.');
+  await page.getByRole('button',{name:'Plan it'}).click();
+  const answer=page.locator('.ask-answer');
+  await expect(answer).toContainText('Bangalore');
+  await expect(answer).toContainText('₹5,000');
+  await expect(answer).toContainText('with a friend');
+  await expect(page.locator('.verdict h2')).toContainText('Not feasible');
+  await expect(page.getByRole('tab',{name:'Overview'})).toBeVisible();
+});
+
+test('a place the dataset cannot price is named with what is missing, not invented',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/#budget');
+  await page.fill('#ask-input','I want to go from Bangalore to Goa with three friends. We have ₹15,000 total for 4 days.');
+  await page.getByRole('button',{name:'Plan it'}).click();
+  const answer=page.locator('.ask-answer');
+  await expect(answer).toContainText('Goa has no cost record');
+  await expect(answer).toContainText('with three friends');
+  await expect(answer).toContainText('Hampi');
+  await expect(page.locator('.verdict')).toHaveCount(0);
+});
+
+test('a missing essential is asked for once instead of guessed',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/#budget');
+  await page.fill('#ask-input','Manali for 3 days with 2 people');
+  await page.getByRole('button',{name:'Plan it'}).click();
+  await expect(page.locator('.ask-question')).toContainText('total budget in rupees');
+  await expect(page.locator('.verdict')).toHaveCount(0);
+});

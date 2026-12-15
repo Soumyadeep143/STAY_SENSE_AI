@@ -120,3 +120,10 @@ export async function planBudget(payload, signal) {
   if (!result || !['ok','incomplete_data'].includes(result.status)) throw new Error('The budget engine returned an unexpected response.');
   return result;
 }
+
+/** Read a trip written in plain words. The engine prices it; this only parses. */
+export async function askTrip(text, signal) {
+  const result = await request('/plan/ask', {signal, body: {text}});
+  if (!result || !['success','needs_more','unknown_destination','unknown_origin','cannot_price'].includes(result.status)) throw new Error('The reader returned an unexpected response.');
+  return result;
+}

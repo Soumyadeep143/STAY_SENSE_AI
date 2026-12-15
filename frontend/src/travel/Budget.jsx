@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,planBudget,planDestinations} from './client';
+import {CatalogRateLimit,askTrip,planBudget,planDestinations} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
@@ -191,11 +191,62 @@ function Alternatives({rows,budgetTotal}) {
   </section>;
 }
 
+const FIELD_LABEL = {origin:'from',destination:'to',budget:'budget',travellers:'travellers',days:'days'};
+
+/** What the reader took from the traveller's words, phrase by phrase. */
+function Reading({items}) {
+  if(!items?.length)return null;
+  return <ul className="ask-reading">
+    {items.map(item=><li key={item.field}>
+      <span className="ask-field">{FIELD_LABEL[item.field]||item.field}</span>
+      <strong>{item.field==='budget'?money(item.value*100):item.value}</strong>
+      <span className="ask-phrase">from “{item.phrase}”{item.basis==='nights'?' (nights read as days)':''}</span>
+    </li>)}
+  </ul>;
+}
+
+/**
+ * The conversational entry: a trip written in plain words. The reading is shown
+ * back so the traveller can see what was taken from their sentence, and every
+ * amount still comes from the engine.
+ */
+function AskBox({value,onChange,onSubmit,state,onUseExample}) {
+  const busy=state.status==='loading';
+  const data=state.data;
+  return <section className="ask-box" aria-labelledby="ask-heading">
+    <h2 id="ask-heading">Or describe the trip in your own words</h2>
+    <form className="ask-form" onSubmit={onSubmit}>
+      <label htmlFor="ask-input" className="visually-hidden">Describe your trip</label>
+      <textarea id="ask-input" rows={2} value={value} placeholder="I am travelling from Bangalore to Manali with a friend. My budget is ₹5,000 for 3 days."
+        onChange={onChange} disabled={busy}/>
+      <button className="button primary" type="submit" disabled={busy||value.trim().length<2}>{busy?'Reading…':'Plan it'}</button>
+    </form>
+    <p className="ask-note">Read by fixed rules, not a language model, so it never invents a city, a number or a fare. Anything it cannot read is asked for once, below.</p>
+    {state.status==='error'&&<p className="ask-error" role="alert">{state.message} <button type="button" className="button subtle" onClick={onSubmit}>Try again</button></p>}
+    {data&&<div className="ask-answer" data-status={data.status}>
+      <p className="ask-answer-head">{data.status==='success'?'Read, and priced by the engine:':'Read from your sentence:'}</p>
+      <Reading items={data.reading}/>
+      {data.status==='needs_more'&&<p className="ask-question"><Icon name="info" size={17}/> {data.question.text}</p>}
+      {data.status!=='success'&&data.note&&<p className="ask-question"><Icon name="info" size={17}/> {data.note}</p>}
+      {data.status==='unknown_destination'&&<ul className="ask-alternatives">
+        {data.alternatives.map(item=><li key={item.name}>
+          <strong>{item.name}</strong>
+          {item.starting_price?.priced
+            ?<span> from {money(item.starting_price.floor_paise)} for 2 travellers, 3 days</span>
+            :<span> not priced: {item.missing_data.length?`${item.missing_data.join(', ')} missing`:'no full cost record'}</span>}
+        </li>)}
+      </ul>}
+    </div>}
+    <p className="ask-examples">Try: <button type="button" className="ask-chip" onClick={()=>onUseExample('I am travelling from Bangalore to Manali with a friend. My budget is ₹5,000 for 3 days.')}>the Manali trip</button> or <button type="button" className="ask-chip" onClick={()=>onUseExample('I want to go from Bangalore to Goa with three friends. We have ₹15,000 total for 4 days.')}>the Goa sentence</button></p>
+  </section>;
+}
+
 export default function Budget() {
   const [form,setForm]=useState({origin:'bengaluru',destination:'manali',amount:'5000',scope:'total',travellers:'2',days:'3'});
   const [places,setPlaces]=useState([]);
   const [result,setResult]=useState(/** @type {{status:string,data?:any,message?:string,retryAt?:number}} */ ({status:'idle'}));
   const [attempt,setAttempt]=useState(0);
+  const [ask,setAsk]=useState(/** @type {{text:string,status:string,data?:any,message?:string}} */ ({text:'',status:'idle'}));
   const heading=useRef(null);
 
   useEffect(()=>{
@@ -223,6 +274,31 @@ export default function Budget() {
   }
   const field=(key,event)=>setForm(previous=>({...previous,[key]:event.target.value}));
 
+  /** The traveller's sentence: read it, fill the form from it, then price it. */
+  async function submitAsk(event) {
+    event?.preventDefault?.();
+    const text=ask.text.trim();
+    if(text.length<2)return;
+    setAsk(previous=>({...previous,status:'loading'}));
+    try {
+      const data=await askTrip(text);
+      const understood=data.understood||{};
+      setForm(previous=>({...previous,
+        amount:understood.budget?String(understood.budget):previous.amount,
+        travellers:understood.travellers?String(understood.travellers):previous.travellers,
+        days:understood.days?String(understood.days):previous.days,
+        destination:data.request?.destination||previous.destination,
+      }));
+      setAsk({text,status:'done',data});
+      if(data.status==='success'){
+        setResult({status:'done',data:data.plan});
+        requestAnimationFrame(()=>heading.current?.focus());
+      }
+    } catch (error) {
+      setAsk(previous=>({...previous,status:'error',message:error.message}));
+    }
+  }
+
   /** Open a worked example: fill the form the visitor sees, then run it. */
   function runExample(preset) {
     const next={...form,...preset};
@@ -246,6 +322,9 @@ export default function Budget() {
       <h1 id="budget-heading" tabIndex={-1}>Can you actually afford this trip?</h1>
       <p>Give a budget and a destination. The engine adds up transport, stay, food, local travel and entry fees from dated public sources, says whether the trip fits, and shows the gap when it does not.</p>
     </header>
+
+    <AskBox value={ask.text} onChange={event=>setAsk({text:event.target.value,status:'idle'})} onSubmit={submitAsk}
+      state={ask} onUseExample={text=>setAsk({text,status:'idle'})}/>
 
     <div className="budget-grid">
       <form className="budget-form" onSubmit={submit}>

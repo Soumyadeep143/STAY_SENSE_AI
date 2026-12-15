@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({channel:'chrome', args:['--no-sandbox']});
+const p = await b.newPage({viewport:{width:1440,height:1000}});
+const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://127.0.0.1:4180/#budget', {waitUntil:'networkidle'});
+await p.fill('#ask-input','I am travelling from Bangalore to Manali with a friend. My budget is ₹5,000 for 3 days.');
+await p.click('.ask-form button[type=submit]');
+await p.waitForTimeout(2500);
+console.log('errs', errs.join(';')||'none');
+console.log('answer', (await p.locator('.ask-answer').innerText()).slice(0,300).replace(/\n/g,' | '));
+console.log('verdict', await p.locator('.verdict h2').first().innerText().catch(()=>'NO VERDICT'));
+await p.screenshot({path:'/home/sandbox/shots/ask-1440.png', fullPage:false});
+await p.fill('#ask-input','I want to go from Bangalore to Goa with three friends. We have ₹15,000 total for 4 days.');
+await p.click('.ask-form button[type=submit]');
+await p.waitForTimeout(2000);
+console.log('goa', (await p.locator('.ask-answer').innerText()).slice(0,400).replace(/\n/g,' | '));
+await p.screenshot({path:'/home/sandbox/shots/ask-goa-1440.png'});
+await b.close();

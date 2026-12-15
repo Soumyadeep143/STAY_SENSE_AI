@@ -146,6 +146,11 @@ class BudgetAmount(BaseModel):
     scope: Literal['total', 'per_person'] = 'total'
 
 
+class AskRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    text: str = Field(min_length=2, max_length=600)
+
+
 class BudgetRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     origin: str = Field(min_length=1, max_length=40)
@@ -201,6 +206,16 @@ async def budget_providers():
 async def budget_imagery():
     credits = licensed_imagery.all_credits()
     return {'status': 'success', 'count': len(credits), 'policy': licensed_imagery.load_imagery()['licence_policy'], 'images': credits}
+
+
+@catalog.post('/api/v1/travel/plan/ask')
+async def budget_ask(request: AskRequest):
+    # The traveller's words are read for intent only. Every amount in the answer
+    # comes from the engine, and the reading is returned so the page can show
+    # which phrase each value came from.
+    from app.budget import ask as trip_ask
+
+    return JSONResponse(trip_ask.interpret(request.text), headers={'Cache-Control': 'no-store'})
 
 
 @catalog.post('/api/v1/travel/plan/budget')
