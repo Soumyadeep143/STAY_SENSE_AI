@@ -129,3 +129,5 @@
 .transport-photo figcaption{font-size:.68rem;line-height:1.4;color:var(--muted);margin-top:4px}
 .transport-body .transport-legs{margin:0;flex:1 1 200px}
 @media(max-width:659px){.line-photos{grid-template-columns:1fr;max-width:220px}}
+.line-photos .line-photo{display:block}
+.line-photos .line-photo figcaption{margin-top:0}
