@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({channel:'chrome', args:['--no-sandbox']});
+const p = await b.newPage({viewport:{width:768,height:1024}});
+await p.goto('https://staysense-soumyadeep.vercel.app/#budget', {waitUntil:'networkidle', timeout:60000});
+await p.waitForTimeout(1200);
+await p.fill('input[type=number] >> nth=0','5000').catch(()=>{});
+await p.click('button:has-text("Check this trip")').catch(()=>{});
+await p.waitForTimeout(2200);
+await p.screenshot({path:'/home/sandbox/shots/final-768-header.png'});
+await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+await p.waitForTimeout(600);
+await p.screenshot({path:'/home/sandbox/shots/final-768-footer.png'});
+await b.close();
