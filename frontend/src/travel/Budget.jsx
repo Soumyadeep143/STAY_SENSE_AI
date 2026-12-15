@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,askTrip,planBudget,planDestinations,searchCities} from './client';
+import {CatalogRateLimit,askTrip,estimateCountry,planBudget,planDestinations,searchCities} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
@@ -284,6 +284,37 @@ function CitySearch({onPick}) {
   </section>;
 }
 
+/** The country estimate for a place with no cost record, labelled as an estimate. */
+function CountryEstimate({city, travellers, days}) {
+  const [state,setState]=useState({status:'idle'});
+  if(!city)return null;
+  const run=async()=>{
+    setState({status:'loading'});
+    try{setState({status:'done',data:await estimateCountry(city.name, travellers, days)});}
+    catch(error){setState({status:'error',message:error.message});}
+  };
+  const data=state.data;
+  return <div className="estimate">
+    {state.status!=='done'&&<button type="button" className="button subtle" onClick={run} disabled={state.status==='loading'}>
+      {state.status==='loading'?'Estimating…':'Estimate the cost of being there'}
+    </button>}
+    {state.status==='error'&&<p className="ask-error" role="alert">{state.message}</p>}
+    {data?.status==='ok'&&<>
+      <p className="estimate-label">{data.label}</p>
+      <ul className="estimate-lines">
+        {data.lines.map(line=><li key={line.category}>
+          <span>{line.label}</span>
+          <strong>{money(line.amount_low)} – {money(line.amount_high)}</strong>
+          <span className="estimate-basis">{line.basis}</span>
+        </li>)}
+      </ul>
+      <p className="estimate-excluded"><Icon name="info" size={16}/> {data.excluded.international_transport}</p>
+      <p className="estimate-source">Country index {data.country_index}× India · {data.index_source.name}, read {data.index_source.retrieved_at}</p>
+    </>}
+    {data?.status&&data.status!=='ok'&&<p className="ask-question"><Icon name="info" size={17}/> {data.message}</p>}
+  </div>;
+}
+
 export default function Budget() {
   const [form,setForm]=useState({origin:'bengaluru',destination:'manali',amount:'5000',scope:'total',travellers:'2',days:'3'});
   const [places,setPlaces]=useState([]);
@@ -387,8 +418,10 @@ export default function Budget() {
     <CitySearch onPick={pickCity}/>
     {picked&&!picked.destination_id&&<p className="city-picked" role="status">
       <Icon name="info" size={17}/> <strong>{picked.name}, {picked.country}</strong> {picked.evidence_note}
-      {picked.evidence_tier===2&&' A trip there can be estimated from the country index once the estimate path is switched on; today it is not priced.'}
     </p>}
+    {picked&&picked.evidence_tier===2&&<div className="city-picked-follow">
+      <CountryEstimate city={picked} travellers={Number(form.travellers)||2} days={Number(form.days)||3}/>
+    </div>}
 
     <div className="budget-grid">
       <form className="budget-form" onSubmit={submit} ref={formRef}>

@@ -134,3 +134,11 @@ export async function searchCities(query, signal) {
   if (!result || result.status !== 'success') throw new Error('The destination catalogue did not answer.');
   return result;
 }
+
+/** A country-level estimate for a city with no cost record of its own. */
+export async function estimateCountry(city, travellers, days, signal) {
+  const query = new URLSearchParams({city, travellers: String(travellers), days: String(days)});
+  const result = await request(`/plan/estimate?${query}`, {signal});
+  if (!result || !result.status) throw new Error('The estimate did not answer.');
+  return result;
+}

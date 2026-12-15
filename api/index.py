@@ -199,6 +199,17 @@ async def budget_cities(q: str = '', limit: int = 20):
     return {'status': 'success', 'query': q, 'count': len(results), 'cities': results, 'tiers': world_catalog.TIER_LABEL}
 
 
+@catalog.get('/api/v1/travel/plan/estimate')
+async def budget_country_estimate(city: str, travellers: int = 2, days: int = 3):
+    # A country-level estimate for a city with no cost record of its own. Every
+    # line is an Indian documented figure scaled by a published index, labelled
+    # as an estimate, and travel to the country is excluded rather than guessed.
+    from app.budget import estimate as country_estimate
+
+    result = country_estimate.estimate(city, travellers=max(1, min(travellers, 12)), days=max(2, min(days, 21)))
+    return JSONResponse(result, headers={'Cache-Control': 'no-store'})
+
+
 @catalog.get('/api/v1/travel/plan/coverage')
 async def budget_coverage():
     from app.budget import catalog as world_catalog

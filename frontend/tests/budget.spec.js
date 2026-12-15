@@ -202,3 +202,18 @@ test('the world search returns every row with the evidence tier behind it',async
   await page.locator('.city-results li').first().locator('button').click();
   await expect(page.locator('select').nth(1)).toHaveValue('manali');
 });
+
+test('a country estimate is labelled as an estimate and leaves travel out rather than guessing it',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget');
+  await page.fill('#city-input','lisbon');
+  await expect(page.locator('.city-results li').first()).toContainText('Country estimate');
+  await page.locator('.city-results li').first().locator('button').click();
+  await page.getByRole('button',{name:'Estimate the cost of being there'}).click();
+  const estimate=page.locator('.estimate');
+  await expect(estimate).toContainText('Country-level estimate, not a city fare');
+  await expect(estimate.locator('.estimate-lines li')).toHaveCount(4);
+  await expect(estimate).toContainText('country index');
+  await expect(estimate).toContainText('No fare source is connected');
+  await expect(estimate).toContainText('World Bank');
+});
