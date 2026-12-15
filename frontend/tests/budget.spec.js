@@ -134,7 +134,7 @@ test('every tab of a generated trip holds real content, never an empty panel',as
 test('the home shows a starting price from the engine and opens an example in one click',async({page})=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/#budget');
-  await expect(page.getByRole('heading',{name:/Destinations the engine can price today/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:/Destinations in the dataset/})).toBeVisible();
   await expect(page.locator('.home-from').first()).toContainText('from ₹');
   await page.getByRole('button',{name:/Bengaluru to Mysuru/}).click();
   await expect(page.getByRole('tab',{name:'Overview'})).toBeVisible();

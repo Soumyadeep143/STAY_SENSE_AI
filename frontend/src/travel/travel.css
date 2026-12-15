@@ -247,7 +247,12 @@
 
 /* Three footer blocks in one row squeezed the two disclosure summaries into a
    sliver; give each a floor and keep the summary on one line. */
-@media(min-width:660px){
+@media(min-width:450px) and (max-width:899px){
+  .footer-inner{flex-wrap:wrap;gap:10px 18px}
+  .footer-inner>div{flex:1 1 100%}
+  .footer-inner>details{flex:1 1 180px;min-width:0}
+}
+@media(min-width:900px){
   .footer-inner{align-items:flex-start;gap:28px}
   .footer-inner>div{flex:1 1 300px;min-width:260px}
   .footer-inner>details{flex:1 1 240px;min-width:220px}
