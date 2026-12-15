@@ -344,6 +344,27 @@
       "licence_verified_at": "2026-12-15",
       "landing_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
       "found_via": "Openverse"
+    },
+    "madikeri-area": {
+      "file": "madikeri-area",
+      "kind": "hero",
+      "subject": "The view from Raja's Seat over Madikeri, Coorg",
+      "caption": "The valley below Raja's Seat, Madikeri",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "avinashbhat",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "file_page": "https://www.flickr.com/photos/68177867@N00/303181772",
+        "source": "Flickr, found through Openverse"
+      },
+      "licence_verified_at": "2026-12-15",
+      "landing_page": "https://www.flickr.com/photos/68177867@N00/303181772",
+      "found_via": "Openverse"
     }
   },
   "by_destination": {
@@ -362,7 +383,7 @@
     "manali": "manali-area",
     "mysore": "mysuru-palace-card",
     "hampi": "hampi-vittala",
-    "coorg": "coorg-hero"
+    "coorg": "madikeri-area"
   },
   "by_mode": {
     "train": "mode-train",
