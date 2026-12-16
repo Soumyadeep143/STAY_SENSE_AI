@@ -53,7 +53,7 @@ def test_a_destination_without_a_cost_record_is_named_rather_than_priced():
     assert result['understood']['destination'] == 'Goa'
     assert 'no cost record' in result['note']
     names = {item['name'] for item in result['alternatives']}
-    assert {'Manali', 'Mysuru', 'Hampi', 'Madikeri (Coorg)', 'Jaipur', 'Udaipur', 'Varanasi', 'Amritsar', 'Rishikesh'} == names
+    assert {'Manali', 'Mysuru', 'Hampi', 'Madikeri (Coorg)', 'Jaipur', 'Udaipur', 'Varanasi', 'Amritsar', 'Rishikesh', 'Shimla'} == names
     assert 'plan' not in result
 
 

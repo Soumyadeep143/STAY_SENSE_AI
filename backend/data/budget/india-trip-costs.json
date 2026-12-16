@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T14:33:00+05:30",
+ "compiled_at": "2026-12-16T18:07:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -1570,6 +1570,225 @@
     }
    },
    "catalogue_note": "A named place with its own cost record, not a GeoNames city."
+  },
+  "shimla": {
+   "name": "Shimla",
+   "region": "Himachal Pradesh",
+   "country": "India",
+   "distance_from_origin_km": 2977,
+   "transport": [
+    {
+     "id": "shimla-train-toytrain",
+     "mode": "train",
+     "label": "Train to Chandigarh, then the toy train from Kalka to Shimla",
+     "per_person_one_way": {
+      "low": 91000,
+      "high": 253500
+     },
+     "duration_hours": 52,
+     "legs": [
+      "Bengaluru to Chandigarh by train, about 45 hours",
+      "Kalka to Shimla on the narrow-gauge toy train, about 5 hours",
+      "Chandigarh to Kalka, about 25 km by road, is not included in this fare"
+     ],
+     "basis": "Two published fare tables added together: Ksr Bengaluru to Chandigarh, 2,881 km, sleeper Rs 860 and 3AC Rs 2,275; Kalka to Shimla on the toy train, 96 km, second class Rs 50 and chair car Rs 260. Total Rs 910 second class and Rs 2,535 chair car per adult, one way. The 25 km road hop from Chandigarh to Kalka is excluded and named",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/chandigarh-CDg",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper, Bengaluru to Chandigarh",
+       "text": "Rs 860"
+      },
+      {
+       "label": "3AC, Bengaluru to Chandigarh",
+       "text": "Rs 2,275"
+      },
+      {
+       "label": "Kalka to Shimla toy train, second class",
+       "text": "Rs 50"
+      },
+      {
+       "label": "Kalka to Shimla toy train, chair car",
+       "text": "Rs 260"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "shimla-budget-room",
+     "label": "Budget guesthouse room",
+     "per_room_night": {
+      "low": 37000,
+      "high": 150000
+     },
+     "basis": "Budget-band listings on the Shimla page: rooms from Rs 370, a room at Rs 800, and Rs 1,000-1,700; in high season rooms are listed at Rs 1,000-1,500 a night",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Shimla",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Rooms from",
+       "text": "Rs 370"
+      },
+      {
+       "label": "High season",
+       "text": "Rs 1,000 to 1,500 a night"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 15000,
+    "high": 40000,
+    "basis": "Two meals a day from the prices listed: Rs 20-80 at the cheapest places, Rs 50-150 at the rest, and Rs 150 and above where the tourists eat",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Shimla",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Cheapest meals",
+      "text": "Rs 20 to 80"
+     },
+     {
+      "label": "Most places",
+      "text": "Rs 50 to 150"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 2000,
+    "high": 4000,
+    "basis": "A local bus anywhere in the city is listed at Rs 10; four trips a day divided between two travellers",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Shimla",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Local bus, any destination in the city",
+      "text": "Rs 10"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "shimla-jakhu-ropeway",
+     "label": "Jakhu Ropeway",
+     "fee_per_person": {
+      "low": 25000,
+      "high": 25000
+     },
+     "basis": "The Jakhu ropeway ticket is listed at Rs 250",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Shimla",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.10117,
+      "lon": 77.18183,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q6125155",
+       "url": "https://www.wikidata.org/wiki/Q6125155",
+       "label": "Jakhu Temple"
+      }
+     },
+     "published": [
+      {
+       "label": "Jakhu Ropeway",
+       "text": "Rs 250"
+      }
+     ]
+    },
+    {
+     "id": "shimla-state-museum",
+     "label": "Himachal State Museum",
+     "fee_per_person": {
+      "low": 1000,
+      "high": 1000
+     },
+     "basis": "Entry to the Himachal State Museum is listed at Rs 10, with cameras free and flash prohibited",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Shimla",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.10333,
+      "lon": 77.17222,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q83786",
+       "url": "https://www.wikidata.org/wiki/Q83786",
+       "label": "Shimla"
+      }
+     },
+     "published": [
+      {
+       "label": "Himachal State Museum",
+       "text": "Rs 10"
+      }
+     ]
+    },
+    {
+     "id": "shimla-photo-gallery",
+     "label": "Photo Art Gallery",
+     "fee_per_person": {
+      "low": 500,
+      "high": 500
+     },
+     "basis": "Entry to the Photo Art Gallery is listed at Rs 5, with cameras free and flash prohibited",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Shimla",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.10333,
+      "lon": 77.17222,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q83786",
+       "url": "https://www.wikidata.org/wiki/Q83786",
+       "label": "Shimla"
+      }
+     },
+     "published": [
+      {
+       "label": "Photo Art Gallery",
+       "text": "Rs 5"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 31.10333,
+    "lon": 77.17222,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q83786",
+     "url": "https://www.wikidata.org/wiki/Q83786",
+     "label": "Shimla"
+    }
+   },
+   "catalogue_note": "A GeoNames city with its own cost record."
   }
  }
 }

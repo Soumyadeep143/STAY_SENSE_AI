@@ -782,6 +782,50 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "shimla-hero": {
+   "file": "shimla-hero",
+   "kind": "hero",
+   "subject": "Shimla, Himachal Pradesh",
+   "caption": "The Ridge and the Mall at Shimla",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Satyamrai7777",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Mall_Road_Shimla.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "shimla-area": {
+   "file": "shimla-area",
+   "kind": "card",
+   "subject": "Shimla town",
+   "caption": "The town stacked down the hillside",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Shyamal",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Shimla_panorama_town.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -793,7 +837,8 @@
   "udaipur": "udaipur-hero",
   "varanasi": "varanasi-hero",
   "amritsar": "amritsar-hero",
-  "rishikesh": "rishikesh-hero"
+  "rishikesh": "rishikesh-hero",
+  "shimla": "shimla-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -810,7 +855,8 @@
   "udaipur": "udaipur-area",
   "varanasi": "varanasi-hero",
   "amritsar": "amritsar-area",
-  "rishikesh": "rishikesh-hero"
+  "rishikesh": "rishikesh-hero",
+  "shimla": "shimla-area"
  },
  "by_mode": {
   "train": "mode-train",
@@ -826,7 +872,8 @@
   "udaipur": "dish-jaipur",
   "varanasi": "dish-varanasi",
   "amritsar": "dish-amritsar",
-  "rishikesh": "dish-rishikesh"
+  "rishikesh": "dish-rishikesh",
+  "shimla": "dish-manali"
  },
  "by_stay": {
   "manali": "stay-himachal",
@@ -837,7 +884,8 @@
   "udaipur": "stay-india-budget",
   "varanasi": "stay-india-budget",
   "amritsar": "stay-india-budget",
-  "rishikesh": "stay-india-budget"
+  "rishikesh": "stay-india-budget",
+  "shimla": "stay-himachal"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",
