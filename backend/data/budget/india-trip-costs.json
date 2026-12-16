@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T14:20:00+05:30",
+ "compiled_at": "2026-12-16T14:22:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -962,6 +962,191 @@
      "id": "Q200340",
      "url": "https://www.wikidata.org/wiki/Q200340",
      "label": "Udaipur"
+    }
+   }
+  },
+  "varanasi": {
+   "name": "Varanasi",
+   "region": "Uttar Pradesh",
+   "country": "India",
+   "distance_from_origin_km": 2446,
+   "transport": [
+    {
+     "id": "varanasi-train",
+     "mode": "train",
+     "label": "Train, Bengaluru to Varanasi",
+     "per_person_one_way": {
+      "low": 79000,
+      "high": 209500
+     },
+     "duration_hours": 41,
+     "legs": [
+      "Bengaluru to Varanasi by train, about 41 to 46 hours depending on the service"
+     ],
+     "basis": "Published mail/express fare table for Ksr Bengaluru to Varanasi Jn, 2,446 km: sleeper Rs 790 and 3AC Rs 2,095 per adult, one way. Seven trains run on this pair",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/varanasi-jn-BSB",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper (SL), per adult, one way",
+       "text": "Rs 790"
+      },
+      {
+       "label": "3AC (3A), per adult, one way",
+       "text": "Rs 2,095"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "varanasi-budget-room",
+     "label": "Budget room or dorm near the ghats",
+     "per_room_night": {
+      "low": 35000,
+      "high": 100000
+     },
+     "basis": "Budget-band listings on the Varanasi page: a roof tent at Rs 350, dorm beds at Rs 400-650, a single at Rs 1,000 and a double at Rs 1,700; cheaper rooms near the ghats are listed from a few hundred rupees",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Varanasi",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Roof tent, per night",
+       "text": "Rs 350"
+      },
+      {
+       "label": "Dorm bed",
+       "text": "Rs 400 to 650"
+      },
+      {
+       "label": "Single room",
+       "text": "Rs 1,000"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 15000,
+    "high": 40000,
+    "basis": "Budget eating from the prices listed: a thali at Rs 20, meals at Rs 25-55 in the cheap cafes, and a full meal at Rs 200-600 where the tourist places are",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Varanasi",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Thali at a cheap cafe",
+      "text": "Rs 20"
+     },
+     {
+      "label": "Meal",
+      "text": "Rs 25 to 55"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 10000,
+    "high": 20000,
+    "basis": "A short rickshaw trip is listed at under Rs 50 and a cross-city trip at Rs 100; four trips a day divided between two travellers",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Varanasi",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Short journey of a few kilometres",
+      "text": "under Rs 50"
+     },
+     {
+      "label": "Ghats to the railway station",
+      "text": "Rs 100"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "varanasi-lal-khan-tomb",
+     "label": "Lal Khan Tomb and Rajghat",
+     "fee_per_person": {
+      "low": 20000,
+      "high": 20000
+     },
+     "basis": "One Rs 200 ticket covers both Lal Khan Tomb and Rajghat",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Varanasi",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 25.31889,
+      "lon": 83.01278,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q79980",
+       "url": "https://www.wikidata.org/wiki/Q79980",
+       "label": "Varanasi"
+      }
+     },
+     "published": [
+      {
+       "label": "Lal Khan Tomb and Rajghat, adult",
+       "text": "Rs 200"
+      }
+     ]
+    },
+    {
+     "id": "varanasi-ghats-walk",
+     "label": "The ghats along the Ganges",
+     "fee_per_person": {
+      "low": 0,
+      "high": 0
+     },
+     "basis": "The ghats are public riverfront steps; the page lists them with no entry charge, and walking them is how the waterfront is seen",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Varanasi",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 25.31077,
+      "lon": 83.01061,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q3675",
+       "url": "https://www.wikidata.org/wiki/Q3675",
+       "label": "Kashi Vishwanath Temple, Varanasi"
+      }
+     },
+     "published": [
+      {
+       "label": "The ghats",
+       "text": "no entry charge listed"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 25.31889,
+    "lon": 83.01278,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q79980",
+     "url": "https://www.wikidata.org/wiki/Q79980",
+     "label": "Varanasi"
     }
    }
   }

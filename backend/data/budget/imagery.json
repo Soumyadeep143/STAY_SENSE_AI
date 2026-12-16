@@ -628,6 +628,50 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "varanasi-hero": {
+   "file": "varanasi-hero",
+   "kind": "hero",
+   "subject": "Varanasi, Uttar Pradesh",
+   "caption": "The ghats on the Ganges at Varanasi",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Marcin Białek",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Varanasi_2010_ghats3.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "dish-varanasi": {
+   "file": "dish-varanasi",
+   "kind": "card",
+   "subject": "Kachori with aloo ki sabzi",
+   "caption": "The kachori and potato breakfast of the region",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Shobhit Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Aloo_ki_sabji_with_Kachori.JPG",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -636,7 +680,8 @@
   "hampi": "hampi-hero",
   "coorg": "coorg-hero",
   "jaipur": "jaipur-hero",
-  "udaipur": "udaipur-hero"
+  "udaipur": "udaipur-hero",
+  "varanasi": "varanasi-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -650,7 +695,8 @@
   "hampi": "hampi-vittala",
   "coorg": "madikeri-area",
   "jaipur": "jaipur-hero",
-  "udaipur": "udaipur-area"
+  "udaipur": "udaipur-area",
+  "varanasi": "varanasi-hero"
  },
  "by_mode": {
   "train": "mode-train",
@@ -663,7 +709,8 @@
   "hampi": "dish-hampi",
   "coorg": "dish-coorg",
   "jaipur": "dish-jaipur",
-  "udaipur": "dish-jaipur"
+  "udaipur": "dish-jaipur",
+  "varanasi": "dish-varanasi"
  },
  "by_stay": {
   "manali": "stay-himachal",
@@ -671,7 +718,8 @@
   "hampi": "stay-karnataka",
   "coorg": "stay-karnataka",
   "jaipur": "stay-india-budget",
-  "udaipur": "stay-india-budget"
+  "udaipur": "stay-india-budget",
+  "varanasi": "stay-india-budget"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",
