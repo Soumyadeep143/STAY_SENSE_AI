@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T18:07:00+05:30",
+ "compiled_at": "2026-12-16T18:09:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -1789,6 +1789,220 @@
     }
    },
    "catalogue_note": "A GeoNames city with its own cost record."
+  },
+  "munnar": {
+   "name": "Munnar",
+   "region": "Kerala",
+   "country": "India",
+   "distance_from_origin_km": 717,
+   "transport": [
+    {
+     "id": "munnar-train-bus",
+     "mode": "train+bus",
+     "label": "Train to Ernakulam, then the KSRTC bus to Munnar",
+     "per_person_one_way": {
+      "low": 49500,
+      "high": 111500
+     },
+     "duration_hours": 18,
+     "legs": [
+      "Bengaluru to Ernakulam Jn by train, about 9 to 11 hours",
+      "Ernakulam KSRTC bus stand to Munnar, about 130 km by road, 4 to 5 hours"
+     ],
+     "basis": "Published fare table for Ksr Bengaluru to Ernakulam Jn, 587 km: sleeper Rs 325 and 3AC Rs 895, plus the KSRTC bus from Ernakulam to Munnar listed at Rs 170-220 (February 2026). Total Rs 495 to Rs 1,115 per adult, one way",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/ernakulam-jn-ERS",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper, Bengaluru to Ernakulam Jn",
+       "text": "Rs 325"
+      },
+      {
+       "label": "3AC, Bengaluru to Ernakulam Jn",
+       "text": "Rs 895"
+      },
+      {
+       "label": "KSRTC bus, Ernakulam to Munnar",
+       "text": "Rs 170 to 220 (Feb 2026)"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "munnar-budget-room",
+     "label": "Budget room or homestay",
+     "per_room_night": {
+      "low": 70000,
+      "high": 170000
+     },
+     "basis": "Budget-band listings on the Munnar page: a two-bed room at Theresian Cottages at Rs 700-1,000, Hotel Misha at Rs 1,200-1,700, and Spice Garden Resort from Rs 1,500",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Munnar",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Theresian Cottages, room with two beds",
+       "text": "Rs 700 to 1,000"
+      },
+      {
+       "label": "Hotel Misha",
+       "text": "Rs 1,200 to 1,700"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 20000,
+    "high": 40000,
+    "basis": "Two meals a day from the prices listed: under Rs 100 at Patel Gujarati Restaurant and Rs 200 at Kaivalyam Retreat",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Munnar",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Patel Gujarati Restaurant",
+      "text": "under Rs 100"
+     },
+     {
+      "label": "Kaivalyam Retreat",
+      "text": "Rs 200"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 25000,
+    "high": 25000,
+    "basis": "A rented bike is listed at Rs 500 a day (October 2017), divided between two travellers. The listing carries its own year and has not been updated since",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Munnar",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Gokulam bike rental, per day",
+      "text": "Rs 500 (Oct 2017)"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "munnar-tea-museum",
+     "label": "KDHP Tea Museum",
+     "fee_per_person": {
+      "low": 12500,
+      "high": 12500
+     },
+     "basis": "Entry to the KDHP Tea Museum is listed at Rs 125 for adults and Rs 40 for children",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Munnar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 10.08917,
+      "lon": 77.05972,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q1025124",
+       "url": "https://www.wikidata.org/wiki/Q1025124",
+       "label": "Munnar"
+      }
+     },
+     "published": [
+      {
+       "label": "KDHP Tea Museum, adult",
+       "text": "Rs 125"
+      }
+     ]
+    },
+    {
+     "id": "munnar-floriculture",
+     "label": "Floriculture Centre",
+     "fee_per_person": {
+      "low": 5000,
+      "high": 5000
+     },
+     "basis": "Entry to the Floriculture Centre is listed at Rs 50 for adults and Rs 25 for children",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Munnar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 10.08917,
+      "lon": 77.05972,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q1025124",
+       "url": "https://www.wikidata.org/wiki/Q1025124",
+       "label": "Munnar"
+      }
+     },
+     "published": [
+      {
+       "label": "Floriculture Centre, adult",
+       "text": "Rs 50"
+      }
+     ]
+    },
+    {
+     "id": "munnar-kathakali",
+     "label": "Kathakali and Kalarippayattu performance",
+     "fee_per_person": {
+      "low": 30000,
+      "high": 30000
+     },
+     "basis": "A performance ticket is listed at about Rs 300",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Munnar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 10.08917,
+      "lon": 77.05972,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q1025124",
+       "url": "https://www.wikidata.org/wiki/Q1025124",
+       "label": "Munnar"
+      }
+     },
+     "published": [
+      {
+       "label": "Performance ticket",
+       "text": "about Rs 300"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 10.08917,
+    "lon": 77.05972,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q1025124",
+     "url": "https://www.wikidata.org/wiki/Q1025124",
+     "label": "Munnar"
+    }
+   },
+   "catalogue_note": "A named place with its own cost record, not a GeoNames city."
   }
  }
 }

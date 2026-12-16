@@ -826,6 +826,72 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "munnar-hero": {
+   "file": "munnar-hero",
+   "kind": "hero",
+   "subject": "Mattupetty lake near Munnar, Kerala",
+   "caption": "The Mattupetty lake above Munnar",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Ingo Mehling",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Mattupetty_Lake_View.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "munnar-area": {
+   "file": "munnar-area",
+   "kind": "card",
+   "subject": "Tea picking near Munnar",
+   "caption": "Tea picking on the Munnar slopes",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "shankar s. from Dubai, united arab emirates",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Baskets_of_fresh_tea_leaves_(28656058492).jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "dish-munnar": {
+   "file": "dish-munnar",
+   "kind": "card",
+   "subject": "Appam with egg curry",
+   "caption": "The Kerala breakfast of appam and curry",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Dr. Chinchu C.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Appam_and_Egg_curry.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -838,7 +904,8 @@
   "varanasi": "varanasi-hero",
   "amritsar": "amritsar-hero",
   "rishikesh": "rishikesh-hero",
-  "shimla": "shimla-hero"
+  "shimla": "shimla-hero",
+  "munnar": "munnar-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -856,7 +923,8 @@
   "varanasi": "varanasi-hero",
   "amritsar": "amritsar-area",
   "rishikesh": "rishikesh-hero",
-  "shimla": "shimla-area"
+  "shimla": "shimla-area",
+  "munnar": "munnar-area"
  },
  "by_mode": {
   "train": "mode-train",
@@ -873,7 +941,8 @@
   "varanasi": "dish-varanasi",
   "amritsar": "dish-amritsar",
   "rishikesh": "dish-rishikesh",
-  "shimla": "dish-manali"
+  "shimla": "dish-manali",
+  "munnar": "dish-munnar"
  },
  "by_stay": {
   "manali": "stay-himachal",
@@ -885,7 +954,8 @@
   "varanasi": "stay-india-budget",
   "amritsar": "stay-india-budget",
   "rishikesh": "stay-india-budget",
-  "shimla": "stay-himachal"
+  "shimla": "stay-himachal",
+  "munnar": "stay-india-budget"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",
