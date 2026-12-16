@@ -153,7 +153,7 @@ def test_cost_sources_lists_each_public_page_once():
     urls = [source["url"] for source in sources]
     assert len(urls) == len(set(urls))
     assert all(url.startswith("https://") for url in urls)
-    assert len(sources) == 9
+    assert len(sources) == 11
 
 
 # ---------------------------------------------------------------- arithmetic

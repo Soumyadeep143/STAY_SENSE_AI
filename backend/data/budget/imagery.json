@@ -518,13 +518,58 @@
    "licence_verified_at": "2026-12-15",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "jaipur-hero": {
+   "file": "jaipur-hero",
+   "kind": "hero",
+   "subject": "Jaipur, Rajasthan",
+   "caption": "The pink city seen from Hawa Mahal",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Pratihas Sharma",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:View_of_Jaipur_city_from_Hawa_Mahal.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "dish-jaipur": {
+   "file": "dish-jaipur",
+   "kind": "card",
+   "subject": "A Rajasthani thali",
+   "caption": "A Rajasthani thali, the everyday plate of the region",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Farosid",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Rajasthan_ki_thaal.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
   "manali": "manali-hero",
   "mysore": "mysuru-palace",
   "hampi": "hampi-hero",
-  "coorg": "coorg-hero"
+  "coorg": "coorg-hero",
+  "jaipur": "jaipur-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -536,7 +581,8 @@
   "manali": "manali-area",
   "mysore": "mysuru-palace-card",
   "hampi": "hampi-vittala",
-  "coorg": "madikeri-area"
+  "coorg": "madikeri-area",
+  "jaipur": "jaipur-hero"
  },
  "by_mode": {
   "train": "mode-train",
@@ -547,13 +593,15 @@
   "manali": "dish-manali",
   "mysore": "dish-mysore",
   "hampi": "dish-hampi",
-  "coorg": "dish-coorg"
+  "coorg": "dish-coorg",
+  "jaipur": "dish-jaipur"
  },
  "by_stay": {
   "manali": "stay-himachal",
   "mysore": "stay-karnataka",
   "hampi": "stay-karnataka",
-  "coorg": "stay-karnataka"
+  "coorg": "stay-karnataka",
+  "jaipur": "stay-karnataka"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",
