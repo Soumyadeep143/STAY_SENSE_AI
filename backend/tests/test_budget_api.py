@@ -42,7 +42,9 @@ def test_every_plan_line_is_labelled_over_http():
 
 def test_destination_list_declares_what_is_missing():
     body = client.get("/api/v1/travel/plan/destinations").json()
-    assert body["count"] == 7
+    assert body["count"] == 8
+    amritsar = next(item for item in body["destinations"] if item["id"] == "amritsar")
+    assert amritsar["missing_data"] == []
     varanasi = next(item for item in body["destinations"] if item["id"] == "varanasi")
     assert varanasi["missing_data"] == []
     udaipur = next(item for item in body["destinations"] if item["id"] == "udaipur")
@@ -57,7 +59,7 @@ def test_destination_list_declares_what_is_missing():
 
 def test_source_list_is_public_and_dated():
     body = client.get("/api/v1/travel/plan/sources").json()
-    assert body["count"] == 15
+    assert body["count"] == 17
     for source in body["sources"]:
         assert source["url"].startswith("https://")
         assert source["retrieved_at"]
@@ -146,7 +148,7 @@ def test_ask_route_names_a_destination_it_cannot_price():
     body = response.json()
     assert body["status"] == "unknown_destination"
     assert "Goa" in body["note"]
-    assert len(body["alternatives"]) == 7
+    assert len(body["alternatives"]) == 8
     assert "plan" not in body
 
 
@@ -178,7 +180,7 @@ def test_coverage_route_publishes_the_numbers():
     body = client.get(COVERAGE).json()
     assert body["status"] == "success"
     assert body["searchable_destinations"] > 5000
-    assert body["tier_one_cities"] == 7
+    assert body["tier_one_cities"] == 8
     assert body["countries_with_a_price_index"] >= 150
     assert body["catalogue_source"]["licence"] == "CC BY 4.0"
 

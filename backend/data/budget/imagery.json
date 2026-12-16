@@ -672,6 +672,72 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "amritsar-hero": {
+   "file": "amritsar-hero",
+   "kind": "hero",
+   "subject": "Amritsar, Punjab",
+   "caption": "The Golden Temple and its tank",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Jasleen Kaur",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Akal_Takht_and_Harmandir_Sahib,_Amritsar,_Punjab,_India.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "amritsar-area": {
+   "file": "amritsar-area",
+   "kind": "card",
+   "subject": "The tank at the Golden Temple",
+   "caption": "The sacred tank beside the Golden Temple",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Bohumil Čáp",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Amritsar_-_Golden_Temple.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "dish-amritsar": {
+   "file": "dish-amritsar",
+   "kind": "card",
+   "subject": "Amritsari kulcha with chole",
+   "caption": "The stuffed kulcha of Amritsar, served with chickpeas",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Vipul7229",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Amritsari_kulcha_with_cholle.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -681,7 +747,8 @@
   "coorg": "coorg-hero",
   "jaipur": "jaipur-hero",
   "udaipur": "udaipur-hero",
-  "varanasi": "varanasi-hero"
+  "varanasi": "varanasi-hero",
+  "amritsar": "amritsar-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -696,7 +763,8 @@
   "coorg": "madikeri-area",
   "jaipur": "jaipur-hero",
   "udaipur": "udaipur-area",
-  "varanasi": "varanasi-hero"
+  "varanasi": "varanasi-hero",
+  "amritsar": "amritsar-area"
  },
  "by_mode": {
   "train": "mode-train",
@@ -710,7 +778,8 @@
   "coorg": "dish-coorg",
   "jaipur": "dish-jaipur",
   "udaipur": "dish-jaipur",
-  "varanasi": "dish-varanasi"
+  "varanasi": "dish-varanasi",
+  "amritsar": "dish-amritsar"
  },
  "by_stay": {
   "manali": "stay-himachal",
@@ -719,7 +788,8 @@
   "coorg": "stay-karnataka",
   "jaipur": "stay-india-budget",
   "udaipur": "stay-india-budget",
-  "varanasi": "stay-india-budget"
+  "varanasi": "stay-india-budget",
+  "amritsar": "stay-india-budget"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",

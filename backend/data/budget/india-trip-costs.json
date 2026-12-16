@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T14:22:00+05:30",
+ "compiled_at": "2026-12-16T14:28:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -1147,6 +1147,231 @@
      "id": "Q79980",
      "url": "https://www.wikidata.org/wiki/Q79980",
      "label": "Varanasi"
+    }
+   }
+  },
+  "amritsar": {
+   "name": "Amritsar",
+   "region": "Punjab",
+   "country": "India",
+   "distance_from_origin_km": 2727,
+   "transport": [
+    {
+     "id": "amritsar-train-delhi",
+     "mode": "train",
+     "label": "Train to Delhi, then train to Amritsar",
+     "per_person_one_way": {
+      "low": 102500,
+      "high": 275000
+     },
+     "duration_hours": 31,
+     "legs": [
+      "Bengaluru to New Delhi by train, about 24 to 34 hours",
+      "New Delhi to Amritsar by train, about 5.5 to 6.5 hours"
+     ],
+     "basis": "Two published fare tables added together: Ksr Bengaluru to New Delhi, 2,281 km, sleeper Rs 765 and 3AC Rs 2,040; New Delhi to Amritsar, 446 km, sleeper Rs 260 and 3AC Rs 710. Total sleeper Rs 1,025 and 3AC Rs 2,750 per adult, one way. There is no direct train from Bengaluru to Amritsar in the fare table",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper, Bengaluru to New Delhi",
+       "text": "Rs 765"
+      },
+      {
+       "label": "Sleeper, New Delhi to Amritsar",
+       "text": "Rs 260"
+      },
+      {
+       "label": "3AC, Bengaluru to New Delhi",
+       "text": "Rs 2,040"
+      },
+      {
+       "label": "3AC, New Delhi to Amritsar",
+       "text": "Rs 710"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "amritsar-budget-room",
+     "label": "Budget room near the Golden Temple",
+     "per_room_night": {
+      "low": 25000,
+      "high": 150000
+     },
+     "basis": "Budget-band listings on the Amritsar page: a room at Rs 250-400, rooms at Rs 500-1,500, and Rs 900-1,600 in the same lane. The temple's own accommodation is listed as free with a donation of Rs 75-150 a night",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Amritsar",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Cheapest rooms",
+       "text": "Rs 250 to 400"
+      },
+      {
+       "label": "Rooms in the temple lane",
+       "text": "Rs 500 to 1,500"
+      },
+      {
+       "label": "Temple accommodation",
+       "text": "free, donation Rs 75 to 150 a night"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 12000,
+    "high": 30000,
+    "basis": "Budget eating from the meals listed at Rs 30-60, and about Rs 50-70 for a plate of fish or chicken at the small places",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Amritsar",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Meals",
+      "text": "Rs 30 to 60"
+     },
+     {
+      "label": "Fish or chicken plate",
+      "text": "Rs 50 to 70"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 8000,
+    "high": 15000,
+    "basis": "An auto-rickshaw from the station to the temple is listed at about Rs 20, a cycle-rickshaw at Rs 30 and an e-rickshaw between the temple and the bus stand at Rs 10; four trips a day divided between two travellers",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Amritsar",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Auto-rickshaw, station to temple",
+      "text": "about Rs 20"
+     },
+     {
+      "label": "E-rickshaw, temple to bus stand",
+      "text": "Rs 10"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "amritsar-golden-temple",
+     "label": "Golden Temple complex",
+     "fee_per_person": {
+      "low": 0,
+      "high": 0
+     },
+     "basis": "The Golden Temple complex is listed as free, with donations for the free meals and accommodation",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Amritsar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.62,
+      "lon": 74.8765,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q180967",
+       "url": "https://www.wikidata.org/wiki/Q180967",
+       "label": "Harmandir Sahib, Amritsar"
+      }
+     },
+     "published": [
+      {
+       "label": "Golden Temple complex",
+       "text": "free, donations for meals and rooms"
+      }
+     ]
+    },
+    {
+     "id": "amritsar-jallianwala",
+     "label": "Jallianwala Bagh",
+     "fee_per_person": {
+      "low": 0,
+      "high": 0
+     },
+     "basis": "Jallianwala Bagh is listed as free",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Amritsar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.6206,
+      "lon": 74.8802,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q1140595",
+       "url": "https://www.wikidata.org/wiki/Q1140595",
+       "label": "Jallianwala Bagh"
+      }
+     },
+     "published": [
+      {
+       "label": "Jallianwala Bagh",
+       "text": "Free"
+      }
+     ]
+    },
+    {
+     "id": "amritsar-gobindgarh",
+     "label": "Gobindgarh Fort",
+     "fee_per_person": {
+      "low": 10000,
+      "high": 80000
+     },
+     "basis": "Gobindgarh Fort tickets are listed at Rs 100-800 depending on the show",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Amritsar",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 31.6233,
+      "lon": 74.8644,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q5576019",
+       "url": "https://www.wikidata.org/wiki/Q5576019",
+       "label": "Gobindgarh Fort, Amritsar"
+      }
+     },
+     "published": [
+      {
+       "label": "Gobindgarh Fort",
+       "text": "Rs 100 to 800"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 31.63409,
+    "lon": 74.87371,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q101823",
+     "url": "https://www.wikidata.org/wiki/Q101823",
+     "label": "Amritsar"
     }
    }
   }
