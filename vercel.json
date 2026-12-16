@@ -3,10 +3,51 @@
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
-  "functions": {"api/index.py": {"includeFiles": "backend/{app/**/*.py,data/raw/*.csv,data/raw/catalog-source.json,data/budget/*.json}"}},
-  "rewrites": [{"source": "/api/v1/travel/:path*", "destination": "/api/index?__route=:path*"}],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/{app/**/*.py,data/raw/*.csv,data/raw/catalog-source.json,data/budget/*.json}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/v1/travel/:path*",
+      "destination": "/api/index?__route=:path*"
+    },
+    {
+      "source": "/api/v1/accounts/:path*",
+      "destination": "/api/index?__route=:path*&__prefix=accounts"
+    }
+  ],
   "headers": [
-    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"DENY"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"}]},
-    {"source":"/photos/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400, stale-while-revalidate=604800"}]}
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/photos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

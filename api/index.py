@@ -305,8 +305,10 @@ async def app(scope, receive, send):
         pairs = parse_qsl(scope['query_string'].decode(), keep_blank_values=True)
         if scope['path'].rstrip('/') in ('/api/index', '/api/index.py'):
             values = [value for key, value in pairs if key == '__route']
+            prefixes = [value for key, value in pairs if key == '__prefix']
             if len(values) == 1:
-                path = '/api/v1/travel/' + values[0].lstrip('/')
-                pairs = [(k, v) for k, v in pairs if k != '__route']
+                prefix = prefixes[0] if len(prefixes) == 1 and prefixes[0].isalpha() else 'travel'
+                path = f'/api/v1/{prefix}/' + values[0].lstrip('/')
+                pairs = [(k, v) for k, v in pairs if k not in ('__route', '__prefix')]
                 scope = dict(scope, path=path, raw_path=path.encode(), query_string=urlencode(pairs).encode())
     await catalog(scope, receive, send)
