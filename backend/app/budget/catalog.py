@@ -91,6 +91,15 @@ def _with_tier(city: dict) -> dict:
         record["catalogue_row"] = "named place" if city.get("named_place") else "GeoNames city"
         record["destination_id"] = destination.id
         record["starting_price"] = engine.starting_price(destination)
+    elif tier == TIER_TWO and city.get("country") == "IN":
+        # A country index for India is 1.0× India: it says nothing about a city
+        # inside that country, so this place is named as unpriced instead.
+        record["evidence_label"] = "Not priced yet"
+        record["evidence_note"] = (
+            "No city cost record. A country index cannot stand in for a city inside the same country, "
+            "so this place is not priced rather than estimated."
+        )
+        record["priced"] = False
     elif tier == TIER_TWO:
         level = price_levels()["countries"][city["iso3"]]
         record["evidence_note"] = (
@@ -133,26 +142,39 @@ def _indexed() -> list[dict]:
     return indexed
 
 
+def _score(text: str, city: dict) -> int:
+    """How well a place answers the query: whole name, then a word in it, then a
+    fragment, then the country. A fragment match is what puts Yenagoa ahead of
+    the place a traveller meant when they typed Goa, so it ranks last."""
+    names = [city["name"].lower(), (city.get("ascii") or "").lower()]
+    for name in names:
+        if not name:
+            continue
+        if name == text:
+            return 4
+        if name.startswith(text):
+            return 3
+        words = name.replace("-", " ").split()
+        if any(word.startswith(text) for word in words):
+            return 3
+        # A fragment is not a match: "goa" inside "Yenagoa" is a different place.
+    country = (city.get("country_name") or "").lower()
+    return 0 if text in country else -1
+
+
 def search(query: str, limit: int = 20) -> list[dict]:
-    """Search by city name, then by country name, biggest place first."""
+    """Search by city name, then by country name. Whole names and words in a name
+    come before fragments, and bigger places win ties."""
     text = (query or "").strip().lower()
     if not text:
         return []
-    starts, contains, by_country = [], [], []
+    scored = []
     for city in _indexed():
-        name = city["name"].lower()
-        ascii_name = (city.get("ascii") or "").lower()
-        country = (city.get("country_name") or "").lower()
-        if name.startswith(text) or ascii_name.startswith(text):
-            starts.append(city)
-        elif text in name or text in ascii_name:
-            contains.append(city)
-        elif text in country:
-            by_country.append(city)
-    ranked = sorted(starts, key=lambda city: -city["population"]) \
-        + sorted(contains, key=lambda city: -city["population"]) \
-        + sorted(by_country, key=lambda city: -city["population"])
-    return [_with_tier(city) for city in ranked[:limit]]
+        score = _score(text, city)
+        if score >= 0:
+            scored.append((score, city))
+    scored.sort(key=lambda pair: (-pair[0], -pair[1]["population"]))
+    return [_with_tier(city) for _, city in scored[:limit]]
 
 
 def get(name: str) -> dict | None:

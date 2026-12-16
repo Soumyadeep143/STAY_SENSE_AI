@@ -70,3 +70,21 @@ def test_no_tier_two_row_claims_a_city_fare():
     for city in catalog.search('tokyo', limit=1) + catalog.search('paris', limit=1):
         assert city['evidence_tier'] in (2, 3)
         assert 'not a city fare' in city['evidence_note'] or 'provider' in city['evidence_note'].lower()
+
+
+def test_a_fragment_does_not_outrank_the_place_a_traveller_typed():
+    # "goa" used to return Yenagoa in Nigeria first, because the name contains it.
+    names = [city['name'] for city in catalog.search('goa', limit=5)]
+    assert 'Yenagoa' not in names and 'Sete Lagoas' not in names
+
+    # A whole name still comes first, and a word inside a name ranks above a fragment.
+    assert catalog.search('delhi', limit=3)[0]['name'] in ('Delhi', 'New Delhi')
+    assert catalog.search('jaipur', limit=1)[0]['name'] == 'Jaipur'
+
+
+def test_an_indian_city_without_a_record_is_named_unpriced_rather_than_scaled_by_its_own_country():
+    row = catalog.get('Ooty')
+    assert row is not None
+    assert row['evidence_label'] == 'Not priced yet'
+    assert 'cannot stand in for a city inside the same country' in row['evidence_note']
+    assert 'country_price_index' not in row
