@@ -1,6 +1,28 @@
 # StaySense responsive test report
 
-Verified on the public Vercel production alias `https://staysense-ai-wheat.vercel.app`, deployment `b028f5a`, Chrome 159 / Playwright 1.66. Production command: `STAYSENSE_TEST_URL=https://staysense-ai-wheat.vercel.app STAYSENSE_SCREENSHOTS=/tmp/staysense-evidence npm test`.
+## Nine widths, live build, 16 December 2026
+
+Measured by the **audit agent**, read-only, against the live alias `https://staysense-soumyadeep.vercel.app` on 16 December 2026. It did not change code; it measured the deployed build in a browser and reported the numbers below.
+
+| Viewport | No horizontal overflow | Notes |
+|---|---|---|
+| 320 x 568 | yes | Bangkok destination page: header holds, heading wraps cleanly, filter and map panels stack, catalog line reads "3 stays found" under the Sample catalog chip with "Availability is not checked" visible |
+| 360 x 800 | yes | |
+| 375 x 812 | yes | |
+| 390 x 844 | yes | |
+| 414 x 896 | yes | |
+| 768 x 1024 | yes | |
+| 1024 x 768 | yes | |
+| 1440 x 900 | yes | |
+| 1920 x 1080 | yes | |
+
+No horizontal overflow at any of the nine widths. An empty destination submit gives an inline "Enter a destination to search." rather than failing silently.
+
+Caveat, unchanged from the rest of this file: these are automated geometry assertions in Chrome, not a physical device, iOS Safari, Firefox or assistive-technology run.
+
+The sections below were measured earlier, on the previous production alias `staysense-ai-wheat.vercel.app`. That alias is no longer the production one; the current alias is `staysense-soumyadeep.vercel.app`. Their numbers are left as they were recorded.
+
+Verified (earlier run) on the then-current production alias `https://staysense-ai-wheat.vercel.app`, deployment `b028f5a`, Chrome 159 / Playwright 1.66. Production command: `STAYSENSE_TEST_URL=https://staysense-ai-wheat.vercel.app STAYSENSE_SCREENSHOTS=/tmp/staysense-evidence npm test`.
 
 | Viewport | Explore, public HTTP 200 search, itinerary and overflow checks |
 |---|---|
