@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({channel:'chrome', args:['--no-sandbox']});
+const ctx = await b.newContext({viewport:{width:1440,height:1000}, storageState:'/tmp/state.json'});
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:4180/#itinerary',{waitUntil:'networkidle'});
+await p.waitForTimeout(2500);
+console.log('after restart:', (await p.locator('.saved-trips').textContent())?.trim().slice(0,200));
+await p.screenshot({path:'/home/sandbox/shots/acct-persist.png'});
+await p.getByRole('button',{name:'Open in the planner'}).first().click();
+await p.waitForTimeout(4000);
+console.log('reopened hash:', new URL(p.url()).hash, '| verdict:', (await p.locator('.budget-pin').textContent())?.trim().slice(0,90));
+await p.screenshot({path:'/home/sandbox/shots/acct-reopen.png'});
+await b.close();

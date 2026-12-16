@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,askTrip,estimateCountry,featuredDestinations,planBudget,planDestinations,searchCities} from './client';
+import {CatalogRateLimit,accountMe,askTrip,estimateCountry,featuredDestinations,planBudget,planDestinations,saveTrip,searchCities} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
@@ -339,6 +339,24 @@ export default function Budget() {
     return ()=>controller.abort();
   },[]);
 
+  // A trip opened from My itinerary: fill the form the visitor sees, then price it.
+  useEffect(()=>{
+    let pending=null;
+    try { pending=JSON.parse(sessionStorage.getItem('staysense:reopen')||'null'); sessionStorage.removeItem('staysense:reopen'); } catch { pending=null; }
+    if(!pending?.destination)return;
+    const next={origin:pending.origin||'bengaluru',destination:pending.destination,amount:String(pending.amount??5000),scope:pending.scope||'total',travellers:String(pending.travellers??2),days:String(pending.days??3)};
+    setForm(next);
+    setResult({status:'loading'});
+    planBudget({
+      origin:next.origin,
+      destination:next.destination,
+      budget:{amount:Number(next.amount),scope:next.scope},
+      travellers:Number(next.travellers),
+      days:Number(next.days),
+    }).then(data=>{setResult({status:'done',data});requestAnimationFrame(()=>heading.current?.focus());})
+      .catch(error=>setResult({status:'error',message:error.message,retryAt:error instanceof CatalogRateLimit?error.retryAt:0}));
+  },[]);
+
   async function submit(event) {
     event.preventDefault();
     setResult({status:'loading'});
@@ -663,6 +681,50 @@ function ItineraryPanel({plan}) {
   </section>;
 }
 
+/** Saving is an account action, so the control says what it needs first. */
+function SaveTrip({plan, budgetTotal}) {
+  const [account,setAccount]=useState({status:'loading'});
+  const [state,setState]=useState({status:'idle'});
+  useEffect(()=>{
+    let live=true;
+    accountMe().then(me=>{if(live)setAccount(me);}).catch(()=>{if(live)setAccount({status:'unreachable'});});
+    return ()=>{live=false;};
+  },[]);
+  if(account.status==='loading')return null;
+  if(account.status==='unavailable'||account.status==='unreachable')
+    return <p className="trip-save-note">{account.message||'Accounts are not switched on, so this trip cannot be saved to an account.'}</p>;
+  if(account.status==='signed_out')
+    return <p className="trip-save-note">Trips are saved to an account. <a href="#account">Sign in</a> to keep this one.</p>;
+  async function save() {
+    setState({status:'saving'});
+    const payload={
+      origin:plan.origin?.id||'bengaluru',
+      destination:plan.destination.id,
+      destination_label:plan.destination.name,
+      amount:Math.round((budgetTotal||0)/100),
+      amount_paise:budgetTotal||0,
+      scope:'total',
+      travellers:plan.travellers,
+      days:plan.days,
+      state:plan.feasibility.state,
+      state_label:plan.feasibility.label,
+      floor_paise:plan.totals.floor_paise,
+      expected_paise:plan.totals.expected_paise,
+      saved_at:new Date().toISOString(),
+    };
+    try {
+      const result=await saveTrip(`${plan.origin?.name?`${plan.origin.name} to `:''}${plan.destination.name}`, payload);
+      if(result.status==='success')setState({status:'saved',id:result.trip.id});
+      else setState({status:'error',message:result.message||'That trip could not be saved.'});
+    } catch { setState({status:'error',message:'The account service could not be reached.'}); }
+  }
+  return <div className="trip-save">
+    <button className="button subtle" type="button" onClick={save} disabled={state.status==='saving'||state.status==='saved'}>{state.status==='saving'?'Saving…':state.status==='saved'?'Saved to your account':'Save this trip'}</button>
+    {state.status==='saved'&&<a className="trip-save-note" href="#itinerary">Open My itinerary</a>}
+    {state.status==='error'&&<span className="field-error" role="alert">{state.message}</span>}
+  </div>;
+}
+
 function TripDashboard({data, plan, budgetTotal}) {
   const [tab, setTab] = useState('overview');
   const active = TABS.find(entry => entry[0] === tab);
@@ -678,6 +740,7 @@ function TripDashboard({data, plan, budgetTotal}) {
     </div>
     <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="trip-panel" tabIndex={0}>
       <h2 className="sr-only">{active ? active[1] : ''}</h2>
+      <SaveTrip plan={plan} budgetTotal={budgetTotal}/>
       {tab === 'overview' && <OverviewPanel data={data} plan={plan}/>}
       {tab === 'transport' && <TransportPanel plan={plan}/>}
       {tab === 'stays' && <StaysPanel plan={plan}/>}

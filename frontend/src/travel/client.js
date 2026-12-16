@@ -149,3 +149,27 @@ export async function featuredDestinations(signal) {
   if (!result || result.status !== 'success') throw new Error('The destination cards did not answer.');
   return result;
 }
+
+/* ---- Accounts and saved trips -------------------------------------------
+   The session lives in an HttpOnly cookie the API sets, so every call here
+   carries credentials and the page never touches the token. */
+
+async function account(path, {body, method} = {}) {
+  const response = await fetch(`${apiOrigin}/api/v1/accounts${path}`, {
+    method: method || (body ? 'POST' : 'GET'),
+    headers: body ? {'Content-Type':'application/json'} : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+    credentials: 'include',
+  });
+  let payload = {};
+  try { payload = await response.json(); } catch { /* an empty body is a failure we report below */ }
+  return { ok: response.ok, status: response.status, ...payload };
+}
+
+export const accountMe = () => account('/me');
+export const accountRegister = (email, password) => account('/register', {body:{email, password}});
+export const accountLogin = (email, password) => account('/login', {body:{email, password}});
+export const accountLogout = () => account('/logout', {body:{}});
+export const savedTrips = () => account('/trips');
+export const saveTrip = (title, payload) => account('/trips', {body:{title, payload}});
+export const deleteTrip = (id) => account(`/trips/${encodeURIComponent(id)}`, {method:'DELETE'});

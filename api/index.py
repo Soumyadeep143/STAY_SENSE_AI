@@ -25,6 +25,7 @@ from app.api.v1.gemini_endpoints import (
     get_areas,
     get_cities,
 )
+from app.accounts.routes import router as accounts_router
 from app.budget import BudgetError, cost_sources, plan_trip
 from app.providers import imagery as licensed_imagery
 from app.providers import provider_status
@@ -32,6 +33,7 @@ from app.budget.engine import destinations as budget_destinations
 from app.services.dynamic_data_loader import get_data_loader
 
 catalog = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+catalog.include_router(accounts_router)
 CATALOG_DATA = Path(__file__).resolve().parents[1] / 'backend' / 'data' / 'raw'
 
 

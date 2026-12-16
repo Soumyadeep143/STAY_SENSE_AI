@@ -6,6 +6,7 @@ const Planner=lazy(()=>import('./Planner'));
 const Budget=lazy(()=>import('./Budget'));
 const Workspace=lazy(()=>import('./Workspace'));
 const Itinerary=lazy(()=>import('./Itinerary'));
+const Account=lazy(()=>import('./Account'));
 
 /** @returns {[any[], (value: any[]) => boolean]} */
 function useStored(key) {
@@ -22,7 +23,7 @@ const readRoute=()=>{
   const [name,encoded]=window.location.hash.slice(1).split('/');
   if(name==='budget')return {name};
   if(name==='plan')return {name,encoded};
-  if(name==='itinerary' || name==='history')return {name};
+  if(name==='itinerary' || name==='history' || name==='account')return {name};
   if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}
   return {name:'explore'};
 };
@@ -73,7 +74,7 @@ export default function Shell() {
     const {hotel_name,city,country,area,price_usd}=stay;
     setPlan([...items,{id,day:1,label:hotel_name,stay:{hotel_name,city,country,area,price_usd}}],`${hotel_name} saved to Day 1.`);
   };
-  const links=[{hash:'#budget',name:'Budget planner',icon:'sliders',current:route.name==='budget'},{hash:'#plan',name:'Itinerary builder',icon:'map',current:route.name==='plan'},{hash:'#explore',name:'Explore',icon:'compass',current:['explore','destination'].includes(route.name)},{hash:'#history',name:'Recent searches',icon:'history',current:route.name==='history'},{hash:'#itinerary',name:'My itinerary',icon:'calendar',current:route.name==='itinerary'}];
+  const links=[{hash:'#budget',name:'Budget planner',icon:'sliders',current:route.name==='budget'},{hash:'#plan',name:'Itinerary builder',icon:'map',current:route.name==='plan'},{hash:'#explore',name:'Explore',icon:'compass',current:['explore','destination'].includes(route.name)},{hash:'#history',name:'Recent searches',icon:'history',current:route.name==='history'},{hash:'#itinerary',name:'My itinerary',icon:'calendar',current:route.name==='itinerary'},{hash:'#account',name:'Account',icon:'pin',current:route.name==='account'}];
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content').focus();}}>Skip to content</a>
     <header className="site-header"><div className="layout masthead"><a href="#budget" className="brand"><img src="/mark.svg" width="38" height="38" alt=""/><span>StaySense<small>TRAVEL INTELLIGENCE</small></span></a>
@@ -86,6 +87,7 @@ export default function Shell() {
       {route.name==='explore' && <Explore onSearch={search} onHistory={()=>go('#history')}/>}
       {route.name==='destination' && <Workspace key={route.place.city} destination={route.place} onSave={saveStay} saved={items.filter(i=>i.stay).map(i=>i.stay)}/>}
       {route.name==='itinerary' && <Itinerary items={items} onChange={setPlan} onExplore={()=>go('#explore')}/>}
+      {route.name==='account' && <Account/>}
       {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex={-1}>Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>search(entry)}><Icon name="pin" size={18}/>{entry.city}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
     </Suspense></PanelBoundary></main>
     <footer className="site-footer"><div className="layout footer-inner"><div><strong>StaySense</strong><p>Travel research and personal trip planning. Photographs are licensed images shown under the licence printed with each one; none is presented as a property's own room or a restaurant's own plate.</p></div><DataSources/><details><summary>Photo credits</summary><ul>{featured.map(p=><li key={p.city}><a href={p.source}>{p.city}: {p.author}</a> · <a href={p.license}>CC BY-SA</a> (resized and displayed cropped)</li>)}</ul></details></div></footer>
