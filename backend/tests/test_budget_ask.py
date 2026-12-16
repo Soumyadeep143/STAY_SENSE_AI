@@ -53,7 +53,7 @@ def test_a_destination_without_a_cost_record_is_named_rather_than_priced():
     assert result['understood']['destination'] == 'Goa'
     assert 'no cost record' in result['note']
     names = {item['name'] for item in result['alternatives']}
-    assert {'Manali', 'Mysuru', 'Hampi', 'Madikeri (Coorg)', 'Jaipur'} == names
+    assert {'Manali', 'Mysuru', 'Hampi', 'Madikeri (Coorg)', 'Jaipur', 'Udaipur'} == names
     assert 'plan' not in result
 
 
@@ -129,3 +129,15 @@ def test_the_reader_never_calls_the_engine_for_a_destination_it_lacks():
             'days': 4,
             'currency': 'INR',
         })
+
+
+def test_for_two_reads_as_two_travellers_but_for_three_days_does_not():
+    result = read('3 days in Jaipur with 12000 rupees for 2')
+    understood = result['understood']
+    assert understood['travellers'] == 2
+    assert understood['days'] == 3
+    phrases = {item['field']: item['phrase'] for item in result['reading']}
+    assert phrases['travellers'] == 'for 2'
+
+    only_days = read('4 days in Jaipur for 2 days of sightseeing')
+    assert only_days['understood']['travellers'] is None

@@ -122,6 +122,17 @@ def _travellers(text: str) -> tuple[int | None, str | None]:
         text, flags=re.IGNORECASE,
     )
     if not match:
+        # "for 2" says how many are travelling, but "for 3 days" says how long.
+        match = re.search(
+            r'\bfor\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b'
+            r'(?!\s*(?:days?|nights?|hours?|weeks?|months?|people\b))',
+            text, flags=re.IGNORECASE,
+        )
+        if not match:
+            return None, None
+        count = _number(match.group(1))
+        if count is not None and 1 <= count <= 12:
+            return count, match.group(0).strip()
         return None, None
     count = _number(match.group(1))
     if count is None:

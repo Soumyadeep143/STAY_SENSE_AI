@@ -562,6 +562,72 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "udaipur-area": {
+   "file": "udaipur-area",
+   "kind": "card",
+   "subject": "Lake Pichola ghats, Udaipur",
+   "caption": "The ghats and boats on Lake Pichola",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Arian Zwegers from Brussels, Belgium",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Udaipur,_Lal_ghat_(9710319787).jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "udaipur-hero": {
+   "file": "udaipur-hero",
+   "kind": "hero",
+   "subject": "Udaipur, Rajasthan",
+   "caption": "The City Palace above Lake Pichola",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "stay-india-budget": {
+   "file": "stay-india-budget",
+   "kind": "card",
+   "subject": "A small budget hotel room in India",
+   "caption": "A small budget room of the kind the low end of the range buys",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "shankar s. from Poona (pune), India, India",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Tiny_hotel_rooms_(7937963592).jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -569,7 +635,8 @@
   "mysore": "mysuru-palace",
   "hampi": "hampi-hero",
   "coorg": "coorg-hero",
-  "jaipur": "jaipur-hero"
+  "jaipur": "jaipur-hero",
+  "udaipur": "udaipur-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -582,7 +649,8 @@
   "mysore": "mysuru-palace-card",
   "hampi": "hampi-vittala",
   "coorg": "madikeri-area",
-  "jaipur": "jaipur-hero"
+  "jaipur": "jaipur-hero",
+  "udaipur": "udaipur-area"
  },
  "by_mode": {
   "train": "mode-train",
@@ -594,14 +662,16 @@
   "mysore": "dish-mysore",
   "hampi": "dish-hampi",
   "coorg": "dish-coorg",
-  "jaipur": "dish-jaipur"
+  "jaipur": "dish-jaipur",
+  "udaipur": "dish-jaipur"
  },
  "by_stay": {
   "manali": "stay-himachal",
   "mysore": "stay-karnataka",
   "hampi": "stay-karnataka",
   "coorg": "stay-karnataka",
-  "jaipur": "stay-karnataka"
+  "jaipur": "stay-india-budget",
+  "udaipur": "stay-india-budget"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",

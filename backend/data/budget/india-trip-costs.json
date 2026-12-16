@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T11:15:00+05:30",
+ "compiled_at": "2026-12-16T14:20:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -785,6 +785,183 @@
      "id": "Q66485",
      "url": "https://www.wikidata.org/wiki/Q66485",
      "label": "Jaipur"
+    }
+   }
+  },
+  "udaipur": {
+   "name": "Udaipur",
+   "region": "Rajasthan",
+   "country": "India",
+   "distance_from_origin_km": 2125,
+   "transport": [
+    {
+     "id": "udaipur-train",
+     "mode": "train",
+     "label": "Train 19668 UDZ Humsafar Express, Bengaluru to Udaipur City",
+     "per_person_one_way": {
+      "low": 73500,
+      "high": 197000
+     },
+     "duration_hours": 39,
+     "legs": [
+      "Bengaluru to Udaipur City by train, about 39 hours on the one direct service"
+     ],
+     "basis": "Published mail/express fare table for Ksr Bengaluru to Udaipur City, 2,125 km: sleeper Rs 735 and 3AC Rs 1,970 per adult, one way. One direct train runs on this pair",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/udaipur-city-UDZ",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper (SL), per adult, one way",
+       "text": "Rs 735"
+      },
+      {
+       "label": "3AC (3A), per adult, one way",
+       "text": "Rs 1,970"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "udaipur-budget-room",
+     "label": "Budget guesthouse room, old city",
+     "per_room_night": {
+      "low": 35000,
+      "high": 120000
+     },
+     "basis": "Budget-band listings on the Udaipur page: Rs 350 for a basic room, from Rs 650 and Rs 800 for old-city guesthouses, and Rs 1,200 for a double",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Udaipur",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Basic room",
+       "text": "Rs 350"
+      },
+      {
+       "label": "Old-city guesthouse double, from",
+       "text": "Rs 650 to Rs 1,200"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 30000,
+    "high": 60000,
+    "basis": "Two budget meals a day from the prices listed: thalis Rs 140-150, an unlimited thali Rs 150, main dishes Rs 50-350",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Udaipur",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Thali",
+      "text": "Rs 140 to 150"
+     },
+     {
+      "label": "Main dishes",
+      "text": "Rs 50 to 350"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 10000,
+    "high": 20000,
+    "basis": "A tuk-tuk trip in the city is listed at about Rs 50 and should not exceed Rs 100; four trips a day divided between two travellers",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Udaipur",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Tuk-tuk within the city",
+      "text": "about Rs 50, never more than Rs 100"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "udaipur-city-palace",
+     "label": "City Palace museum",
+     "fee_per_person": {
+      "low": 40000,
+      "high": 40000
+     },
+     "basis": "City Palace museum entry is Rs 400 for an adult; the grounds alone are Rs 30",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Udaipur",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 24.576,
+      "lon": 73.683,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q2723521",
+       "url": "https://www.wikidata.org/wiki/Q2723521",
+       "label": "City Palace, Udaipur"
+      }
+     },
+     "published": [
+      {
+       "label": "City Palace museum, adult",
+       "text": "Rs 400"
+      }
+     ]
+    },
+    {
+     "id": "udaipur-city-palace-grounds",
+     "label": "City Palace grounds and terraces",
+     "fee_per_person": {
+      "low": 3000,
+      "high": 3000
+     },
+     "basis": "The palace grounds without the museum are listed at Rs 30, through the south entrance gate",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Udaipur",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 24.576,
+      "lon": 73.683,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q2723521",
+       "url": "https://www.wikidata.org/wiki/Q2723521",
+       "label": "City Palace, Udaipur"
+      }
+     },
+     "published": [
+      {
+       "label": "City Palace grounds, adult",
+       "text": "Rs 30"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 24.58333,
+    "lon": 73.68333,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q200340",
+     "url": "https://www.wikidata.org/wiki/Q200340",
+     "label": "Udaipur"
     }
    }
   }
