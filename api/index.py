@@ -119,6 +119,88 @@ async def public_areas(city: str = Query(min_length=1,max_length=100), country: 
     areas = [area for area in response['areas'] if area in valid]
     return {'status':'success', 'areas':areas, 'count':len(areas)}
 
+@catalog.get('/api/v1/travel/recommendations/{country}/{city}')
+async def public_recommendations(country: str, city: str, min_price: float | None = None, max_price: float | None = None, solo_female: bool = False, family: bool = False):
+    # The documented route the public function did not serve: it answered 404 while the
+    # inventory behind it existed. It reads the same sample rows the search serves and adds
+    # no model call, so a visitor gets the catalog rather than an error. Availability is
+    # never claimed: every row says data_kind sample and availability not_checked.
+    rows = get_data_loader().get_hotels({'country': country, 'city': city})
+    hotels = []
+    for stay in rows:
+        if not valid_stay(stay):
+            continue
+        nightly, rating = numeric(stay.get('price_usd')), numeric(stay.get('rating'))
+        if min_price is not None and nightly < min_price:
+            continue
+        if max_price is not None and nightly > max_price:
+            continue
+        if solo_female and str(stay.get('solo_female_safe', '')).lower() not in ('yes', 'true', '1'):
+            continue
+        if family and str(stay.get('family_friendly', '')).lower() not in ('yes', 'true', '1'):
+            continue
+        hotels.append({**{key: stay.get(key) for key in PUBLIC_STAY_FIELDS}, 'data_kind': 'sample', 'availability': 'not_checked', 'bookable': False})
+    hotels.sort(key=lambda h: (-(numeric(h.get('rating')) or 0), numeric(h.get('price_usd')) or 0))
+    return {
+        'status': 'success' if hotels else 'no_results',
+        'country': country,
+        'city': city,
+        'total_results': len(hotels),
+        'hotels': hotels,
+        'source': sample_source(),
+    }
+
+
+@catalog.get('/api/v1/travel/area/{country}/{city}/{area}')
+async def public_area(country: str, city: str, area: str):
+    # Same reason as the recommendations route: documented, previously 404. The safety score
+    # is the file's own number, labelled as sample; nothing here is a live reading.
+    loader = get_data_loader()
+    rows = loader.get_hotels_by_area(country, city, area)
+    hotels = [
+        {**{key: stay.get(key) for key in PUBLIC_STAY_FIELDS}, 'data_kind': 'sample', 'availability': 'not_checked', 'bookable': False}
+        for stay in rows
+        if valid_stay(stay)
+    ]
+    safety = loader.get_area_safety_score(country, city, area)
+    return {
+        'status': 'success' if hotels else 'no_results',
+        'location': {'area': area, 'city': city, 'country': country},
+        'total_results': len(hotels),
+        'hotels': hotels,
+        'safety_info': safety,
+        'source': sample_source(),
+    }
+
+
+@catalog.get('/api/v1/travel/hotels/comparison')
+async def public_comparison(hotel_ids: list[str] = Query(default=[])):
+    # A comparison of sample rows, with the metrics computed from the same numbers the rows
+    # show. No price is presented as an offer and nothing is bookable.
+    all_rows = get_data_loader().get_hotels()
+    comparison = []
+    for name in hotel_ids:
+        stay = next((row for row in all_rows if row.get('hotel_name') == name), None)
+        if stay is None or not valid_stay(stay):
+            continue
+        comparison.append({**{key: stay.get(key) for key in PUBLIC_STAY_FIELDS}, 'data_kind': 'sample', 'availability': 'not_checked', 'bookable': False})
+    if not comparison:
+        return {'status': 'no_results', 'message': 'No sample hotels matched those names.', 'comparison': []}
+    prices = [numeric(row.get('price_usd')) or 0 for row in comparison]
+    ratings = [numeric(row.get('rating')) or 0 for row in comparison]
+    return {
+        'status': 'success',
+        'comparison': comparison,
+        'comparison_metrics': {
+            'price_range': f"${min(prices):.0f}-${max(prices):.0f}",
+            'avg_rating': round(sum(ratings) / len(ratings), 2),
+            'cheapest': min(comparison, key=lambda row: numeric(row.get('price_usd')) or 0).get('hotel_name'),
+            'highest_rated': max(comparison, key=lambda row: numeric(row.get('rating')) or 0).get('hotel_name'),
+        },
+        'source': sample_source(),
+    }
+
+
 @catalog.post('/api/v1/travel/search/advanced')
 async def public_search(request: PublicSearch):
     # A city-scoped catalog page has fewer rows than the existing handler cap.

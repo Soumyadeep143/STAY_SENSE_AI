@@ -74,3 +74,25 @@ def test_public_country_list_comes_from_the_rows_the_search_serves():
     assert len(data['countries']) == 33  # the 68 cities fall inside 33 countries
     japan = client.post('/api/v1/travel/search/advanced', json={'country': 'Japan', 'city': 'Kyoto'}).json()
     assert japan['hotels'] and all(hotel['country'] == 'Japan' for hotel in japan['hotels'])
+
+
+def test_documented_catalog_routes_answer_on_the_public_function():
+    """The three routes that answered 404 on the deployment.
+
+    Each was documented, had inventory behind it, and returned 404 from the public function
+    because the adapter never served it. They answer from the sample rows and say so.
+    """
+    hotels = client.get('/api/v1/travel/recommendations/India/Goa').json()
+    assert hotels['status'] == 'success' and hotels['hotels']
+    assert all(h['data_kind'] == 'sample' and h['availability'] == 'not_checked' for h in hotels['hotels'])
+
+    area = client.get('/api/v1/travel/area/India/Goa/Candolim').json()
+    assert area['status'] == 'success' and area['hotels']
+    assert area['safety_info']['safety_score']
+
+    names = [h['hotel_name'] for h in hotels['hotels'][:2]]
+    query = '&'.join('hotel_ids=' + name.replace(' ', '%20') for name in names)
+    comparison = client.get('/api/v1/travel/hotels/comparison?' + query).json()
+    assert comparison['status'] == 'success'
+    assert comparison['comparison_metrics']['price_range'].startswith('$')
+    assert all(row['bookable'] is False for row in comparison['comparison'])
