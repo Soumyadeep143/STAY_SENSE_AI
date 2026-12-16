@@ -343,6 +343,7 @@
   .print-plan .day-list,.print-plan .timeline{display:block!important;columns:1!important}
   .print-plan .print-costs,.print-plan .print-days{display:block;padding-left:18px}
   .print-plan .print-cost p,.print-plan .print-day p{margin:2px 0}
+  .print-plan .src-date,.print-plan .cost-source{white-space:nowrap}
   .print-plan .status-chip{border:1px solid #999;padding:0 4px;font-size:.75rem}
   body{background:#fff;color:#111}
   .print-plan h1{font-size:1.5rem;margin:0 0 6px}
