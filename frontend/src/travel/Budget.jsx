@@ -695,10 +695,20 @@ function ItineraryPanel({plan}) {
     </div>
     <ol className="day-list">
       {itinerary.days.map(day => <li key={day.day}>
-        <h4>Day {day.day}</h4>
-        <ul>{day.items.map(item => <li key={item.title} data-kind={item.kind}><strong>{item.title}</strong><span className="cost-basis">{item.detail}</span></li>)}</ul>
+        <h4>Day {day.day}<span className="day-cost">{span(day.cost.total_low_paise, day.cost.total_high_paise)} on this day</span></h4>
+        <ul>{day.items.map(item => <li key={item.title} data-kind={item.kind}>
+          <strong>{item.title}</strong><span className="cost-basis">{item.detail}</span>
+          {item.hours_status === 'published' && <p className="day-hours">Open {item.hours}, as listed by <a href={item.hours_source?.url} target="_blank" rel="noreferrer">{item.hours_source?.publisher}</a> on {item.hours_source?.retrieved_at}.</p>}
+          {item.hours_status !== 'published' && item.hours_note && <p className="day-hours day-gap">{item.hours_note}</p>}
+          {item.alternatives?.length > 0 && <ul className="day-alts">
+            {item.alternatives.map(option => <li key={option.label}>{option.label} · {span(option.per_person_one_way_low_paise, option.per_person_one_way_high_paise)} per person one way · {option.duration_hours} hours</li>)}
+          </ul>}
+          {item.alternatives_note && <p className="day-hours">{item.alternatives_note}</p>}
+        </li>)}</ul>
+        <p className="day-cost-note">{span(day.cost.subtotal_low_paise, day.cost.subtotal_high_paise)} of documented costs plus {plan.contingency_percent} per cent contingency {span(day.cost.contingency_low_paise, day.cost.contingency_high_paise)}: {span(day.cost.total_low_paise, day.cost.total_high_paise)}</p>
       </li>)}
     </ol>
+    <p className="cost-basis">{itinerary.cost_note}</p>
   </section>;
 }
 
@@ -709,8 +719,12 @@ function PrintPlan({plan}) {
     <section className="budget-block"><h3>Day by day</h3>
       <ol className="print-days">
         {itinerary.days.map(day => <li className="print-day" key={day.day}>
-          <h4>Day {day.day}</h4>
-          <ul>{day.items.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="cost-basis">{item.detail}</span></li>)}</ul>
+          <h4>Day {day.day} · {span(day.cost.total_low_paise, day.cost.total_high_paise)}</h4>
+          <ul>{day.items.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="cost-basis">{item.detail}</span>
+            {item.hours_status === 'published' && <span className="cost-basis"> Open {item.hours}, as listed by {item.hours_source?.publisher} on {item.hours_source?.retrieved_at}.</span>}
+            {item.hours_status !== 'published' && item.hours_note && <span className="cost-basis"> {item.hours_note}</span>}
+            {item.alternatives?.map(option => <span className="cost-basis" key={option.label}> Also documented: {option.label}, {span(option.per_person_one_way_low_paise, option.per_person_one_way_high_paise)} per person one way, {option.duration_hours} hours.</span>)}
+          </li>)}</ul>
         </li>)}
       </ol>
     </section>

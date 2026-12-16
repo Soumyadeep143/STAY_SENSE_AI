@@ -282,3 +282,18 @@ test('a shared link carries the trip and re-prices it on load, and the plan prin
   await expect(page.locator('.budget-form')).toBeHidden();
   await page.emulateMedia({media:'screen'});
 });
+
+test('each day carries its own cost and only the hours a source publishes',async({page})=>{
+  await page.goto('/#budget?d=udaipur&b=12000&t=2&n=3');
+  await page.getByRole('tab',{name:'Itinerary'}).click();
+  const days=page.locator('.day-list > li');
+  await expect(days).toHaveCount(3);
+  for (const cost of await page.locator('.day-cost').all()) {
+    await expect(cost).toContainText('₹');
+  }
+  // Udaipur's City Palace listing publishes hours, so the day says where they came from.
+  const listed=page.locator('.day-hours').filter({hasText:'as listed by'});
+  await expect(listed.first()).toContainText('Wikivoyage');
+  // Only one service is documented for this pair, and the plan says so rather than implying a choice.
+  await expect(page.locator('.day-hours').filter({hasText:'only service the dataset documents'})).toHaveCount(1);
+});

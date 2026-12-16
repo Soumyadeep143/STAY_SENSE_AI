@@ -331,6 +331,11 @@
 .trip-share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .share-link{flex:1 1 320px;min-width:0;font-size:.78rem;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:#33463d}
 .print-plan{display:none}
+.day-cost{margin-left:10px;font-size:.82rem;font-weight:400;color:var(--muted,#5b6b62)}
+.day-hours{margin:4px 0 0;font-size:.83rem;color:#42574c}
+.day-hours.day-gap{color:#7a5a20}
+.day-alts{margin:6px 0 0;padding-left:16px;font-size:.83rem;color:#42574c}
+.day-cost-note{margin:8px 0 0;font-size:.82rem;color:#42574c}
 @media print{
   .site-header,.site-footer,.trip-tabs,.trip-save,.trip-share,.budget-pin-wrap,.toast-container,.skip,
   .workspace-top,.ask-box,.city-search,.country-estimate,.budget-form,.workspace-sidebar{display:none!important}

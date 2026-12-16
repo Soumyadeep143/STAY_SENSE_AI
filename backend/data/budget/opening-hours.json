@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "retrieved_at": "2026-12-16",
+  "hours": {
+    "manali:manali-hadimba": {
+      "destination": "manali",
+      "sight": "manali-hadimba",
+      "label": "Hadimba Temple, Van Vihar and Mall Road",
+      "listed_as": "Hidimba Temple",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Manali",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "manali:manali-rohtang-permit": {
+      "destination": "manali",
+      "sight": "manali-rohtang-permit",
+      "label": "Rohtang Pass permit",
+      "listed_as": "Rohtang Pass",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Manali",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "mysore:mysore-palace": {
+      "destination": "mysore",
+      "sight": "mysore-palace",
+      "label": "Mysuru Palace entrance",
+      "listed_as": "Mysore Palace",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Mysore",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "hampi:hampi-asi-ticket": {
+      "destination": "hampi",
+      "sight": "hampi-asi-ticket",
+      "label": "ASI ticket: Vittala Temple, Lotus Mahal and Elephant Stables",
+      "listed_as": "Elephant Stables",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Hampi",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "jaipur:jaipur-amber": {
+      "destination": "jaipur",
+      "sight": "jaipur-amber",
+      "label": "Amber Fort",
+      "listed_as": "Amber Fort",
+      "hours": "8AM-6PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Jaipur",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "jaipur:jaipur-jantar-mantar": {
+      "destination": "jaipur",
+      "sight": "jaipur-jantar-mantar",
+      "label": "Jantar Mantar",
+      "listed_as": "Jantar Mantar",
+      "hours": "9AM-5PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Jaipur",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "jaipur:jaipur-hawa-mahal": {
+      "destination": "jaipur",
+      "sight": "jaipur-hawa-mahal",
+      "label": "Hawa Mahal",
+      "listed_as": "Hawa Mahal",
+      "hours": "9AM-5PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Jaipur",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "udaipur:udaipur-city-palace": {
+      "destination": "udaipur",
+      "sight": "udaipur-city-palace",
+      "label": "City Palace museum",
+      "listed_as": "Udaipur City Palace",
+      "hours": "9:30AM-5:30PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Udaipur",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "udaipur:udaipur-city-palace-grounds": {
+      "destination": "udaipur",
+      "sight": "udaipur-city-palace-grounds",
+      "label": "City Palace grounds and terraces",
+      "listed_as": "Udaipur City Palace",
+      "hours": "9:30AM-5:30PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Udaipur",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "varanasi:varanasi-lal-khan-tomb": {
+      "destination": "varanasi",
+      "sight": "varanasi-lal-khan-tomb",
+      "label": "Lal Khan Tomb and Rajghat",
+      "listed_as": "Rajghat",
+      "hours": "9AM - 5PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Varanasi",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "varanasi:varanasi-ghats-walk": {
+      "destination": "varanasi",
+      "sight": "varanasi-ghats-walk",
+      "label": "The ghats along the Ganges",
+      "listed_as": "Kashi Vishwanath Temple",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Varanasi",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "amritsar:amritsar-golden-temple": {
+      "destination": "amritsar",
+      "sight": "amritsar-golden-temple",
+      "label": "Golden Temple complex",
+      "listed_as": "Golden Temple Complex",
+      "hours": "The complex is open 24/7, and is worth visiting twice: once during the day, once at night, when it's beautifully lit up. It is especially a delight at sunset when after a rainy day the sun shines through the clouds and swathes the place into a golden glow.",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Amritsar",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "amritsar:amritsar-jallianwala": {
+      "destination": "amritsar",
+      "sight": "amritsar-jallianwala",
+      "label": "Jallianwala Bagh",
+      "listed_as": "Jallianwala Bagh",
+      "hours": "Daily 6AM-6PM (summer), 7AM-5PM (winter)",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Amritsar",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "amritsar:amritsar-gobindgarh": {
+      "destination": "amritsar",
+      "sight": "amritsar-gobindgarh",
+      "label": "Gobindgarh Fort",
+      "listed_as": "Gobindgarh Fort",
+      "hours": "Daily 10AM\u201310PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Amritsar",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "rishikesh:rishikesh-chaurasi-kutia": {
+      "destination": "rishikesh",
+      "sight": "rishikesh-chaurasi-kutia",
+      "label": "Chaurasi Kutia, the Beatles Ashram",
+      "listed_as": "Chaurasi Kutia",
+      "hours": "Daily 09:00\u201316:00",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "rishikesh:rishikesh-bharat-mandir": {
+      "destination": "rishikesh",
+      "sight": "rishikesh-bharat-mandir",
+      "label": "Bharat Mandir and the riverfront",
+      "listed_as": "Bharat Mandir",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "shimla:shimla-jakhu-ropeway": {
+      "destination": "shimla",
+      "sight": "shimla-jakhu-ropeway",
+      "label": "Jakhu Ropeway",
+      "listed_as": "Jakhoo Temple",
+      "hours": "Open every day",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Shimla",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "shimla:shimla-state-museum": {
+      "destination": "shimla",
+      "sight": "shimla-state-museum",
+      "label": "Himachal State Museum",
+      "listed_as": "Himachal State Museum",
+      "hours": "Open Tue-Sun, 10AM-5PM",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Shimla",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "shimla:shimla-photo-gallery": {
+      "destination": "shimla",
+      "sight": "shimla-photo-gallery",
+      "label": "Photo Art Gallery",
+      "listed_as": "Photo Art Gallery",
+      "hours": null,
+      "hours_status": "not_published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Shimla",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "munnar:munnar-tea-museum": {
+      "destination": "munnar",
+      "sight": "munnar-tea-museum",
+      "label": "KDHP Tea Museum",
+      "listed_as": "KDHP Tea Museum",
+      "hours": "Tue-Sun 09:00-17:00",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Munnar",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "munnar:munnar-floriculture": {
+      "destination": "munnar",
+      "sight": "munnar-floriculture",
+      "label": "Floriculture Centre",
+      "listed_as": "Floriculture Centre",
+      "hours": "Daily 08:00-18:00",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Munnar",
+        "retrieved_at": "2026-12-16"
+      }
+    },
+    "munnar:munnar-kathakali": {
+      "destination": "munnar",
+      "sight": "munnar-kathakali",
+      "label": "Kathakali and Kalarippayattu performance",
+      "listed_as": "Kathakali and Kalarippayattu performances",
+      "hours": "16:00-22:00",
+      "hours_status": "published",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Munnar",
+        "retrieved_at": "2026-12-16"
+      }
+    }
+  }
+}

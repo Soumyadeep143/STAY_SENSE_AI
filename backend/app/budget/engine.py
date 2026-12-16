@@ -20,6 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from . import hours as hours_provider
 from ..providers import imagery as imagery_provider
 from ..providers import provider_status
 
@@ -647,6 +648,7 @@ def _sections(
 
     attractions = []
     for sight in raw["sightseeing"]:
+        listed_hours = hours_provider.hours_line(destination.id, sight["id"])
         fee_low = sight["fee_per_person"]["low"]
         fee_high = sight["fee_per_person"]["high"]
         attractions.append(
@@ -664,6 +666,10 @@ def _sections(
                 "published": sight.get("published", []),
                 "coords": sight.get("coords"),
                 "image": imagery_provider.sightseeing_image(sight["id"]),
+                "hours": listed_hours["hours"],
+                "hours_status": listed_hours["hours_status"],
+                "hours_note": listed_hours["hours_note"],
+                "hours_source": listed_hours["hours_source"],
             }
         )
 
@@ -690,6 +696,80 @@ def _sections(
     }
 
 
+def _day_costs(
+    plan: dict[str, Any],
+    days: int,
+    nights: int,
+    travellers: int,
+    placement: dict[str, int],
+) -> list[dict[str, Any]]:
+    """Split the cost lines across the days so the days add up to the plan total.
+
+    The allocation rule is arithmetic on the published lines, not a new estimate:
+    the return fare is one documented one-way fare per traveller on the first and the
+    last day, a night's room band sits on the day it is slept, and food, local travel
+    and a sight's entry fee sit on the day they are used. Contingency is 10 per cent
+    of the trip subtotal, split per day and trued up on the last day, so the days sum
+    to exactly the floor and the expected total the plan states.
+    """
+    rows: list[dict[str, Any]] = [{"day": day, "items": [], "subtotal_low_paise": 0, "subtotal_high_paise": 0}
+                                  for day in range(1, days + 1)]
+
+    def add(day: int, label: str, category: str, low: int, high: int) -> None:
+        row = rows[day - 1]
+        row["items"].append({"label": label, "category": category, "low_paise": low, "high_paise": high})
+        row["subtotal_low_paise"] += low
+        row["subtotal_high_paise"] += high
+
+    cheapest = next(
+        (option for option in plan["transport"]["options"] if option["id"] == plan["transport"]["cheapest_option_id"]),
+        plan["transport"]["options"][0],
+    )
+    one_way_low = cheapest["per_person_one_way_low_paise"] * travellers
+    one_way_high = cheapest["per_person_one_way_high_paise"] * travellers
+    add(1, f"Outbound: {cheapest['label']}", "transport", one_way_low, one_way_high)
+    if days > 1:
+        add(days, f"Return: {cheapest['label']}", "transport", one_way_low, one_way_high)
+    else:
+        add(1, f"Return: {cheapest['label']}", "transport", one_way_low, one_way_high)
+
+    for line in plan["lines"]:
+        category = line["category"]
+        if category == "accommodation":
+            per_night_low = line["amount_low_paise"] // max(1, nights)
+            per_night_high = line["amount_high_paise"] // max(1, nights)
+            for night in range(1, min(nights, days) + 1):
+                add(night, f"Night {night} room band", "accommodation", per_night_low, per_night_high)
+            leftover_nights = max(0, nights - days)
+            if leftover_nights:
+                add(days, f"{leftover_nights} further night{'s' if leftover_nights != 1 else ''}", "accommodation",
+                    per_night_low * leftover_nights, per_night_high * leftover_nights)
+        elif category in ("food", "local_transport"):
+            per_day_low = line["amount_low_paise"] // days
+            per_day_high = line["amount_high_paise"] // days
+            label = "Food for the day" if category == "food" else "Local transport for the day"
+            for day in range(1, days + 1):
+                add(day, label, category, per_day_low, per_day_high)
+        elif category == "sightseeing":
+            day = placement.get(line.get("record_id"), days)
+            add(day, line["label"], category, line["amount_low_paise"], line["amount_high_paise"])
+
+    contingency_low = plan["totals"]["contingency_low_paise"]
+    contingency_high = plan["totals"]["contingency_high_paise"]
+    allocated_low = allocated_high = 0
+    for row in rows[:-1]:
+        row["contingency_low_paise"] = row["subtotal_low_paise"] * plan["contingency_percent"] // 100
+        row["contingency_high_paise"] = row["subtotal_high_paise"] * plan["contingency_percent"] // 100
+        allocated_low += row["contingency_low_paise"]
+        allocated_high += row["contingency_high_paise"]
+    rows[-1]["contingency_low_paise"] = contingency_low - allocated_low
+    rows[-1]["contingency_high_paise"] = contingency_high - allocated_high
+    for row in rows:
+        row["total_low_paise"] = row["subtotal_low_paise"] + row["contingency_low_paise"]
+        row["total_high_paise"] = row["subtotal_high_paise"] + row["contingency_high_paise"]
+    return rows
+
+
 def _itinerary(
     destination: Destination,
     travellers: int,
@@ -699,14 +779,29 @@ def _itinerary(
     attractions: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """A shape for the days built only from what the dataset holds: the journey,
-    the nights, and the sights. No times are claimed and nothing is booked."""
+    the nights, the sights with their listed hours, and what each day costs.
+    No clock times are invented and nothing is booked."""
+    options = plan["transport"]["options"]
     cheapest = next(
-        (option for option in plan["transport"]["options"] if option["id"] == plan["transport"]["cheapest_option_id"]),
-        plan["transport"]["options"][0],
+        (option for option in options if option["id"] == plan["transport"]["cheapest_option_id"]),
+        options[0],
     )
+    others = [
+        {
+            "label": option["label"],
+            "duration_hours": option["duration_hours"],
+            "per_person_one_way_low_paise": option["per_person_one_way_low_paise"],
+            "per_person_one_way_high_paise": option["per_person_one_way_high_paise"],
+            "basis": option["basis"],
+            "source": option["source"],
+        }
+        for option in options
+        if option["id"] != cheapest["id"]
+    ]
     paid = [item for item in attractions if not item["free"]]
     free = [item for item in attractions if item["free"]]
     queue = free + paid
+    placement: dict[str, int] = {}
     out_days = []
     for day in range(1, days + 1):
         items = []
@@ -717,6 +812,13 @@ def _itinerary(
                     "title": cheapest["label"],
                     "detail": f"{cheapest['duration_hours']} hours each way by the cheapest documented route. "
                     + " ".join(cheapest["legs"]),
+                    "alternatives": others,
+                    "alternatives_note": (
+                        "Other documented services on this pair, with their own published fares."
+                        if others
+                        else "This is the only service the dataset documents for this pair. "
+                        "Other departures were not read, so the plan does not offer them."
+                    ),
                 }
             )
             items.append(
@@ -728,7 +830,18 @@ def _itinerary(
             )
         if queue:
             sight = queue.pop(0)
-            items.append({"kind": "sight", "title": sight["label"], "detail": sight["basis"]})
+            placement[sight["id"]] = day
+            items.append(
+                {
+                    "kind": "sight",
+                    "title": sight["label"],
+                    "detail": sight["basis"],
+                    "hours": sight.get("hours"),
+                    "hours_status": sight.get("hours_status"),
+                    "hours_note": sight.get("hours_note"),
+                    "hours_source": sight.get("hours_source"),
+                }
+            )
         if day == days:
             items.append(
                 {
@@ -738,13 +851,26 @@ def _itinerary(
                 }
             )
         out_days.append({"day": day, "items": items})
+
+    costs = _day_costs(plan, days, nights, travellers, placement)
+    for entry, row in zip(out_days, costs):
+        entry["cost"] = row
     return {
         "days": out_days,
         "note": (
             "A suggested shape for the days, built from the journey, the nights and the sights in the "
-            "dataset. No times, opening hours or bookings are claimed."
+            "dataset. No times or bookings are claimed; where a source publishes opening hours they are "
+            "shown, and where it does not the plan says so."
+        ),
+        "cost_note": (
+            "Each day carries the share of the documented costs it uses: one one-way fare per traveller "
+            "on the first and last day, a night's room band on the day it is slept, food and local travel "
+            "per day, and a sight's entry fee on the day it is listed. Contingency is 10 per cent of the "
+            "trip subtotal, split across the days and trued up on the last one, so the days add up to the "
+            "same floor and expected total as the breakdown above."
         ),
     }
+
 
 def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
     """Answer one budget question. Pure function of the request and the dataset."""
