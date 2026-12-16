@@ -59,7 +59,7 @@ def test_search_finds_by_city_and_by_country_biggest_first():
 def test_coverage_reports_the_numbers_the_product_promises():
     coverage = catalog.coverage()
     assert coverage['searchable_destinations'] == coverage['tier_one_cities'] + coverage['tier_two_cities'] + coverage['tier_three_cities']
-    assert coverage['tier_one_cities'] == 8
+    assert coverage['tier_one_cities'] == 9
     assert coverage['countries_with_a_price_index'] >= 150
     assert len(coverage['non_indian_sample']) == 20
     for city in coverage['non_indian_sample']:

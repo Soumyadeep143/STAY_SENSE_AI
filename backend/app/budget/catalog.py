@@ -84,7 +84,11 @@ def _with_tier(city: dict) -> dict:
     record["evidence_label"] = TIER_LABEL[tier]
     if tier == TIER_ONE:
         destination = city.get("priced_destination") or priced_cities()[city["name"].lower()]
-        record["evidence_note"] = f"Dated cost record for {destination.name}."
+        record["evidence_note"] = (
+            f"Dated cost record for {destination.name}, a named place with its own record, not a GeoNames city."
+            if city.get("named_place") else f"Dated cost record for {destination.name}."
+        )
+        record["catalogue_row"] = "named place" if city.get("named_place") else "GeoNames city"
         record["destination_id"] = destination.id
         record["starting_price"] = engine.starting_price(destination)
     elif tier == TIER_TWO:
@@ -124,6 +128,7 @@ def _indexed() -> list[dict]:
             "population": 0,
             "timezone": "Asia/Kolkata",
             "priced_destination": destination,
+            "named_place": True,
         })
     return indexed
 

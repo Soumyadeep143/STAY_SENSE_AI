@@ -1,7 +1,7 @@
 {
  "version": 1,
  "currency": "INR",
- "compiled_at": "2026-12-16T14:28:00+05:30",
+ "compiled_at": "2026-12-16T14:33:00+05:30",
  "note": "Every figure below is a dated public listing or a government-published tariff, not a live fare, a live availability check or a quote. Each record carries its own source URL, the date the page was read, and a status. Figures marked indicative are computed from the record named in their basis.",
  "origins": {
   "bengaluru": {
@@ -1374,6 +1374,202 @@
      "label": "Amritsar"
     }
    }
+  },
+  "rishikesh": {
+   "name": "Rishikesh",
+   "region": "Uttarakhand",
+   "country": "India",
+   "distance_from_origin_km": 2511,
+   "transport": [
+    {
+     "id": "rishikesh-train-haridwar",
+     "mode": "train+bus",
+     "label": "Train to Delhi, train to Haridwar, then road to Rishikesh",
+     "per_person_one_way": {
+      "low": 93500,
+      "high": 253500
+     },
+     "duration_hours": 32,
+     "legs": [
+      "Bengaluru to New Delhi by train, about 24 to 34 hours",
+      "New Delhi to Haridwar by train, about 4 to 5 hours",
+      "Haridwar to Rishikesh, about 25 km by road"
+     ],
+     "basis": "Two published fare tables added together: Ksr Bengaluru to New Delhi, 2,281 km, sleeper Rs 765 and 3AC Rs 2,040; New Delhi to Haridwar, 230 km, sleeper Rs 170 and 3AC Rs 495. Total sleeper Rs 935 and 3AC Rs 2,535 per adult, one way. The last 25 km to Rishikesh is by road and its fare is not in this record",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "erail.in, IRCTC fare table",
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Sleeper, Bengaluru to New Delhi",
+       "text": "Rs 765"
+      },
+      {
+       "label": "Sleeper, New Delhi to Haridwar",
+       "text": "Rs 170"
+      },
+      {
+       "label": "3AC, Bengaluru to New Delhi",
+       "text": "Rs 2,040"
+      },
+      {
+       "label": "3AC, New Delhi to Haridwar",
+       "text": "Rs 495"
+      }
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "id": "rishikesh-budget-room",
+     "label": "Budget guesthouse room",
+     "per_room_night": {
+      "low": 10000,
+      "high": 75000
+     },
+     "basis": "Budget-band listings on the Rishikesh page: hotels start as low as Rs 100, rooms at Rs 300-400 and from Rs 200, a double at Rs 600-750, and Rs 350-900 in the same band",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+      "retrieved_at": "2026-12-16"
+     },
+     "published": [
+      {
+       "label": "Cheapest rooms",
+       "text": "from Rs 100"
+      },
+      {
+       "label": "Rooms",
+       "text": "Rs 300 to 400"
+      },
+      {
+       "label": "Double room",
+       "text": "Rs 600 to 750"
+      }
+     ]
+    }
+   ],
+   "food_per_person_day": {
+    "low": 15000,
+    "high": 40000,
+    "basis": "Budget eating from the thalis starting at Rs 100, dishes under Rs 100 in the cafes, and meals listed at Rs 10-200",
+    "status": "third_party_listed",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Thali",
+      "text": "from Rs 100"
+     },
+     {
+      "label": "Cafe dishes",
+      "text": "under Rs 100"
+     }
+    ]
+   },
+   "local_transport_per_person_day": {
+    "low": 8000,
+    "high": 20000,
+    "basis": "Shared-auto fares listed at Rs 10 to Janki Setu and Rs 20-25 to Tapovan; four trips a day divided between two travellers",
+    "status": "indicative",
+    "source": {
+     "publisher": "Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+     "retrieved_at": "2026-12-16"
+    },
+    "published": [
+     {
+      "label": "Auto to Janki Setu",
+      "text": "Rs 10"
+     },
+     {
+      "label": "Auto to Tapovan",
+      "text": "Rs 20 to 25"
+     }
+    ]
+   },
+   "sightseeing": [
+    {
+     "id": "rishikesh-chaurasi-kutia",
+     "label": "Chaurasi Kutia, the Beatles Ashram",
+     "fee_per_person": {
+      "low": 15000,
+      "high": 15000
+     },
+     "basis": "Entry is listed at Rs 150 for Indians and Rs 600 for foreign visitors",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 30.1147,
+      "lon": 78.3142,
+      "source": {
+       "publisher": "Wikidata",
+       "id": "Q55605098",
+       "url": "https://www.wikidata.org/wiki/Q55605098",
+       "label": "Chaurasi Kutia"
+      }
+     },
+     "published": [
+      {
+       "label": "Chaurasi Kutia, Indian adult",
+       "text": "Rs 150"
+      }
+     ]
+    },
+    {
+     "id": "rishikesh-bharat-mandir",
+     "label": "Bharat Mandir and the riverfront",
+     "fee_per_person": {
+      "low": 0,
+      "high": 0
+     },
+     "basis": "Bharat Mandir is listed with no entry charge, and the ghats and bridges are public riverfront",
+     "status": "third_party_listed",
+     "source": {
+      "publisher": "Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+      "retrieved_at": "2026-12-16"
+     },
+     "coords": {
+      "lat": 30.10612,
+      "lon": 78.30205,
+      "source": {
+       "publisher": "Wikivoyage",
+       "id": "Rishikesh",
+       "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+       "label": "Bharat Mandir, Rishikesh"
+      }
+     },
+     "published": [
+      {
+       "label": "Bharat Mandir",
+       "text": "no entry charge listed"
+      }
+     ]
+    }
+   ],
+   "coords": {
+    "lat": 30.1,
+    "lon": 78.3,
+    "source": {
+     "publisher": "Wikidata",
+     "id": "Q502141",
+     "url": "https://www.wikidata.org/wiki/Q502141",
+     "label": "Rishikesh"
+    }
+   },
+   "catalogue_note": "A named place with its own cost record, not a GeoNames city."
   }
  }
 }

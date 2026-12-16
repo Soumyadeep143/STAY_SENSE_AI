@@ -738,6 +738,50 @@
    "licence_verified_at": "2026-12-16",
    "subject_checked": true,
    "changes": "Resized and centre-cropped"
+  },
+  "rishikesh-hero": {
+   "file": "rishikesh-hero",
+   "kind": "hero",
+   "subject": "Rishikesh, Uttarakhand",
+   "caption": "The Ganges at Rishikesh",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.6,
+   "credit": {
+    "author": "RoomBrothers",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:GangaRiver.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
+  },
+  "dish-rishikesh": {
+   "file": "dish-rishikesh",
+   "kind": "card",
+   "subject": "A vegetarian thali",
+   "caption": "The thali the town eats on",
+   "widths": [
+    960,
+    480
+   ],
+   "aspect": 1.3333,
+   "credit": {
+    "author": "Devika",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg",
+    "source": "Wikimedia Commons"
+   },
+   "found_via": "Wikimedia Commons API",
+   "licence_verified_at": "2026-12-16",
+   "subject_checked": true,
+   "changes": "Resized and centre-cropped"
   }
  },
  "by_destination": {
@@ -748,7 +792,8 @@
   "jaipur": "jaipur-hero",
   "udaipur": "udaipur-hero",
   "varanasi": "varanasi-hero",
-  "amritsar": "amritsar-hero"
+  "amritsar": "amritsar-hero",
+  "rishikesh": "rishikesh-hero"
  },
  "by_sightseeing": {
   "manali-hadimba": "manali-hadimba",
@@ -764,7 +809,8 @@
   "jaipur": "jaipur-hero",
   "udaipur": "udaipur-area",
   "varanasi": "varanasi-hero",
-  "amritsar": "amritsar-area"
+  "amritsar": "amritsar-area",
+  "rishikesh": "rishikesh-hero"
  },
  "by_mode": {
   "train": "mode-train",
@@ -779,7 +825,8 @@
   "jaipur": "dish-jaipur",
   "udaipur": "dish-jaipur",
   "varanasi": "dish-varanasi",
-  "amritsar": "dish-amritsar"
+  "amritsar": "dish-amritsar",
+  "rishikesh": "dish-rishikesh"
  },
  "by_stay": {
   "manali": "stay-himachal",
@@ -789,7 +836,8 @@
   "jaipur": "stay-india-budget",
   "udaipur": "stay-india-budget",
   "varanasi": "stay-india-budget",
-  "amritsar": "stay-india-budget"
+  "amritsar": "stay-india-budget",
+  "rishikesh": "stay-india-budget"
  },
  "by_city": {
   "kathmandu": "city-kathmandu",
