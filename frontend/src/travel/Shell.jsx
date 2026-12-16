@@ -20,8 +20,10 @@ class PanelBoundary extends Component {
   render(){return this.state.broken ? <div className="layout empty-box" role="alert"><h1>This view couldn’t load</h1><p>Try again without losing the trip saved in this browser.</p><button className="button primary" onClick={()=>this.setState({broken:false})}>Retry</button></div> : this.props.children;}
 }
 const readRoute=()=>{
-  const [name,encoded]=window.location.hash.slice(1).split('/');
-  if(name==='budget')return {name};
+  const raw=window.location.hash.slice(1);
+  const [path,query]=raw.split('?');
+  const [name,encoded]=path.split('/');
+  if(name==='budget')return {name,query:query||''};
   if(name==='plan')return {name,encoded};
   if(name==='itinerary' || name==='history' || name==='account')return {name};
   if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}

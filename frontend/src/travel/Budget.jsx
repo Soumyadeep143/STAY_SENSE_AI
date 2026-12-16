@@ -339,6 +339,27 @@ export default function Budget() {
     return ()=>controller.abort();
   },[]);
 
+  // A shared link carries the whole request, so the same plan comes back on any device.
+  useEffect(()=>{
+    const raw=window.location.hash.replace(/^#/,'');
+    const query=raw.includes('?')?raw.slice(raw.indexOf('?')+1):'';
+    if(!query)return;
+    const params=new URLSearchParams(query);
+    const destination=params.get('d');
+    if(!destination)return;
+    const next={origin:params.get('o')||'bengaluru',destination,amount:params.get('b')||'5000',scope:params.get('s')||'total',travellers:params.get('t')||'2',days:params.get('n')||'3'};
+    setForm(next);
+    setResult({status:'loading'});
+    planBudget({
+      origin:next.origin,
+      destination:next.destination,
+      budget:{amount:Number(next.amount),scope:next.scope},
+      travellers:Number(next.travellers),
+      days:Number(next.days),
+    }).then(data=>{setResult({status:'done',data});requestAnimationFrame(()=>heading.current?.focus());})
+      .catch(error=>setResult({status:'error',message:error.message,retryAt:error instanceof CatalogRateLimit?error.retryAt:0}));
+  },[]);
+
   // A trip opened from My itinerary: fill the form the visitor sees, then price it.
   useEffect(()=>{
     let pending=null;
@@ -681,6 +702,35 @@ function ItineraryPanel({plan}) {
   </section>;
 }
 
+/** The printable plan. Text only: a printed page carries the numbers and their sources, not photographs. */
+function PrintPlan({plan}) {
+  const itinerary=plan.sections.itinerary;
+  return <>
+    <section className="budget-block"><h3>Day by day</h3>
+      <ol className="print-days">
+        {itinerary.days.map(day => <li className="print-day" key={day.day}>
+          <h4>Day {day.day}</h4>
+          <ul>{day.items.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="cost-basis">{item.detail}</span></li>)}</ul>
+        </li>)}
+      </ol>
+    </section>
+    <section className="budget-block"><h3>Cost breakdown</h3>
+      <ol className="print-costs">
+        {plan.lines.map(line => <li className="print-cost" key={`${line.category}-${line.label}`}>
+          <p className="cost-name">{line.label} <span className="status-chip" data-status={line.status}>{STATUS[line.status]}</span></p>
+          <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}{line.published?.length>0?` · published ${line.published.map(item=>item.text).join(' + ')}`:''}</p>
+          <p className="cost-basis">{line.basis}</p>
+          <p className="cost-source">{line.source.publisher} · read {line.source.retrieved_at}</p>
+        </li>)}
+        <li className="print-cost total-row">
+          <p className="cost-name">Contingency and total <span className="status-chip" data-status="indicative">Calculated</span></p>
+          <p className="cost-range">{span(plan.totals.floor_paise,plan.totals.expected_paise)} · {plan.contingency_percent} per cent contingency, not a quote</p>
+        </li>
+      </ol>
+    </section>
+  </>;
+}
+
 /** Saving is an account action, so the control says what it needs first. */
 function SaveTrip({plan, budgetTotal}) {
   const [account,setAccount]=useState({status:'loading'});
@@ -725,6 +775,34 @@ function SaveTrip({plan, budgetTotal}) {
   </div>;
 }
 
+/** A trip that can leave this browser: the link carries the request and the engine re-prices it. */
+function ShareTrip({plan, budgetTotal}) {
+  const [state,setState]=useState({status:'idle'});
+  let link='';
+  try {
+    const params=new URLSearchParams({
+      d:plan.destination.id,
+      b:String(Math.round((budgetTotal||0)/100)),
+      t:String(plan.travellers),
+      n:String(plan.days),
+      o:plan.origin?.id||'bengaluru',
+      s:plan.budget?.scope||'total',
+    });
+    link=`${window.location.origin}${window.location.pathname}#budget?${params.toString()}`;
+  } catch { link=''; }
+  async function copy() {
+    try { await navigator.clipboard.writeText(link); setState({status:'copied'}); }
+    catch { setState({status:'manual'}); }
+  }
+  return <div className="trip-share">
+    <button className="button subtle" type="button" onClick={copy}>Share this trip</button>
+    <button className="button subtle" type="button" onClick={()=>window.print()}>Print or save as PDF</button>
+    {state.status!=='idle'&&<input className="share-link" readOnly value={link} aria-label="Shareable trip link" onFocus={event=>event.target.select()}/>}
+    {state.status==='copied'&&<span className="trip-save-note" role="status">Link copied. It opens this plan on any device.</span>}
+    {state.status==='manual'&&<span className="trip-save-note" role="status">Copy the link above.</span>}
+  </div>;
+}
+
 function TripDashboard({data, plan, budgetTotal}) {
   const [tab, setTab] = useState('overview');
   const active = TABS.find(entry => entry[0] === tab);
@@ -741,6 +819,7 @@ function TripDashboard({data, plan, budgetTotal}) {
     <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="trip-panel" tabIndex={0}>
       <h2 className="sr-only">{active ? active[1] : ''}</h2>
       <SaveTrip plan={plan} budgetTotal={budgetTotal}/>
+      <ShareTrip plan={plan} budgetTotal={budgetTotal}/>
       {tab === 'overview' && <OverviewPanel data={data} plan={plan}/>}
       {tab === 'transport' && <TransportPanel plan={plan}/>}
       {tab === 'stays' && <StaysPanel plan={plan}/>}
@@ -749,6 +828,16 @@ function TripDashboard({data, plan, budgetTotal}) {
       {tab === 'itinerary' && <ItineraryPanel plan={plan}/>}
       {tab === 'budget' && <CostLines plan={plan}/>}
       {tab === 'map' && <TripMap plan={plan}/>}
+    </div>
+    <div className="print-plan">
+      <h1>{plan.destination.name} · {plan.days} days · {plan.travellers} travellers</h1>
+      <p className="print-verdict">{plan.feasibility.label} · {span(plan.totals.floor_paise, plan.totals.expected_paise)} against {money(budgetTotal)}</p>
+      <PrintPlan plan={plan}/>
+      <section className="budget-block"><h3>Where these numbers come from</h3>
+        <ul className="source-list">{data.sources.map(source => <li key={source.url}><a href={source.url}>{source.publisher}</a><span className="cost-basis"> read {source.retrieved_at} · <span className="status-chip" data-status={source.status}>{STATUS[source.status]}</span></span></li>)}</ul>
+        <ul className="note-list">{data.data_notes.map(note => <li key={note}>{note}</li>)}</ul>
+      </section>
+      <p className="cost-basis">Shared from StaySense. Every figure is a dated public listing or a published tariff, read on the date shown; nothing here is a live fare or a booking.</p>
     </div>
     <section className="budget-block" aria-labelledby="notes-heading">
       <h3 id="notes-heading">Where these numbers come from</h3>

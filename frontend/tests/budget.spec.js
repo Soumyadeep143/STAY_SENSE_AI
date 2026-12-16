@@ -258,3 +258,27 @@ test('the estimate says no live price applies when no provider is connected',asy
   await expect(live).toContainText('dated public listing');
   await expect(live).toHaveAttribute('data-applied','false');
 });
+
+test('a shared link carries the trip and re-prices it on load, and the plan prints',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/#budget?d=udaipur&b=12000&t=2&n=3');
+  await expect(page.locator('.budget-pin')).toContainText('Udaipur');
+  await expect(page.locator('.budget-pin')).toContainText('against');
+
+  await page.getByRole('button',{name:'Share this trip'}).click();
+  const link = await page.locator('.share-link').inputValue();
+  expect(link).toContain('#budget?d=udaipur');
+  expect(link).toContain('b=12000');
+  expect(link).toContain('t=2');
+  expect(link).toContain('n=3');
+
+  // The printed plan carries the verdict, the days and the sources, and hides the form.
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('.print-plan')).toBeVisible();
+  await expect(page.locator('.print-plan')).toContainText('Day by day');
+  await expect(page.locator('.print-plan')).toContainText('Cost breakdown');
+  await expect(page.locator('.print-plan .print-cost').first()).toBeVisible();
+  await expect(page.locator('.print-plan')).toContainText('read 2026');
+  await expect(page.locator('.budget-form')).toBeHidden();
+  await page.emulateMedia({media:'screen'});
+});
