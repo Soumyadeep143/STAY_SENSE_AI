@@ -1,15 +1,16 @@
 """Build a candidate cost record for a city from the pages it can be read from.
 
 The refusal is the default. A city only becomes a candidate record when every line the
-engine needs - transport from the origin, a stay band, a food band, local transport and at
-least one priced sight - is read from a page, with the URL, the read date and the verbatim
+engine needs - transport from the origin, a stay band, a food band (three per-meal prices,
+not one), local transport and at least one priced sight - is read from a page, with the URL, the read date and the verbatim
 published figure attached to it. Anything else is written as a refusal that names the
 missing line, and nothing is estimated to fill the gap.
 
 Sources, and why these:
   Wikivoyage raw wikitext   one page per city, listings carry price and hours fields.
-  The origin's fare table   erail.in renders train lists but not fares in its HTML, so the
-                            adapter reports itself unavailable instead of guessing a fare.
+  erail.in per-train fare page   the pair list does not carry fares, but each train's own
+                            fare page does, per segment: sleeper and 3AC, the distance and the
+                            running time, all on one page with its own URL.
 
 Usage:
   python3 scripts/collect_destination.py --city Mangalore [--city Udupi ...]
@@ -33,12 +34,69 @@ OUT_DIR = ROOT / "backend/data/budget/candidates"
 UA = "StaySense/1.0 (destination collector; contact: staysense)"
 WIKIVOYAGE = "https://en.wikivoyage.org/w/index.php"
 TODAY = date.today().isoformat()
-COLLECTOR_VERSION = "1.0.0"
+COLLECTOR_VERSION = "1.1.0"
+ORIGIN_CODES = {"bengaluru": "SBC", "bengaluru city": "SBC"}
 
 REQUIRED = ("transport", "stays", "food", "local_transport", "sightseeing")
 MONEY = re.compile(r"(?:₹|Rs\.?)\s?([0-9][0-9,]*)(?:\s?[-–—to]{1,3}\s?(?:₹|Rs\.?)?\s?([0-9][0-9,]*))?", re.I)
 LISTING_FIELDS = ("name|alt|type|url|email|address|lat|long|directions|phone|tollfree|fax|hours|price|"
                   "wikidata|lastedit|content|checkin|checkout|wikipedia")
+
+
+ERAIL = "https://erail.in"
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+
+
+def http(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8", "ignore")
+
+
+def pair_trains(from_code: str, to_code: str) -> tuple[list[dict], str]:
+    """The trains erail lists between two station codes, with their documented distance."""
+    url = f"{ERAIL}/trains-between-stations/{from_code}/{to_code}"
+    html = http(url)
+    trains = []
+    for chunk in re.split(r"(?=<tr)", html):
+        number = re.search(r"train=([0-9]{4,5})", chunk)
+        km = re.search(r"([0-9]{2,4})\s*km", chunk)
+        hours = re.search(r"([0-9]{1,2}:[0-9]{2})\s*hr", chunk)
+        if number and km and hours:
+            trains.append({"train": number.group(1), "km": int(km.group(1)), "time": hours.group(1)})
+    return trains, url
+
+
+def train_fare(train: str, from_code: str, to_code: str) -> tuple[dict | None, str]:
+    """The published fare table for one train over one segment, read from its own page."""
+    url = f"{ERAIL}/train-fare/{train}?from={from_code}&to={to_code}"
+    try:
+        html = http(url)
+    except Exception as error:
+        return None, f"the fare page for train {train} could not be read ({error})"
+    table = html.find("Individual passenger fare")
+    if table < 0:
+        return None, f"train {train}'s page carries no fare table"
+    row = re.search(r"<td>\s*Adult\s*</td>(.*?)</tr>", html[table:], re.S)
+    if not row:
+        return None, f"train {train}'s fare table has no adult row"
+    cells = re.findall(r"<td>\s*(?:<b>)?\s*([0-9,]+|-)\s*(?:</b>)?\s*</td>", row.group(1))
+    if len(cells) < 4:
+        return None, f"train {train}'s adult row is incomplete"
+    classes = dict(zip(("1A", "2A", "3A", "SL", "GN"), cells))
+    if classes.get("SL") in (None, "-") or classes.get("3A") in (None, "-"):
+        return None, f"train {train} publishes no sleeper and 3AC fare for this segment"
+    km = re.search(r"([0-9,]+)\s*km", html)
+    hours = re.search(r"([0-9]{1,2}:[0-9]{2})\s*hr", html)
+    return {
+        "train": train,
+        "url": url,
+        "km": int(km.group(1).replace(",", "")) if km else None,
+        "time": hours.group(1) if hours else None,
+        "sl": rupees(classes["SL"]),
+        "three_a": rupees(classes["3A"]),
+        "classes": {key: value for key, value in classes.items() if value != "-"},
+    }, ""
 
 
 def rupees(text: str) -> int:
@@ -112,41 +170,58 @@ def sentences(text: str) -> list[str]:
     return [part.strip() for part in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", text or "")) if part.strip()]
 
 
-def transport_line(block: str, origin: str, url: str) -> tuple[dict | None, str]:
-    """A journey from the origin with a published fare, quoted, or the reason there is none."""
-    origin_words = {origin.lower(), "bangalore" if origin.lower() == "bengaluru" else origin.lower()}
-    candidates = []
-    for sentence in sentences(block):
-        low = sentence.lower()
-        if not any(word in low for word in origin_words):
-            continue
-        found = prices(sentence)
-        if not found:
-            continue
-        hours = re.search(r"([0-9]{1,2}(?:\.[0-9])?)\s*(?:hours|hrs|h)\b", low)
-        candidates.append((sentence, found[0], int(float(hours.group(1))) if hours else None))
-    if not candidates:
+def transport_line(trains: list[str], station: str, origin_code: str, origin: str, city: str) -> tuple[dict | None, str]:
+    """The documented train fare for this pair, read from each train's own fare page.
+
+    The fare, the distance and the running time all come off that one page. The cheapest
+    sleeper fare becomes the low end of the band and the 3AC fare the high end, exactly as
+    the hand-built records do. If no listed train publishes both, the line is refused.
+    """
+    if not trains:
         return None, (
-            f"no published fare from {origin.title()} appears in the page's Get in section, and the "
-            "fare-table adapter is unavailable, so transport is not priced"
+            "no train number was supplied for this pair, and the collector will not invent one: "
+            "the fare is read per train from its own fare page"
         )
-    sentence, (low, high), hours = candidates[0]
+    fares = []
+    reasons = []
+    for train in trains:
+        fare, why = train_fare(train.strip(), origin_code, station)
+        if fare:
+            fares.append(fare)
+        else:
+            reasons.append(why)
+    if not fares:
+        return None, "; ".join(reasons) or "no listed train publishes a sleeper and 3AC fare for this segment"
+    best = min(fares, key=lambda item: item["sl"])
+    hours = None
+    if best["time"]:
+        whole, _, minutes = best["time"].partition(":")
+        hours = int(whole) + (1 if int(minutes or 0) >= 30 else 0)
     if hours is None:
-        return None, (
-            "the page publishes a fare from the origin but no journey duration, so a travel day "
-            "cannot be described without inventing a duration"
-        )
+        return None, f"train {best['train']}'s fare page publishes no running time, so a travel day cannot be described"
+    basis = (
+        f"Published fare table for train {best['train']} over {best['km']} km: sleeper Rs {best['sl']} and "
+        f"3AC Rs {best['three_a']} per adult, one way. Read from the train's own fare page."
+    )
     return {
-        "id": "collected-train",
-        "mode": "train" if "train" in sentence.lower() else ("bus" if "bus" in sentence.lower() else "road"),
-        "label": f"{origin.title()} to the city, as the page describes it",
-        "per_person_one_way": {"low": low * 100, "high": high * 100},
+        "id": f"collected-train-{best['train']}",
+        "mode": "train",
+        "label": f"Train {best['train']}, {origin.title()} to {city}",
+        "per_person_one_way": {"low": best["sl"] * 100, "high": best["three_a"] * 100},
         "duration_hours": hours,
-        "legs": [sentence],
-        "basis": sentence,
+        "legs": [f"{origin.title()} to {city} by train {best['train']}, about {hours} hours"],
+        "distance_km": best["km"],
+        "basis": basis,
         "status": "third_party_listed",
-        "source": source(url),
-        "published": [{"label": "Journey fare from the origin, as published", "text": sentence}],
+        "source": {"publisher": "erail.in, IRCTC fare table", "url": best["url"], "retrieved_at": TODAY},
+        "published": [
+            {"label": "Sleeper (SL), per adult, one way", "text": f"Rs {best['sl']}"},
+            {"label": "3AC (3A), per adult, one way", "text": f"Rs {best['three_a']}"},
+        ],
+        "other_trains_read": [
+            {"train": fare["train"], "url": fare["url"], "sl": fare["sl"], "three_a": fare["three_a"]}
+            for fare in fares if fare["train"] != best["train"]
+        ],
     }, ""
 
 
@@ -176,15 +251,42 @@ def stay_line(block: str, url: str) -> tuple[dict | None, str]:
     }, ""
 
 
+def meal_prices(listing: dict) -> list[tuple[int, int]]:
+    """Only a per-meal price counts: a room rate or a group platter is not a meal price."""
+    text = listing.get("price", "")
+    if re.search(r"per\s+(room|night|person\s+for\s+two)|for\s+two|double\s+room", text, re.I):
+        return []
+    return [(low, high) for low, high in prices(text) if low <= 1000]
+
+
+MEAL_WORDS = re.compile(r"\b(meal|thali|breakfast|lunch|dinner|snack|plate|per person|a day)\b", re.I)
+
+
+def prose_meals(block: str) -> list[tuple[int, int, str, str]]:
+    """A per-meal price the page states in prose, quoted as the sentence it appears in."""
+    out = []
+    for sentence in sentences(block):
+        if not MEAL_WORDS.search(sentence):
+            continue
+        for low, high in prices(sentence):
+            if low <= 1000:
+                out.append((low, high, "A meal as the page describes it", sentence))
+    return out
+
+
 def food_line(block: str, url: str) -> tuple[dict | None, str]:
     found = []
-    for listing in listings(block, ("eat", "listing", "drink")):
-        if listing.get("type") and listing["type"].lower() not in ("eat", "drink"):
-            continue
-        for low, high in prices(listing.get("price", "")):
+    for listing in listings(block, ("eat", "drink")):
+        for low, high in meal_prices(listing):
             found.append((low, high, listing["name"], listing.get("price", "")))
-    if len(found) < 2:
-        return None, f"the page carries {len(found)} priced eat listing(s); a daily band needs at least two"
+    prose_block = re.sub(r"\{\{(?:eat|drink|listing)\s*\|.*?\}\}", " ", block, flags=re.S)
+    for entry in prose_meals(prose_block):
+        found.append(entry)
+    if len(found) < 3:
+        return None, (
+            f"the page carries {len(found)} eat listing(s) with a per-meal price; a daily band needs "
+            "at least three, because one or two listings is one restaurant, not a city"
+        )
     found.sort()
     cheapest = found[0][0]
     median = int(statistics.median([pair[0] for pair in found]))
@@ -192,8 +294,9 @@ def food_line(block: str, url: str) -> tuple[dict | None, str]:
         "low": cheapest * 2 * 100,
         "high": max(median, cheapest) * 2 * 100,
         "basis": (
-            f"Two budget meals a day from the {len(found)} priced eat listings on the page: the cheapest is "
-            f"{money(found[0][0], found[0][1])} at {found[0][2]}, the median {money(median, median)}."
+            f"Two budget meals a day from the {len(found)} eat listings on the page that publish a per-meal "
+            f"price: the cheapest is {money(found[0][0], found[0][1])} at {found[0][2]}, the median "
+            f"{money(median, median)}. Room rates and group platters are not counted."
         ),
         "status": "third_party_listed",
         "source": source(url),
@@ -245,39 +348,73 @@ def sightseeing_lines(blocks: list[str], url: str) -> tuple[list[dict], str]:
     return out, ""
 
 
-def collect(city: str, origin: str) -> dict:
+def subpages(text: str, page: str) -> list[str]:
+    """A region page keeps its listings on the district pages it links to."""
+    wanted = []
+    for key in ("districts", "cities", "regions", "other destinations"):
+        block = sections(text).get(key, "")
+        for link in re.findall(r"\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]", block):
+            name = link.strip()
+            if name and not re.search(r"^(File|Image|Category):", name, re.I) and name not in wanted:
+                wanted.append(name)
+    return wanted[:6]
+
+
+def collect(city: str, origin: str, station: str | None = None, trains: list[str] | None = None,
+            follow: bool = True) -> dict:
+    origin_code = ORIGIN_CODES.get(origin.lower(), "")
     try:
         text, url = fetch(city)
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as error:
         return {"city": city, "status": "refused", "reason": f"the page could not be read ({error})",
                 "missing": list(REQUIRED), "collector": COLLECTOR_VERSION}
-    parts = sections(text)
-    get_in = parts.get("get in", "") + "\n" + parts.get("by train", "") + "\n" + parts.get("by bus", "")
-    get_around = parts.get("get around", "")
+    sources = [(sections(text), url)]
+    listing_count = sum(len(listings(sources[0][0].get(key, ""))) for key in ("see", "do", "eat", "sleep"))
+    followed: list[str] = []
+    if follow and listing_count < 2:
+        for name in subpages(text, url):
+            try:
+                sub_text, sub_url = fetch(name)
+            except Exception:
+                continue
+            followed.append(sub_url)
+            sources.append((sections(sub_text), sub_url))
+
     gates: dict[str, dict] = {}
     missing: list[str] = []
 
-    transport, why = transport_line(get_in, origin, url)
-    gates["transport"] = {"ok": bool(transport), "reason": why, "line": transport}
+    transport, why = transport_line(trains or [], station or "", origin_code, origin, city)
+    gates["transport"] = {"ok": bool(transport), "reason": why, "line": transport, "station": station}
     if not transport:
         missing.append(f"transport: {why}")
 
-    stay, why = stay_line(parts.get("sleep", ""), url)
+    def first(pick):
+        for parts, page_url in sources:
+            line, why = pick(parts, page_url)
+            if line:
+                return line, ""
+        return None, why
+
+    stay, why = first(lambda parts, page_url: stay_line(parts.get("sleep", ""), page_url))
     gates["stays"] = {"ok": bool(stay), "reason": why, "line": stay}
     if not stay:
         missing.append(f"stays: {why}")
 
-    food, why = food_line(parts.get("eat", "") + "\n" + parts.get("drink", ""), url)
+    food, why = first(lambda parts, page_url: food_line(parts.get("eat", "") + "\n" + parts.get("drink", ""), page_url))
     gates["food"] = {"ok": bool(food), "reason": why, "line": food}
     if not food:
         missing.append(f"food: {why}")
 
-    local, why = local_line(get_around, url)
+    local, why = first(lambda parts, page_url: local_line(parts.get("get around", ""), page_url))
     gates["local_transport"] = {"ok": bool(local), "reason": why, "line": local}
     if not local:
         missing.append(f"local_transport: {why}")
 
-    sights, why = sightseeing_lines([parts.get("see", ""), parts.get("do", "")], url)
+    sights, why = [], ""
+    for parts, page_url in sources:
+        sights, why = sightseeing_lines([parts.get("see", ""), parts.get("do", "")], page_url)
+        if sights:
+            break
     gates["sightseeing"] = {"ok": bool(sights), "reason": why, "count": len(sights), "lines": sights}
     if not sights:
         missing.append(f"sightseeing: {why}")
@@ -290,7 +427,9 @@ def collect(city: str, origin: str) -> dict:
             "version": COLLECTOR_VERSION,
             "collected_at": TODAY,
             "origin": origin,
+            "station": station,
             "page": url,
+            "pages_followed": followed,
             "gates": {key: {k: v for k, v in gate.items() if k not in ("line", "lines")} for key, gate in gates.items()},
         },
         "status": "candidate" if not missing else "refused",
@@ -314,12 +453,21 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--city", action="append", required=True)
     parser.add_argument("--origin", default="bengaluru")
+    parser.add_argument("--station", help="the destination's station code, e.g. MAQ")
+    parser.add_argument("--trains", help="comma-separated train numbers that serve the pair")
+    parser.add_argument("--no-follow", action="store_true", help="do not follow district subpages")
     parser.add_argument("--write", action="store_true", help="write the candidate or refusal to backend/data/budget/candidates")
     args = parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     refused = 0
     for city in args.city:
-        record = collect(city, args.origin)
+        record = collect(
+            city,
+            args.origin,
+            station=args.station,
+            trains=[t for t in (args.trains or "").split(",") if t.strip()],
+            follow=not args.no_follow,
+        )
         if args.write:
             path = OUT_DIR / f"{record['id']}.json"
             path.write_text(json.dumps(record, indent=2) + "\n")

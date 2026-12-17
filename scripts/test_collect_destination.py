@@ -43,30 +43,60 @@ def test_prices_read_rupees_and_ranges():
     assert collector.prices("no money here") == []
 
 
-def test_transport_needs_a_fare_from_the_origin_with_a_duration():
-    line, why = collector.transport_line(sections_of()["get in"], "bengaluru", "https://example/page")
-    assert line and line["duration_hours"] == 6
-    assert line["per_person_one_way"] == {"low": 25000, "high": 25000}
-    assert line["source"]["url"] == "https://example/page"
-    assert line["source"]["retrieved_at"]
-    assert "₹250" in line["basis"]
-    missing, why = collector.transport_line("Trains run from Bengaluru.", "bengaluru", "https://example/page")
-    assert missing is None and "no published fare" in why
-
-
-def test_transport_refuses_a_fare_with_no_duration_rather_than_inventing_one():
-    line, why = collector.transport_line("Buses from Bengaluru cost ₹400.", "bengaluru", "https://example/page")
+def test_transport_is_refused_when_no_train_number_was_supplied():
+    line, why = collector.transport_line([], "MAQ", "SBC", "bengaluru", "Mangalore")
     assert line is None
-    assert "no journey duration" in why
+    assert "will not invent one" in why
 
 
-def test_food_band_needs_two_priced_listings():
+def test_transport_takes_the_cheapest_documented_sleeper_and_keeps_the_3ac_as_the_high_end(monkeypatch):
+    fares = {
+        "11111": {"train": "11111", "url": "https://erail.in/train-fare/11111?from=SBC&to=MAQ", "km": 424,
+                  "time": "9:35", "sl": 380, "three_a": 1005, "classes": {}},
+        "22222": {"train": "22222", "url": "https://erail.in/train-fare/22222?from=SBC&to=MAQ", "km": 503,
+                  "time": "12:05", "sl": 275, "three_a": 725, "classes": {}},
+    }
+    monkeypatch.setattr(collector, "train_fare", lambda train, a, b: (fares[train], ""))
+    line, why = collector.transport_line(["11111", "22222"], "MAQ", "SBC", "bengaluru", "Mangalore")
+    assert line["id"] == "collected-train-22222"
+    assert line["per_person_one_way"] == {"low": 27500, "high": 72500}
+    assert line["distance_km"] == 503
+    assert line["duration_hours"] == 12
+    assert line["source"]["publisher"].startswith("erail.in")
+    assert line["source"]["url"].startswith("https://erail.in/train-fare/22222")
+    assert [entry["text"] for entry in line["published"]] == ["Rs 275", "Rs 725"]
+    assert line["other_trains_read"][0]["train"] == "11111"
+
+
+def test_a_fare_page_without_a_sleeper_fare_is_refused(monkeypatch):
+    monkeypatch.setattr(collector, "train_fare", lambda train, a, b: (None, "publishes no sleeper and 3AC fare"))
+    line, why = collector.transport_line(["16511"], "MAQ", "SBC", "bengaluru", "Mangalore")
+    assert line is None and "no sleeper and 3AC fare" in why
+
+
+def test_food_band_needs_three_per_meal_prices():
     food, why = collector.food_line(sections_of()["eat"], "https://example/page")
     assert food and food["low"] == 24000  # two meals at the cheapest ₹120
     assert food["source"]["publisher"] == "Wikivoyage"
-    assert "3 priced eat listings" in food["basis"]
-    none, why = collector.food_line("* {{eat | name=Only | price=₹100}}", "https://example/page")
-    assert none is None and "at least two" in why
+    assert "3 eat listings" in food["basis"]
+    none, why = collector.food_line("* {{eat | name=One | price=₹100}}\n* {{eat | name=Two | price=₹200}}", "https://example/page")
+    assert none is None and "at least three" in why
+
+
+def test_a_room_rate_or_group_platter_is_not_a_meal_price():
+    assert collector.meal_prices({"price": "₹1,400 per room"}) == []
+    assert collector.meal_prices({"price": "₹900 for two"}) == []
+    assert collector.meal_prices({"price": "₹4,000"}) == []  # above a per-meal ceiling
+    assert collector.meal_prices({"price": "₹120"}) == [(120, 120)]
+
+
+def test_a_meal_price_stated_in_prose_counts_and_is_quoted():
+    block = "Thalis cost about ₹140 and a full meal is ₹150. Breakfast is ₹60."
+    food, why = collector.food_line(block, "https://example/page")
+    assert food, why
+    assert food["low"] == 12000  # two meals at the cheapest ₹60
+    assert food["published"][0]["text"] == "Breakfast is ₹60."
+    assert "A meal as the page describes it" == food["published"][0]["label"]
 
 
 def test_a_sight_with_a_fee_is_kept_with_its_hours_only_when_published():
@@ -88,6 +118,21 @@ def test_stays_band_comes_from_the_priced_listings_on_the_page():
     assert stay["per_room_night"]["high"] == 115000  # the median of the priced listings, as the basis says
     assert "median" in stay["basis"]
     assert stay["source"]["url"] == "https://example/page"
+
+
+def test_a_region_page_follows_its_district_pages(monkeypatch):
+    region = "== Districts ==\n* [[North District]]\n* [[South District]]\n"
+    district = "== Eat ==\n* {{eat | name=A | price=₹100}}\n* {{eat | name=B | price=₹150}}\n* {{eat | name=C | price=₹200}}\n"
+
+    def fake_fetch(page):
+        if page == "Region":
+            return region, "https://en.wikivoyage.org/wiki/Region"
+        return district, f"https://en.wikivoyage.org/wiki/{page.replace(' ', '_')}"
+
+    monkeypatch.setattr(collector, "fetch", fake_fetch)
+    record = collector.collect("Region", "bengaluru", station="XXX", trains=[], follow=True)
+    assert record["collector"]["pages_followed"], "the district pages were not followed"
+    assert record["collector"]["gates"]["food"]["ok"] is True
 
 
 def test_a_refused_city_carries_no_record_at_all(monkeypatch):
