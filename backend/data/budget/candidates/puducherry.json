@@ -1,0 +1,39 @@
+{
+  "id": "puducherry",
+  "name": "Puducherry",
+  "country": "India",
+  "collector": {
+    "version": "1.0.0",
+    "collected_at": "2026-12-17",
+    "origin": "bengaluru",
+    "page": "https://en.wikivoyage.org/wiki/Pondicherry",
+    "gates": {
+      "transport": {
+        "ok": false,
+        "reason": "no published fare from Bengaluru appears in the page's Get in section, and the fare-table adapter is unavailable, so transport is not priced"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": false,
+        "reason": "the page carries no see or do listing with a published entry fee",
+        "count": 0
+      }
+    }
+  },
+  "status": "refused",
+  "missing": [
+    "transport: no published fare from Bengaluru appears in the page's Get in section, and the fare-table adapter is unavailable, so transport is not priced",
+    "sightseeing: the page carries no see or do listing with a published entry fee"
+  ]
+}

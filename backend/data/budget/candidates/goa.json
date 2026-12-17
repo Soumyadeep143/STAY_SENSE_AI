@@ -1,0 +1,41 @@
+{
+  "id": "goa",
+  "name": "Goa",
+  "country": "India",
+  "collector": {
+    "version": "1.0.0",
+    "collected_at": "2026-12-17",
+    "origin": "bengaluru",
+    "page": "https://en.wikivoyage.org/wiki/Goa",
+    "gates": {
+      "transport": {
+        "ok": false,
+        "reason": "no published fare from Bengaluru appears in the page's Get in section, and the fare-table adapter is unavailable, so transport is not priced"
+      },
+      "stays": {
+        "ok": false,
+        "reason": "the page carries no sleep listing with a published room price"
+      },
+      "food": {
+        "ok": false,
+        "reason": "the page carries 0 priced eat listing(s); a daily band needs at least two"
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": false,
+        "reason": "the page carries no see or do listing with a published entry fee",
+        "count": 0
+      }
+    }
+  },
+  "status": "refused",
+  "missing": [
+    "transport: no published fare from Bengaluru appears in the page's Get in section, and the fare-table adapter is unavailable, so transport is not priced",
+    "stays: the page carries no sleep listing with a published room price",
+    "food: the page carries 0 priced eat listing(s); a daily band needs at least two",
+    "sightseeing: the page carries no see or do listing with a published entry fee"
+  ]
+}
