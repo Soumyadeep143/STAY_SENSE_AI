@@ -297,3 +297,17 @@ test('each day carries its own cost and only the hours a source publishes',async
   // Only one service is documented for this pair, and the plan says so rather than implying a choice.
   await expect(page.locator('.day-hours').filter({hasText:'only service the dataset documents'})).toHaveCount(1);
 });
+
+test('a travel day says it is travel and the sights that do not fit are named',async({page})=>{
+  await page.goto('/#budget?d=udaipur&b=12000&t=2&n=3');
+  await page.getByRole('tab',{name:'Itinerary'}).click();
+  const days=page.locator('.day-list > li');
+  await expect(days.nth(0).locator('.day-kind')).toContainText('Travel day');
+  await expect(days.nth(0)).toContainText('no sightseeing stop is scheduled');
+  await expect(days.nth(0).locator('.day-list > li')).toHaveCount(0);
+  await expect(days.nth(1).locator('.day-kind')).toContainText('without a journey');
+  await expect(days.nth(1)).toContainText('City Palace museum');
+  await expect(page.locator('.day-overflow')).toContainText('City Palace grounds and terraces');
+  await expect(page.locator('.day-overflow')).toContainText('does not fit');
+  await expect(page.locator('.day-overflow')).toContainText('4-day trip');
+});

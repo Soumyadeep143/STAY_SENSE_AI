@@ -331,6 +331,10 @@
 .trip-share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .share-link{flex:1 1 320px;min-width:0;font-size:.78rem;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:#33463d}
 .print-plan{display:none}
+.day-kind{margin:2px 0 0;font-size:.8rem;color:#5b6b62;text-transform:uppercase;letter-spacing:.04em}
+.day-overflow{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--border,#cfd8d2);border-radius:10px}
+.day-overflow h4{margin:0 0 6px;font-size:.95rem}
+.day-overflow ul{margin:0 0 8px;padding-left:16px}
 .day-cost{margin-left:10px;font-size:.82rem;font-weight:400;color:var(--muted,#5b6b62)}
 .day-hours{margin:4px 0 0;font-size:.83rem;color:#42574c}
 .day-hours.day-gap{color:#7a5a20}

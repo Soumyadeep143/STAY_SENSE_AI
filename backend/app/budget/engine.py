@@ -798,13 +798,33 @@ def _itinerary(
         for option in options
         if option["id"] != cheapest["id"]
     ]
-    paid = [item for item in attractions if not item["free"]]
-    free = [item for item in attractions if item["free"]]
-    queue = free + paid
+    travel_days = {1, days} if days > 1 else {1}
+    free_days = [day for day in range(1, days + 1) if day not in travel_days]
+    queue = [item for item in attractions if item["free"]] + [item for item in attractions if not item["free"]]
     placement: dict[str, int] = {}
+    placed: list[tuple[int, dict[str, Any]]] = []
+    for day in free_days:
+        if not queue:
+            break
+        sight = queue.pop(0)
+        placement[sight["id"]] = day
+        placed.append((day, sight))
+
+    def sight_item(sight: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "kind": "sight",
+            "title": sight["label"],
+            "detail": sight["basis"],
+            "hours": sight.get("hours"),
+            "hours_status": sight.get("hours_status"),
+            "hours_note": sight.get("hours_note"),
+            "hours_source": sight.get("hours_source"),
+        }
+
     out_days = []
     for day in range(1, days + 1):
         items = []
+        travels = day in travel_days
         if day == 1:
             items.append(
                 {
@@ -828,20 +848,6 @@ def _itinerary(
                     "detail": "Room band as published for the category.",
                 }
             )
-        if queue:
-            sight = queue.pop(0)
-            placement[sight["id"]] = day
-            items.append(
-                {
-                    "kind": "sight",
-                    "title": sight["label"],
-                    "detail": sight["basis"],
-                    "hours": sight.get("hours"),
-                    "hours_status": sight.get("hours_status"),
-                    "hours_note": sight.get("hours_note"),
-                    "hours_source": sight.get("hours_source"),
-                }
-            )
         if day == days:
             items.append(
                 {
@@ -850,17 +856,71 @@ def _itinerary(
                     "detail": f"{cheapest['duration_hours']} hours back by the same documented route.",
                 }
             )
-        out_days.append({"day": day, "items": items})
+        for placed_day, sight in placed:
+            if placed_day == day:
+                items.append(sight_item(sight))
+        entry: dict[str, Any] = {
+            "day": day,
+            "kind": "travel" if travels else "in_city",
+            "travel_hours": cheapest["duration_hours"] if travels else 0,
+            "items": items,
+        }
+        if travels:
+            entry["travel_note"] = (
+                f"This day carries a documented journey of {cheapest['duration_hours']} hours, so no "
+                "sightseeing stop is scheduled on it. The sights sit on the days without a journey."
+                if free_days
+                else f"This day carries a documented journey of {cheapest['duration_hours']} hours, and the "
+                f"trip has no day without a journey, so no sightseeing fits at this length."
+            )
+        out_days.append(entry)
+
+    not_fitting = [sight_item(sight) for sight in queue]
+    for item in not_fitting:
+        item["reason"] = (
+            f"A {days}-day trip on a {cheapest['duration_hours']}-hour journey leaves "
+            f"{len(free_days)} day{'s' if len(free_days) != 1 else ''} without travel, and "
+            f"{len(placed) + len(not_fitting)} sight{'s' if len(placed) + len(not_fitting) != 1 else ''} "
+            "to see, so this one does not fit."
+        )
+    not_fitting_note = None
+    extra_day = None
+    if not_fitting:
+        if days < MAX_DAYS:
+            longer = _totals(trip_lines(destination, travellers, days + 1, days))
+            extra_day = {
+                "days": days + 1,
+                "floor_paise": longer["floor_paise"],
+                "expected_paise": longer["expected_paise"],
+                "added_floor_paise": longer["floor_paise"] - plan["totals"]["floor_paise"],
+                "added_expected_paise": longer["expected_paise"] - plan["totals"]["expected_paise"],
+            }
+        parts = [
+            "One more day would give another day without a journey, at the documented room, food and "
+            "local travel rates." if extra_day
+            else "This is the longest trip the engine prices, so no longer plan is offered."
+        ]
+        if others:
+            shortest = min(others, key=lambda option: option["duration_hours"])
+            parts.append(
+                f"The other documented service on this pair is {shortest['label']} at "
+                f"{shortest['duration_hours']} hours each way."
+            )
+        not_fitting_note = " ".join(parts)
 
     costs = _day_costs(plan, days, nights, travellers, placement)
     for entry, row in zip(out_days, costs):
         entry["cost"] = row
     return {
         "days": out_days,
+        "not_fitting": not_fitting,
+        "not_fitting_note": not_fitting_note,
+        "extra_day": extra_day,
         "note": (
             "A suggested shape for the days, built from the journey, the nights and the sights in the "
-            "dataset. No times or bookings are claimed; where a source publishes opening hours they are "
-            "shown, and where it does not the plan says so."
+            "dataset. A day that carries a documented journey is not given a sightseeing stop. No times or "
+            "bookings are claimed; where a source publishes opening hours they are shown, and where it does "
+            "not the plan says so."
         ),
         "cost_note": (
             "Each day carries the share of the documented costs it uses: one one-way fare per traveller "

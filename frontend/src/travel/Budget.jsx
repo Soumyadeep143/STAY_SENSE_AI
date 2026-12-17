@@ -696,6 +696,7 @@ function ItineraryPanel({plan}) {
     <ol className="day-list">
       {itinerary.days.map(day => <li key={day.day}>
         <h4>Day {day.day}<span className="day-cost">{span(day.cost.total_low_paise, day.cost.total_high_paise)} on this day</span></h4>
+        <p className="day-kind">{day.kind === 'travel' ? `Travel day · ${day.travel_hours} hours of the journey as documented` : 'A day without a journey'}</p>
         <ul>{day.items.map(item => <li key={item.title} data-kind={item.kind}>
           <strong>{item.title}</strong><span className="cost-basis">{item.detail}</span>
           {item.hours_status === 'published' && <p className="day-hours">Open {item.hours}, as listed by <a href={item.hours_source?.url} target="_blank" rel="noreferrer">{item.hours_source?.publisher}</a> on {item.hours_source?.retrieved_at}.</p>}
@@ -705,9 +706,19 @@ function ItineraryPanel({plan}) {
           </ul>}
           {item.alternatives_note && <p className="day-hours">{item.alternatives_note}</p>}
         </li>)}</ul>
+        {day.travel_note && <p className="day-hours">{day.travel_note}</p>}
         <p className="day-cost-note">{span(day.cost.subtotal_low_paise, day.cost.subtotal_high_paise)} of documented costs plus {plan.contingency_percent} per cent contingency {span(day.cost.contingency_low_paise, day.cost.contingency_high_paise)}: {span(day.cost.total_low_paise, day.cost.total_high_paise)}</p>
       </li>)}
     </ol>
+    {itinerary.not_fitting?.length > 0 && <div className="day-overflow">
+      <h4>Not in this trip</h4>
+      <ul>{itinerary.not_fitting.map(item => <li key={item.title}>
+        <strong>{item.title}</strong> <span className="status-chip" data-status={item.hours_status === 'published' ? 'official_published' : 'indicative'}>{item.hours_status === 'published' ? `Open ${item.hours}` : 'Hours not published'}</span>
+        <p className="cost-basis">{item.reason}</p>
+      </li>)}</ul>
+      <p className="cost-basis">{itinerary.not_fitting_note}</p>
+      {itinerary.extra_day && <p className="cost-basis">A {itinerary.extra_day.days}-day trip prices at {span(itinerary.extra_day.floor_paise, itinerary.extra_day.expected_paise)} for this party, {span(itinerary.extra_day.added_floor_paise, itinerary.extra_day.added_expected_paise)} more than this one.</p>}
+    </div>}
     <p className="cost-basis">{itinerary.cost_note}</p>
   </section>;
 }
@@ -720,6 +731,7 @@ function PrintPlan({plan}) {
       <ol className="print-days">
         {itinerary.days.map(day => <li className="print-day" key={day.day}>
           <h4>Day {day.day} · {span(day.cost.total_low_paise, day.cost.total_high_paise)}</h4>
+          <p className="cost-basis">{day.kind === 'travel' ? `Travel day: ${day.travel_hours} hours of the journey as documented.` : 'A day without a journey.'} {span(day.cost.subtotal_low_paise, day.cost.subtotal_high_paise)} of documented costs plus {plan.contingency_percent} per cent contingency {span(day.cost.contingency_low_paise, day.cost.contingency_high_paise)}.</p>
           <ul>{day.items.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="cost-basis">{item.detail}</span>
             {item.hours_status === 'published' && <span className="cost-basis"> Open {item.hours}, as listed by {item.hours_source?.publisher} on {item.hours_source?.retrieved_at}.</span>}
             {item.hours_status !== 'published' && item.hours_note && <span className="cost-basis"> {item.hours_note}</span>}
@@ -727,6 +739,11 @@ function PrintPlan({plan}) {
           </li>)}</ul>
         </li>)}
       </ol>
+      {itinerary.not_fitting?.length > 0 && <>
+        <h3>Not in this trip</h3>
+        <ul>{itinerary.not_fitting.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="cost-basis">{item.reason}</span></li>)}</ul>
+        <p className="cost-basis">{itinerary.not_fitting_note}{itinerary.extra_day ? ` A ${itinerary.extra_day.days}-day trip prices at ${span(itinerary.extra_day.floor_paise, itinerary.extra_day.expected_paise)} for this party, ${span(itinerary.extra_day.added_floor_paise, itinerary.extra_day.added_expected_paise)} more than this one.` : ''}</p>
+      </>}
     </section>
     <section className="budget-block"><h3>Cost breakdown</h3>
       <ol className="print-costs">

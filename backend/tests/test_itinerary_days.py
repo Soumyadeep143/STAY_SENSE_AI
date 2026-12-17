@@ -86,3 +86,48 @@ def test_every_hours_record_names_the_listing_it_was_read_from():
             assert entry["listed_as"]
         else:
             assert entry["hours"] is None
+
+
+@pytest.mark.parametrize("destination", priced_destinations())
+@pytest.mark.parametrize("travellers,days", [(2, 2), (2, 3), (3, 5)])
+def test_a_day_that_carries_a_journey_is_never_given_a_sightseeing_stop(destination, travellers, days):
+    plan = plan_for(destination, travellers, days)
+    for day in plan["sections"]["itinerary"]["days"]:
+        kinds = [item["kind"] for item in day["items"]]
+        if "travel" in kinds:
+            assert day["kind"] == "travel"
+            assert "sight" not in kinds, f"{destination} day {day['day']} holds a journey and a sight"
+            assert day["travel_hours"] > 0
+            assert day["travel_note"]
+        else:
+            assert day["kind"] == "in_city"
+            assert day["travel_hours"] == 0
+
+
+def test_a_two_day_trip_on_a_long_journey_says_no_sightseeing_fits():
+    plan = plan_for("udaipur", 2, 2)
+    itinerary = plan["sections"]["itinerary"]
+    assert [day["kind"] for day in itinerary["days"]] == ["travel", "travel"]
+    assert "no day without a journey" in itinerary["days"][0]["travel_note"]
+    assert len(itinerary["not_fitting"]) == 2
+    assert all("does not fit" in item["reason"] for item in itinerary["not_fitting"])
+
+
+def test_the_sights_that_do_not_fit_come_with_the_cost_of_the_extra_day():
+    plan = plan_for("udaipur", 2, 3)
+    itinerary = plan["sections"]["itinerary"]
+    assert [item["title"] for item in itinerary["not_fitting"]] == ["City Palace grounds and terraces"]
+    extra = itinerary["extra_day"]
+    assert extra["days"] == 4
+    assert extra["added_floor_paise"] > 0
+    assert extra["added_expected_paise"] > extra["added_floor_paise"]
+    # The extra day is the engine's own price for one more day, not a made-up figure.
+    assert extra["floor_paise"] == plan_for("udaipur", 2, 4)["totals"]["floor_paise"]
+
+
+def test_the_reason_states_the_documented_journey_and_the_days_without_one():
+    plan = plan_for("udaipur", 2, 3)
+    itinerary = plan["sections"]["itinerary"]
+    reason = itinerary["not_fitting"][0]["reason"]
+    assert "39-hour journey" in reason
+    assert "1 day without travel" in reason
