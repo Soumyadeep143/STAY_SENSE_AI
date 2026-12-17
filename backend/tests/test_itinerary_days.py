@@ -131,3 +131,24 @@ def test_the_reason_states_the_documented_journey_and_the_days_without_one():
     reason = itinerary["not_fitting"][0]["reason"]
     assert "39-hour journey" in reason
     assert "1 day without travel" in reason
+
+
+def test_every_food_band_states_how_many_published_prices_it_rests_on():
+    for destination in priced_destinations():
+        plan = plan_for(destination, 2, 3)
+        food = plan["sections"]["food"]
+        count = food["priced_items"]
+        assert count == len(food["published"]), f"{destination}: count does not match the prices cited"
+        assert "separately published price" in food["basis"]
+        assert f"{count} separately published" in food["basis"] or count == 1 and "1 separately published" in food["basis"]
+        if count < 3:
+            assert "fewer than three" in food["basis"] or "one listing rather than" in food["basis"]
+        else:
+            assert "fewer than three" not in food["basis"]
+
+
+def test_the_food_line_in_the_cost_breakdown_carries_the_same_count():
+    plan = plan_for("udaipur", 2, 3)
+    line = next(entry for entry in plan["lines"] if entry["category"] == "food")
+    assert "separately published price" in line["basis"]
+    assert plan["sections"]["food"]["priced_items"] == len(plan["sections"]["food"]["published"])

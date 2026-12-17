@@ -78,7 +78,8 @@ def test_food_band_needs_three_per_meal_prices():
     food, why = collector.food_line(sections_of()["eat"], "https://example/page")
     assert food and food["low"] == 24000  # two meals at the cheapest ₹120
     assert food["source"]["publisher"] == "Wikivoyage"
-    assert "3 eat listings" in food["basis"]
+    assert "3 separately published per-meal prices" in food["basis"]
+    assert food["priced_items"] == 3
     none, why = collector.food_line("* {{eat | name=One | price=₹100}}\n* {{eat | name=Two | price=₹200}}", "https://example/page")
     assert none is None and "at least three" in why
 
@@ -142,3 +143,39 @@ def test_a_refused_city_carries_no_record_at_all(monkeypatch):
     assert "record" not in record
     assert len(record["missing"]) == len(collector.REQUIRED)
     assert all(item.split(":")[0] in collector.REQUIRED for item in record["missing"])
+
+
+def test_a_facebook_link_is_skipped_rather_than_fought(monkeypatch):
+    def boom(url):
+        raise AssertionError("the collector tried to read a Facebook page")
+    monkeypatch.setattr(collector, "http", boom)
+    prices, source = collector.menu_prices({"name": "Cafe", "url": "https://www.facebook.com/cafe"})
+    assert prices == [] and source is None
+
+
+def test_menu_prices_come_from_the_restaurants_own_page_with_its_own_source(monkeypatch):
+    menu = "<html><body><h3>Veg Thali</h3><p>Rs 140</p><p>Masala Dosa Rs 70</p><p>Coffee ₹30</p></body></html>"
+    monkeypatch.setattr(collector, "http", lambda url: menu)
+    prices, source = collector.menu_prices({"name": "Cafe", "url": "https://example-restaurant.in/menu"})
+    assert [(low, label) for low, _, label, _ in prices] == [(140, "Veg Thali"), (70, "Masala Dosa"), (30, "Coffee")]
+    assert source["publisher"] == "example-restaurant.in"
+    assert source["url"] == "https://example-restaurant.in/menu"
+    assert source["retrieved_at"]
+
+
+def test_the_food_band_counts_menu_prices_and_says_how_many_it_rests_on(monkeypatch):
+    menu = "<p>Thali Rs 140</p><p>Dosa Rs 70</p><p>Coffee ₹30</p>"
+    monkeypatch.setattr(collector, "http", lambda url: menu)
+    block = "== Eat ==\n* {{eat | name=Cafe | url=https://example-restaurant.in/menu | price= | content=x}}\n"
+    food, why = collector.food_line(block, "https://en.wikivoyage.org/wiki/City")
+    assert food, why
+    assert food["priced_items"] == 3
+    assert "rests on 3 separately published prices" in food["basis"]
+    assert food["sources"][0]["url"] == "https://en.wikivoyage.org/wiki/City"
+    assert food["sources"][1]["url"] == "https://example-restaurant.in/menu"
+
+
+def test_the_count_sentence_warns_when_the_band_rests_on_one_or_two():
+    assert "fewer than three" in collector.evidence_sentence(2)
+    assert "one listing rather than" in collector.evidence_sentence(1)
+    assert "fewer than three" not in collector.evidence_sentence(4)

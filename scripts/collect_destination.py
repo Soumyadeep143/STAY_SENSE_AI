@@ -259,6 +259,36 @@ def meal_prices(listing: dict) -> list[tuple[int, int]]:
     return [(low, high) for low, high in prices(text) if low <= 1000]
 
 
+SKIP_MENU_HOSTS = ("facebook.com", "fb.com", "instagram.com", "twitter.com", "x.com",
+                   "tripadvisor.", "zomato.", "swiggy.", "yelp.", "google.")
+
+
+def menu_prices(listing: dict) -> tuple[list[tuple[int, int, str, str]], dict | None]:
+    """Prices off a restaurant's own published menu page, each quoted with its item text."""
+    url = (listing.get("url") or "").strip()
+    if not url.startswith("http") or any(host in url.lower() for host in SKIP_MENU_HOSTS):
+        return [], None
+    try:
+        html = http(url)
+    except Exception:
+        return [], None
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"&[a-z]+;", " ", text)
+    text = " ".join(text.split())
+    out = []
+    for match in re.finditer(r"([A-Za-z][A-Za-z ()&'.-]{2,40}?)\s*(?:Rs\.?|₹)\s?([0-9][0-9,]{1,4})", text):
+        low = rupees(match.group(2))
+        if 20 <= low <= 1000:
+            out.append((low, low, match.group(1).strip(), match.group(0).strip()))
+        if len(out) >= 6:
+            break
+    if not out:
+        return [], None
+    host = urllib.parse.urlparse(url).netloc.replace("www.", "")
+    return out, {"publisher": host, "url": url, "retrieved_at": TODAY}
+
+
 MEAL_WORDS = re.compile(r"\b(meal|thali|breakfast|lunch|dinner|snack|plate|per person|a day)\b", re.I)
 
 
@@ -274,32 +304,54 @@ def prose_meals(block: str) -> list[tuple[int, int, str, str]]:
     return out
 
 
-def food_line(block: str, url: str) -> tuple[dict | None, str]:
+def evidence_sentence(count: int) -> str:
+    """The count of separately published prices, in the same sentence as the arithmetic."""
+    if count >= 3:
+        return f"This band rests on {count} separately published prices."
+    if count == 1:
+        return ("This band rests on 1 separately published price, which is one listing rather than a "
+                "city's range: read it as a starting point.")
+    return (f"This band rests on {count} separately published prices, which is fewer than three: read it "
+            "as a starting point rather than a city's range.")
+
+
+def food_line(block: str, url: str, listings_extra: list[dict] | None = None) -> tuple[dict | None, str]:
     found = []
+    sources: list[dict] = []
     for listing in listings(block, ("eat", "drink")):
         for low, high in meal_prices(listing):
             found.append((low, high, listing["name"], listing.get("price", "")))
+        from_menu, menu_source = menu_prices(listing)
+        for low, high, item, quote in from_menu:
+            found.append((low, high, item, quote))
+        if from_menu and menu_source and menu_source not in sources:
+            sources.append(menu_source)
     prose_block = re.sub(r"\{\{(?:eat|drink|listing)\s*\|.*?\}\}", " ", block, flags=re.S)
     for entry in prose_meals(prose_block):
         found.append(entry)
     if len(found) < 3:
         return None, (
-            f"the page carries {len(found)} eat listing(s) with a per-meal price; a daily band needs "
-            "at least three, because one or two listings is one restaurant, not a city"
+            f"the page carries {len(found)} separately published per-meal price(s); a daily band needs "
+            "at least three, because one or two prices is one restaurant, not a city"
         )
     found.sort()
     cheapest = found[0][0]
     median = int(statistics.median([pair[0] for pair in found]))
+    page_source = source(url)
+    all_sources = [page_source] + [entry for entry in sources if entry["url"] != url]
     return {
         "low": cheapest * 2 * 100,
         "high": max(median, cheapest) * 2 * 100,
+        "priced_items": len(found),
+        "sources": all_sources,
         "basis": (
-            f"Two budget meals a day from the {len(found)} eat listings on the page that publish a per-meal "
-            f"price: the cheapest is {money(found[0][0], found[0][1])} at {found[0][2]}, the median "
-            f"{money(median, median)}. Room rates and group platters are not counted."
+            f"Two budget meals a day from the {len(found)} separately published per-meal prices: the "
+            f"cheapest is {money(found[0][0], found[0][1])} at {found[0][2]}, the median "
+            f"{money(median, median)}. {evidence_sentence(len(found))} Room rates and group platters are "
+            "not counted."
         ),
         "status": "third_party_listed",
-        "source": source(url),
+        "source": page_source,
         "published": [{"label": found[0][2], "text": found[0][3]}],
     }, ""
 

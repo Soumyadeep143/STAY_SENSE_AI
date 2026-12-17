@@ -311,3 +311,13 @@ test('a travel day says it is travel and the sights that do not fit are named',a
   await expect(page.locator('.day-overflow')).toContainText('does not fit');
   await expect(page.locator('.day-overflow')).toContainText('4-day trip');
 });
+
+test('a food band says how many published prices it rests on, in the same line as the arithmetic',async({page})=>{
+  await page.goto('/#budget?d=udaipur&b=12000&t=2&n=3');
+  await page.getByRole('tab',{name:'Budget'}).click();
+  const foodRow=page.locator('.cost-row').filter({hasText:'Food'}).first();
+  await expect(foodRow).toContainText('separately published price');
+  await expect(foodRow).toContainText('fewer than three');
+  await page.getByRole('tab',{name:'Food'}).click();
+  await expect(page.locator('.trip-panel')).toContainText('separately published price');
+});

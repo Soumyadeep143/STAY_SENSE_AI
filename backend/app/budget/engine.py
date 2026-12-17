@@ -183,6 +183,29 @@ def _line(
     }
 
 
+def food_evidence(published_count: int) -> str:
+    """How many separately published per-meal prices a food band rests on, said plainly."""
+    if published_count >= 3:
+        return f"This band rests on {published_count} separately published prices."
+    if published_count == 1:
+        return ("This band rests on 1 separately published price, which is one listing rather than a "
+                "city's range: read it as a starting point.")
+    return (f"This band rests on {published_count} separately published prices, which is fewer than three: "
+            "read it as a starting point rather than a city's range.")
+
+
+def _sentence_join(*parts: str) -> str:
+    out = ""
+    for part in parts:
+        part = (part or "").strip()
+        if not part:
+            continue
+        if out and not out.endswith((".", "!", "?")):
+            out += "."
+        out = f"{out} {part}".strip()
+    return out
+
+
 def trip_lines(
     destination: Destination,
     travellers: int,
@@ -238,7 +261,8 @@ def trip_lines(
                 f"Food, {days} day{'s' if days != 1 else ''}",
                 food_low * travellers * days,
                 food_high * travellers * days,
-                f"{food['basis']}. {travellers} travellers x {days} days.",
+                _sentence_join(food["basis"], food_evidence(len(food.get("published", []))),
+                               f"{travellers} travellers x {days} days."),
                 food["status"],
                 food["source"],
                 currency,
@@ -620,6 +644,7 @@ def _sections(
         )
 
     food_raw = raw["food_per_person_day"]
+    priced_items = len(food_raw.get("published", []))
     food_low, food_high = int(food_raw["low"]), int(food_raw["high"])
     local_raw = raw.get("local_transport_per_person_day")
     local_low, local_high = ((int(local_raw["low"]), int(local_raw["high"])) if local_raw else (0, 0))
@@ -628,7 +653,8 @@ def _sections(
         "per_person_day_high_paise": food_high,
         "total_low_paise": food_low * travellers * days,
         "total_high_paise": food_high * travellers * days,
-        "basis": food_raw["basis"],
+        "priced_items": priced_items,
+        "basis": _sentence_join(food_raw["basis"], food_evidence(priced_items)),
         "status": food_raw["status"],
         "source": food_raw["source"],
         "published": food_raw.get("published", []),
