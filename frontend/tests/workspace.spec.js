@@ -131,7 +131,7 @@ test('pending/error/retry and real interactive map controls',async({page})=>{
 test('touch at 320px, neighborhood retry and blocked map tile fallback', async({browser})=>{
   const context=await browser.newContext({viewport:{width:320,height:568},isMobile:true,hasTouch:true});
   const page=await context.newPage();
-  await page.goto(process.env.STAYSENSE_TEST_URL || 'http://127.0.0.1:4180');
+  await page.goto((process.env.STAYSENSE_TEST_URL || 'http://127.0.0.1:4180') + '/#catalog');
   await page.getByRole('button',{name:'Open navigation'}).tap();
   await expect(page.getByRole('link',{name:'My itinerary'})).toBeVisible();
   await page.getByRole('button',{name:'Close navigation'}).tap();

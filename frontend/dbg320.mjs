@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message.slice(0,150)));
+await p.goto('http://127.0.0.1:4191/#catalog',{waitUntil:'networkidle'});
+await p.waitForTimeout(1500);
+console.log('URL',p.url());
+console.log('buttons', await p.getByRole('button').count());
+console.log('TEXT', (await p.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,400));
+console.log('errors',errs.slice(0,3));
+await b.close();
