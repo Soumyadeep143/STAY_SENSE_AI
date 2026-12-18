@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T14:16:33+00:00",
+  "checked_at": "2026-12-18T14:17:07+00:00",
   "counts": {
     "unchanged": 18,
     "unreadable": 1,
@@ -466,7 +466,7 @@
         },
         {
           "quote": "Rs 50",
-          "status": "unchanged"
+          "status": "changed"
         },
         {
           "quote": "Rs 860",

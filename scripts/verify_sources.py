@@ -60,7 +60,9 @@ def classify(url: str, quotes: list[str]) -> dict:
         wanted = numbers(quote)
         if not wanted:
             continue
-        found = all(token in flat for token in wanted)
+        # A number only counts when it stands on its own: "765" inside "1765" or a phone
+        # number is not the figure the record quotes.
+        found = all(re.search(r"(?<![0-9])" + re.escape(token) + r"(?![0-9])", flat) for token in wanted)
         figures.append({"quote": quote, "status": "unchanged" if found else "changed"})
     status = "changed" if any(figure["status"] == "changed" for figure in figures) else "unchanged"
     return {"url": url, "status": status, "detail": "", "figures": figures}
