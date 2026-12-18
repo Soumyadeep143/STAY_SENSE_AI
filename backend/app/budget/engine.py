@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from . import hours as hours_provider
+from . import verification as verification_provider
 from ..providers import imagery as imagery_provider
 from ..providers import provider_status
 
@@ -307,6 +308,7 @@ def trip_lines(
     # Licensed photographs only. A stay card shows the area, never a property;
     # a food card carries no photograph at all and says why.
     for line in lines:
+        line["verification"] = verification_provider.for_url((line.get("source") or {}).get("url"))
         if line["category"] == "accommodation":
             line["image"] = imagery_provider.stay_category_image(destination.id)
             line["area_image"] = imagery_provider.area_image(destination.id)

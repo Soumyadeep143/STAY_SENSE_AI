@@ -338,3 +338,16 @@ test('Explore searches the whole catalogue and Recent searches reopens the plann
   await entry.getByRole('button').click();
   await expect(page.locator('.budget-pin')).toContainText('Jaipur');
 });
+
+test('a figure whose page changed is flagged on the figure itself, with the old value kept',async({page})=>{
+  await page.goto('/#budget?d=amritsar&b=20000&t=2&n=3');
+  await page.getByRole('tab',{name:'Budget'}).click();
+  const transportRow=page.locator('.cost-row').filter({hasText:'Train'}).first();
+  await expect(transportRow.locator('.verify-flag')).toContainText('Source changed since we read it');
+  // The figure is not silently replaced: the published numbers and the read date stay as they were.
+  await expect(transportRow).toContainText('Published');
+  await expect(transportRow).toContainText('read 2026-12-16');
+  // A page that re-read cleanly carries no flag.
+  const sights=page.locator('.cost-row').filter({hasText:'Wikivoyage'}).first();
+  await expect(sights.locator('.verify-flag')).toHaveCount(0);
+});

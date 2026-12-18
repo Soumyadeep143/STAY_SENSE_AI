@@ -109,6 +109,7 @@ function CostLines({plan}) {
             <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}</p>
             {line.published?.length>0&&<p className="cost-published">Published {line.published.map(item=>item.text).join(' + ')}</p>}
             <p className="cost-source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}</a> <span className="src-date">read {line.source.retrieved_at}</span></p>
+            {line.verification && !['unchanged','not_checked'].includes(line.verification.status) && <p className="verify-flag" data-status={line.verification.status}>{line.verification.label}{line.verification.changed_figures?.length ? `: ${line.verification.changed_figures.join(', ')}` : ''}</p>}
           </div>
         </li>;
       })}
@@ -752,6 +753,7 @@ function PrintPlan({plan}) {
           <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}{line.published?.length>0?` · published ${line.published.map(item=>item.text).join(' + ')}`:''}</p>
           <p className="cost-basis">{line.basis}</p>
           <p className="cost-source">{line.source.publisher} · read {line.source.retrieved_at}</p>
+          {line.verification && !['unchanged','not_checked'].includes(line.verification.status) && <p className="verify-flag" data-status={line.verification.status}>{line.verification.label}</p>}
         </li>)}
         <li className="print-cost total-row">
           <p className="cost-name">Contingency and total <span className="status-chip" data-status="indicative">Calculated</span></p>

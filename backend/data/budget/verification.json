@@ -1,0 +1,587 @@
+{
+  "checked_at": "2026-12-18T10:15:32+00:00",
+  "counts": {
+    "unchanged": 18,
+    "unreadable": 1,
+    "changed": 3
+  },
+  "pages": {
+    "https://traveltriangle.com/himachal-tourism/manali/how-to-reach-from-bangalore": {
+      "url": "https://traveltriangle.com/himachal-tourism/manali/how-to-reach-from-bangalore",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 700 to 1,500",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 9,000 to 18,000",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 950 to 1,050",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://traveloncall.in/manali-trip-cost-guide/": {
+      "url": "https://traveloncall.in/manali-trip-cost-guide/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 1,800 to 2,500",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 300 to 500",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 500 to 1,200",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 550 to 700",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://explorekarnataka.in/mysuru-trip-cost/": {
+      "url": "https://explorekarnataka.in/mysuru-trip-cost/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 1,259 plus tax",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 1,300 to 2,500",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 1,800 to 2,600",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 400 to 1,300",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 700 to 1,200",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://mysorepalace.karnataka.gov.in/timings.html": {
+      "url": "https://mysorepalace.karnataka.gov.in/timings.html",
+      "status": "unreadable",
+      "detail": "unreadable (<urlopen error timed out>)",
+      "figures": []
+    },
+    "https://tripunder.com/routes/bangalore-to-hampi/": {
+      "url": "https://tripunder.com/routes/bangalore-to-hampi/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 260",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 685",
+          "status": "unchanged"
+        },
+        {
+          "quote": "about Rs 17",
+          "status": "unchanged"
+        },
+        {
+          "quote": "about Rs 900 a day",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://wanderlusttrail.com/hampi-on-a-budget-cheap-accommodation-and-heritage-sightseeing/": {
+      "url": "https://wanderlusttrail.com/hampi-on-a-budget-cheap-accommodation-and-heritage-sightseeing/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 600 to 1,500",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://hampicabsandtourism.com/guides/hampi-entry-fee-and-timings": {
+      "url": "https://hampicabsandtourism.com/guides/hampi-entry-fee-and-timings",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 40 cash or Rs 35 online",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://distancesdata.com/bangalore-to-coorg-distance/": {
+      "url": "https://distancesdata.com/bangalore-to-coorg-distance/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 373",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://coorghomestays.com/listings/abbihomestay/": {
+      "url": "https://coorghomestays.com/listings/abbihomestay/",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 1,000",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/jaipur-JP": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/jaipur-JP",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 2,050",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 770",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Jaipur": {
+      "url": "https://en.wikivoyage.org/wiki/Jaipur",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "8AM-6PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "9AM-5PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 10",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 100",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 100 to 200",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 200 to 450",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 300",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 40",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 450 to 550",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 5 to 25",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 550 to 750",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 850 single, Rs 950 double",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/udaipur-city-UDZ": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/udaipur-city-UDZ",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 1,970",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 735",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Udaipur": {
+      "url": "https://en.wikivoyage.org/wiki/Udaipur",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "9:30AM-5:30PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 140 to 150",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 30",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 350",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 400",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 50 to 350",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 650 to Rs 1,200",
+          "status": "unchanged"
+        },
+        {
+          "quote": "about Rs 50, never more than Rs 100",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/varanasi-jn-BSB": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/varanasi-jn-BSB",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 2,095",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 790",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Varanasi": {
+      "url": "https://en.wikivoyage.org/wiki/Varanasi",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "9AM - 5PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 1,000",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 100",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 20",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 200",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 25 to 55",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 350",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 400 to 650",
+          "status": "unchanged"
+        },
+        {
+          "quote": "under Rs 50",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+      "status": "changed",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 170",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 2,040",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 260",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 495",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 710",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 765",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Amritsar": {
+      "url": "https://en.wikivoyage.org/wiki/Amritsar",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Daily 10AM\u201310PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Daily 6AM-6PM (summer), 7AM-5PM (winter)",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 10",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 100 to 800",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 250 to 400",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 30 to 60",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 50 to 70",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 500 to 1,500",
+          "status": "unchanged"
+        },
+        {
+          "quote": "The complex is open 24/7, and is worth visiting twice: once during the day, once at night, when it's beautifully lit up. It is especially a delight at sunset when after a rainy day the sun shines through the clouds and swathes the place into a golden glow.",
+          "status": "unchanged"
+        },
+        {
+          "quote": "about Rs 20",
+          "status": "unchanged"
+        },
+        {
+          "quote": "free, donation Rs 75 to 150 a night",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Rishikesh": {
+      "url": "https://en.wikivoyage.org/wiki/Rishikesh",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Daily 09:00\u201316:00",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 10",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 150",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 20 to 25",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 300 to 400",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 600 to 750",
+          "status": "unchanged"
+        },
+        {
+          "quote": "from Rs 100",
+          "status": "unchanged"
+        },
+        {
+          "quote": "under Rs 100",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/chandigarh-CDg": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/chandigarh-CDg",
+      "status": "changed",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 2,275",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 260",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 50",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 860",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Shimla": {
+      "url": "https://en.wikivoyage.org/wiki/Shimla",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Open Tue-Sun, 10AM-5PM",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 1,000 to 1,500 a night",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 10",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 20 to 80",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 250",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 370",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 5",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 50 to 150",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/ernakulam-jn-ERS": {
+      "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/ernakulam-jn-ERS",
+      "status": "changed",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "Rs 170 to 220 (Feb 2026)",
+          "status": "changed"
+        },
+        {
+          "quote": "Rs 325",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 895",
+          "status": "unchanged"
+        }
+      ]
+    },
+    "https://en.wikivoyage.org/wiki/Munnar": {
+      "url": "https://en.wikivoyage.org/wiki/Munnar",
+      "status": "unchanged",
+      "detail": "",
+      "figures": [
+        {
+          "quote": "16:00-22:00",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Daily 08:00-18:00",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 1,200 to 1,700",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 125",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 200",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 50",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 500 (Oct 2017)",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Rs 700 to 1,000",
+          "status": "unchanged"
+        },
+        {
+          "quote": "Tue-Sun 09:00-17:00",
+          "status": "unchanged"
+        },
+        {
+          "quote": "about Rs 300",
+          "status": "unchanged"
+        },
+        {
+          "quote": "under Rs 100",
+          "status": "unchanged"
+        }
+      ]
+    }
+  }
+}

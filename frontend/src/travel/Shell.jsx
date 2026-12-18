@@ -95,7 +95,7 @@ export default function Shell() {
       {route.name==='budget' && <Budget/>}
       {route.name==='plan' && <Planner key={route.encoded || 'planner'} encoded={route.encoded}/>}
       {route.name==='explore' && <Explore onSearch={search} onHistory={()=>go('#history')}/>}
-      {route.name==='catalog' && <Catalog onSearch={search} onHistory={()=>go('#history')}/>}
+      {route.name==='catalog' && <Catalog onSearch={(place)=>{const next=[{city:place.city},...history.filter(p=>p.city!==place.city)].slice(0,8);if(!setHistory(next))setToast('Search history couldn’t be saved on this device.');go(`#destination/${encodeURIComponent(place.city)}`);}} onHistory={()=>go('#history')}/>}
       {route.name==='destination' && <Workspace key={route.place.city} destination={route.place} onSave={saveStay} saved={items.filter(i=>i.stay).map(i=>i.stay)}/>}
       {route.name==='itinerary' && <Itinerary items={items} onChange={setPlan} onExplore={()=>go('#explore')}/>}
       {route.name==='account' && <Account/>}

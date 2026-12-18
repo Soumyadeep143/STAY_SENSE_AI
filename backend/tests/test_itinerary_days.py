@@ -152,3 +152,29 @@ def test_the_food_line_in_the_cost_breakdown_carries_the_same_count():
     line = next(entry for entry in plan["lines"] if entry["category"] == "food")
     assert "separately published price" in line["basis"]
     assert plan["sections"]["food"]["priced_items"] == len(plan["sections"]["food"]["published"])
+
+
+def test_every_cost_line_carries_the_result_of_the_last_re_read():
+    plan = plan_for("udaipur", 2, 3)
+    for line in plan["lines"]:
+        verification = line["verification"]
+        assert verification["status"] in ("unchanged", "changed", "withdrawn", "unreadable", "not_checked")
+        assert verification["label"]
+    unchanged = [line for line in plan["lines"] if line["verification"]["status"] == "unchanged"]
+    assert unchanged, "no line in the plan could be re-verified"
+
+
+def test_a_changed_page_is_flagged_on_the_figure_and_does_not_rewrite_it(monkeypatch):
+    from app.budget import verification as verification_provider
+    fake = {
+        "checked_at": "2026-12-18T00:00:00+00:00",
+        "pages": {"https://example/page": {"status": "changed", "figures": [{"quote": "Rs 400", "status": "changed"}]}},
+    }
+    monkeypatch.setattr(verification_provider, "load", lambda: fake)
+    result = verification_provider.for_url("https://example/page")
+    assert result["status"] == "changed"
+    assert result["label"] == "Source changed since we read it"
+    assert result["changed_figures"] == ["Rs 400"]
+    # The record itself is untouched: the engine reads the status, it never rewrites the figure.
+    plan = plan_for("udaipur", 2, 3)
+    assert plan["totals"]["floor_paise"] > 0

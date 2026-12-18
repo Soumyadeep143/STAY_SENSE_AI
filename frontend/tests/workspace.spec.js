@@ -44,7 +44,7 @@ for(const [width,height] of sizes){
 test('search validation, filters, compare, save, history and persistent timeline',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/#catalog');
+  await page.goto('/');
   // Tab only reaches the document when the page owns keyboard focus. After a test
   // that aborts tile requests and closes a map, the new page can come up unfocused,
   // which looks identical to a broken skip link. Wait for focus instead of assuming it.
@@ -54,6 +54,7 @@ test('search validation, filters, compare, save, history and persistent timeline
   await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
+  await page.goto('/#catalog');
   await page.getByRole('button',{name:'Find stays'}).click();
   await expect(page.getByRole('alert')).toContainText('Enter a destination');
   await page.getByLabel('DESTINATION',{exact:true}).fill('Bangkok');
