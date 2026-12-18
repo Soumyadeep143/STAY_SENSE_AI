@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-18T14:20:04+00:00",
+  "checked_at": "2026-12-18T14:29:31+00:00",
   "counts": {
     "unchanged": 21,
     "unreadable": 1,
-    "changed": 1
+    "unpriced": 1
   },
   "pages": {
     "https://traveltriangle.com/himachal-tourism/manali/how-to-reach-from-bangalore": {
@@ -332,20 +332,12 @@
     },
     "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS": {
       "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
-      "status": "changed",
+      "status": "unchanged",
       "detail": "",
       "figures": [
         {
-          "quote": "Rs 170",
-          "status": "changed"
-        },
-        {
           "quote": "Rs 2,040",
           "status": "unchanged"
-        },
-        {
-          "quote": "Rs 495",
-          "status": "changed"
         },
         {
           "quote": "Rs 765",
@@ -458,21 +450,6 @@
         }
       ]
     },
-    "https://erail.in/train-fare/22685?from=SBC&to=CDG": {
-      "url": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
-      "status": "unchanged",
-      "detail": "",
-      "figures": [
-        {
-          "quote": "Rs 2,140",
-          "status": "unchanged"
-        },
-        {
-          "quote": "Rs 2,565",
-          "status": "unchanged"
-        }
-      ]
-    },
     "https://en.wikivoyage.org/wiki/Shimla": {
       "url": "https://en.wikivoyage.org/wiki/Shimla",
       "status": "unchanged",
@@ -578,5 +555,14 @@
         }
       ]
     }
-  }
+  },
+  "unpriced": [
+    {
+      "destination": "shimla",
+      "section": "transport",
+      "label": "Bengaluru to Shimla, no published fare",
+      "status": "unpriced",
+      "reason": "No transport figure is published for this destination rather than a false floor: every leg lacks a fare a traveller could buy, and the one train on the pair is a seasonal special."
+    }
+  ]
 }

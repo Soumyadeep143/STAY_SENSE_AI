@@ -178,3 +178,27 @@ def test_a_changed_page_is_flagged_on_the_figure_and_does_not_rewrite_it(monkeyp
     # The record itself is untouched: the engine reads the status, it never rewrites the figure.
     plan = plan_for("udaipur", 2, 3)
     assert plan["totals"]["floor_paise"] > 0
+
+
+def test_a_line_with_no_published_figure_is_unpriced_never_unchanged():
+    from app.budget.engine import _line_verification
+    result = _line_verification({"source": {"url": "https://example/page"}, "published": []})
+    assert result["status"] == "unpriced"
+    assert result["label"] == "No published figure to re-read"
+
+
+def test_a_destination_with_no_published_transport_fare_cannot_be_priced_and_says_why():
+    result = engine.plan_trip({"origin": "bengaluru", "destination": "shimla",
+                               "budget": {"amount": 20000, "scope": "total"}, "travellers": 2, "days": 3})
+    assert result["status"] == "incomplete_data"
+    assert "transport" in result["missing_data"]
+    assert "Sankranti" in result["message"]
+    assert result["plan"] is None
+
+
+def test_the_remaining_destinations_still_price_and_carry_verification():
+    for destination in ("amritsar", "munnar", "rishikesh", "udaipur"):
+        plan = plan_for(destination, 2, 3)
+        assert plan["totals"]["floor_paise"] > 0
+        for line in plan["lines"]:
+            assert line["verification"]["status"] in ("unchanged", "changed", "withdrawn", "unreadable", "unpriced", "not_checked")

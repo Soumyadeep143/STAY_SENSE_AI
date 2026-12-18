@@ -1401,8 +1401,8 @@
           "mode": "train+bus",
           "label": "Train to Delhi, train to Haridwar, then road to Rishikesh",
           "per_person_one_way": {
-            "low": 93500,
-            "high": 253500
+            "low": 76500,
+            "high": 204000
           },
           "duration_hours": 32,
           "legs": [
@@ -1410,29 +1410,37 @@
             "New Delhi to Haridwar by train, about 4 to 5 hours",
             "Haridwar to Rishikesh, about 25 km by road"
           ],
-          "basis": "Two published fare tables added together: Ksr Bengaluru to New Delhi, 2,281 km, sleeper Rs 765 and 3AC Rs 2,040; New Delhi to Haridwar, 230 km, sleeper Rs 170 and 3AC Rs 495. Total sleeper Rs 935 and 3AC Rs 2,535 per adult, one way. The last 25 km to Rishikesh is by road and its fare is not in this record",
+          "basis": "Bengaluru to New Delhi on the pair's fare table: sleeper Rs 765, 3AC Rs 2,040 over 2,281 km. The New Delhi to Haridwar leg and the last 25 km by road have no readable published fare, so they are not priced and the figure covers the train only. Return for 2 travellers: per-person one-way fare x 2 journeys.",
           "status": "third_party_listed",
           "source": {
             "publisher": "erail.in, IRCTC fare table",
             "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
-            "retrieved_at": "2026-12-16"
+            "retrieved_at": "2026-12-18"
           },
           "published": [
             {
               "label": "Sleeper, Bengaluru to New Delhi",
-              "text": "Rs 765"
-            },
-            {
-              "label": "Sleeper, New Delhi to Haridwar",
-              "text": "Rs 170"
+              "text": "Rs 765",
+              "source": {
+                "publisher": "erail.in, IRCTC fare table",
+                "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+                "retrieved_at": "2026-12-18"
+              }
             },
             {
               "label": "3AC, Bengaluru to New Delhi",
-              "text": "Rs 2,040"
-            },
+              "text": "Rs 2,040",
+              "source": {
+                "publisher": "erail.in, IRCTC fare table",
+                "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+                "retrieved_at": "2026-12-18"
+              }
+            }
+          ],
+          "unpriced_legs": [
             {
-              "label": "3AC, New Delhi to Haridwar",
-              "text": "Rs 495"
+              "leg": "New Delhi to Haridwar by train",
+              "reason": "no readable published fare for this leg: the recorded Rs 170 and Rs 495 are not on the cited page, and the per-train fare page for 11449 returns its full-route fare (670 km) rather than the Delhi to Haridwar segment, so it cannot be used. The figure covers the Bengaluru to New Delhi train only."
             }
           ]
         }
@@ -1593,60 +1601,31 @@
       "distance_from_origin_km": 2977,
       "transport": [
         {
-          "id": "shimla-train-toytrain",
+          "id": "shimla-unpriced",
           "mode": "train",
-          "label": "Train to Chandigarh, then the toy train from Kalka to Shimla",
-          "per_person_one_way": {
-            "low": 214000,
-            "high": 256500
-          },
-          "duration_hours": 52,
-          "legs": [
-            "Bengaluru to Chandigarh by train, about 45 hours",
-            "Kalka to Shimla on the narrow-gauge toy train, about 5 hours",
-            "Chandigarh to Kalka, about 25 km by road, is not included in this fare"
+          "label": "Bengaluru to Shimla, no published fare",
+          "status": "not_published",
+          "published": [],
+          "unpriced_legs": [
+            {
+              "leg": "Bengaluru to Chandigarh by train",
+              "reason": "the fare reader returns one train on this pair, 22685 CDG Sankranti Express, a seasonal special, so it is not a fare most travellers can buy in most months"
+            },
+            {
+              "leg": "Kalka to Shimla toy train",
+              "reason": "no readable published fare for the narrow-gauge toy train"
+            },
+            {
+              "leg": "Chandigarh to Kalka road transfer",
+              "reason": "no readable published fare for the road transfer"
+            }
           ],
-          "basis": "Bengaluru to Chandigarh: the fare reader returns one train on this pair, 22685 CDG Sankranti Express, a seasonal special, at sleeper Rs 2,140 and 3AC Rs 2,565 over 2,881 km. The Kalka to Shimla toy train and the Chandigarh to Kalka road transfer have no readable published fare, so they are not priced. Return for 2 travellers: per-person one-way fare x 2 journeys.",
-          "status": "third_party_listed",
+          "basis": "No transport figure is published for this destination rather than a false floor: every leg lacks a fare a traveller could buy, and the one train on the pair is a seasonal special.",
           "source": {
             "publisher": "erail.in, IRCTC fare table",
             "url": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/chandigarh-CDg",
             "retrieved_at": "2026-12-18"
-          },
-          "published": [
-            {
-              "label": "Sleeper, Bengaluru to Chandigarh",
-              "text": "Rs 2,140",
-              "accepted_from": "Rs 860",
-              "accepted_at": "2026-12-18",
-              "source": {
-                "publisher": "erail.in, IRCTC fare table",
-                "url": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
-                "retrieved_at": "2026-12-18"
-              }
-            },
-            {
-              "label": "3AC, Bengaluru to Chandigarh",
-              "text": "Rs 2,565",
-              "accepted_from": "Rs 2,275",
-              "accepted_at": "2026-12-18",
-              "source": {
-                "publisher": "erail.in, IRCTC fare table",
-                "url": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
-                "retrieved_at": "2026-12-18"
-              }
-            }
-          ],
-          "unpriced_legs": [
-            {
-              "leg": "Kalka to Shimla toy train",
-              "reason": "no readable published fare for the narrow-gauge toy train, so this leg is not priced"
-            },
-            {
-              "leg": "Chandigarh to Kalka road transfer",
-              "reason": "no readable published fare for the road transfer, so this leg is not priced"
-            }
-          ]
+          }
         }
       ],
       "stays": [
@@ -1819,7 +1798,23 @@
           "label": "Shimla"
         }
       },
-      "catalogue_note": "A GeoNames city with its own cost record."
+      "catalogue_note": "A GeoNames city with its own cost record.",
+      "not_published": {
+        "section": "transport",
+        "reason": "Bengaluru to Chandigarh: the fare reader returns one train on this pair, 22685 CDG Sankranti Express, a seasonal special, so it is not a fare most travellers can buy in most months and is not used. The Kalka to Shimla toy train and the Chandigarh to Kalka road transfer have no readable published fare either. No transport figure is published rather than a false floor.",
+        "recorded_before": [
+          {
+            "text": "Rs 2,140",
+            "page": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
+            "reason": "seasonal special"
+          },
+          {
+            "text": "Rs 2,565",
+            "page": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
+            "reason": "seasonal special"
+          }
+        ]
+      }
     },
     "munnar": {
       "name": "Munnar",

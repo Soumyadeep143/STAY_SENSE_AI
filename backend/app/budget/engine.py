@@ -100,6 +100,9 @@ class Destination:
     @property
     def missing(self) -> list[str]:
         gaps = []
+        priced = [entry for entry in (self.raw.get("transport") or []) if entry.get("per_person_one_way")]
+        if not priced:
+            gaps.append("transport")
         if not self.raw.get("food_per_person_day"):
             gaps.append("food")
         if not self.raw.get("local_transport_per_person_day"):
@@ -195,13 +198,20 @@ def food_evidence(published_count: int) -> str:
             "read it as a starting point rather than a city's range.")
 
 
-RANK = {"changed": 3, "withdrawn": 2, "unreadable": 2, "not_checked": 1, "unchanged": 0}
+RANK = {"changed": 3, "withdrawn": 2, "unreadable": 2, "unpriced": 1, "not_checked": 1, "unchanged": 0}
 
 
 def _line_verification(line: dict[str, Any]) -> dict[str, Any]:
     """Worst status among the figures this line actually cites, and only those figures."""
     figures = line.get("published") or []
     own = {item.get("text") for item in figures if item.get("text")}
+    if not own:
+        return {
+            "status": "unpriced",
+            "checked_at": verification_provider.load().get("checked_at"),
+            "label": verification_provider.LABELS["unpriced"],
+            "changed_figures": [],
+        }
     line_url = (line.get("source") or {}).get("url")
     statuses: list[str] = []
     changed: list[str] = []
@@ -1036,9 +1046,11 @@ def plan_trip(request: dict[str, Any]) -> dict[str, Any]:
             result["plan"] = None
             result["feasibility"] = {"state": "not_estimated", "label": STATE_LABELS["not_estimated"]}
             result["missing_data"] = destination.missing
+            unpublished = destination.raw.get("not_published") or {}
+            detail = f" {unpublished['reason']}" if unpublished.get("section") in destination.missing and unpublished.get("reason") else ""
             result["message"] = (
                 f"{destination.name} cannot be priced yet: the dataset has no {', '.join(destination.missing)} record. "
-                "Nothing is estimated in its place."
+                "Nothing is estimated in its place." + detail
             )
             result["alternatives"] = _alternatives(found, clean, budget_total, exclude=destination.id)
             return result

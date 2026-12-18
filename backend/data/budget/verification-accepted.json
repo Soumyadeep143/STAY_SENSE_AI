@@ -53,6 +53,24 @@
       "old": "Rs 2,275",
       "new": "Rs 2,565",
       "note": "only train the reader returns on this pair; a seasonal special"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "shimla",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
+      "old": "Rs 2,140 / Rs 2,565 (22685 CDG Sankranti Express)",
+      "new": "not published",
+      "note": "seasonal special is the only train on the pair; no fare a traveller can buy in most months"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "rishikesh",
+      "category": "transport",
+      "page": "https://erail.in/trains-between-stations/ksr-bengaluru-SBC/new-delhi-NDLS",
+      "old": "Rs 170 / Rs 495 (New Delhi to Haridwar)",
+      "new": "not published",
+      "note": "figures are not on the cited page and no per-train page carries the segment"
     }
   ]
 }

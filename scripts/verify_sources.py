@@ -101,6 +101,29 @@ def cited_pages() -> dict[str, set[str]]:
     return pages
 
 
+def unpriced_lines() -> list[dict]:
+    """A line with no published figure cannot be verified, so it is reported, never passed."""
+    out = []
+    costs = json.loads(COSTS.read_text())
+    for destination_id, record in costs["destinations"].items():
+        for section in ("transport", "stays", "sightseeing"):
+            for entry in record.get(section, []) or []:
+                if not entry.get("published"):
+                    out.append({
+                        "destination": destination_id,
+                        "section": section,
+                        "label": entry.get("label", ""),
+                        "status": "unpriced",
+                        "reason": entry.get("basis", "no published figure on this line"),
+                    })
+        for key in ("food_per_person_day", "local_transport_per_person_day"):
+            entry = record.get(key) or {}
+            if entry and not entry.get("published"):
+                out.append({"destination": destination_id, "section": key, "label": key,
+                            "status": "unpriced", "reason": entry.get("basis", "")})
+    return out
+
+
 def main() -> int:
     pages = cited_pages()
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -109,15 +132,20 @@ def main() -> int:
     counts: dict[str, int] = {}
     for result in results:
         counts[result["status"]] = counts.get(result["status"], 0) + 1
+    unpriced = unpriced_lines()
+    counts["unpriced"] = len(unpriced)
     OUT.write_text(json.dumps({
         "checked_at": checked_at,
         "counts": counts,
         "pages": {result["url"]: result for result in results},
+        "unpriced": unpriced,
     }, indent=2) + "\n")
     for result in sorted(results, key=lambda item: item["status"]):
         flag = result["status"].upper()
         changed = [figure["quote"] for figure in result["figures"] if figure["status"] == "changed"]
         print(f"{flag:11} {result['url'][:88]}" + (f"  changed: {changed[:2]}" if changed else ""))
+    for line in unpriced:
+        print(f"{'UNPRICED':11} {line['destination']} · {line['section']}: {line['reason'][:70]}")
     print(f"\n{len(results)} pages: " + ", ".join(f"{key} {value}" for key, value in sorted(counts.items())))
     return 0
 

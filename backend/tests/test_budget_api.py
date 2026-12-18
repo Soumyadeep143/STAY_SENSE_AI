@@ -46,7 +46,8 @@ def test_destination_list_declares_what_is_missing():
     munnar = next(item for item in body["destinations"] if item["id"] == "munnar")
     assert munnar["missing_data"] == []
     shimla = next(item for item in body["destinations"] if item["id"] == "shimla")
-    assert shimla["missing_data"] == []
+    # Shimla publishes no transport fare: the only train on the pair is a seasonal special.
+    assert shimla["missing_data"] == ["transport"]
     rishikesh = next(item for item in body["destinations"] if item["id"] == "rishikesh")
     assert rishikesh["missing_data"] == []
     amritsar = next(item for item in body["destinations"] if item["id"] == "amritsar")

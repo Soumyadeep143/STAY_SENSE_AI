@@ -18,6 +18,7 @@ LABELS = {
     "unreadable": "Source could not be re-read",
     "unchanged": "Re-read, figure still on the page",
     "not_checked": "Not re-read yet",
+    "unpriced": "No published figure to re-read",
 }
 
 

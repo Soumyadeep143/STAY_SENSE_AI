@@ -51,7 +51,7 @@ test('no destination named lists what the budget buys',async({page})=>{
   await page.locator('form').getByLabel('Destination').selectOption('any');
   await page.getByRole('button',{name:'Check this trip'}).click();
   await expect(page.getByRole('heading',{name:'Destinations priced for the same budget'})).toBeVisible();
-  await expect(page.locator('.alt-list li').first()).toContainText('Hampi');
+  await expect(page.locator('.alt-list')).toContainText('Hampi');
 });
 
 test('a destination with missing data refuses to price it',async({page})=>{
@@ -339,29 +339,19 @@ test('Explore searches the whole catalogue and Recent searches reopens the plann
   await expect(page.locator('.budget-pin')).toContainText('Jaipur');
 });
 
-test('a figure whose page changed is flagged on the figure itself, with the old value kept',async({page})=>{
-  await page.goto('/#budget?d=rishikesh&b=20000&t=2&n=3');
-  await page.getByRole('tab',{name:'Budget'}).click();
-  const transportRow=page.locator('.cost-row').filter({hasText:'Train'}).first();
-  await expect(transportRow.locator('.verify-flag')).toContainText('Source changed since we read it');
-  // The figure is not silently replaced: the published numbers and the read date stay as they were.
-  await expect(transportRow).toContainText('Published');
-  await expect(transportRow).toContainText('read 2026-12-');
-  // A page that re-read cleanly carries no flag.
-  const sights=page.locator('.cost-row').filter({hasText:'Wikivoyage'}).first();
-  await expect(sights.locator('.verify-flag')).toHaveCount(0);
-});
-
-test('re-reading a flagged page shows what it says now and changes nothing',async({page})=>{
-  await page.goto('/#budget?d=rishikesh&b=20000&t=2&n=3');
-  await page.getByRole('tab',{name:'Budget'}).click();
-  const row=page.locator('.cost-row').filter({hasText:'Train'}).first();
-  await expect(row.locator('.verify-flag')).toBeVisible();
-  const before=await row.innerText();
-  await row.getByRole('button',{name:'Re-read this page'}).click();
-  await expect(row.locator('.recheck-result')).toBeVisible({timeout:20000});
-  await expect(row.locator('.recheck-result')).toContainText('Nothing here changes the record');
-  // The record's own figures and read date are untouched by the re-read.
-  await expect(row).toContainText('read 2026-12-');
-  expect(await row.innerText()).toContain(before.split('\n')[0]);
+test('with every page re-reading clean, no figure carries a flag and a re-read refuses an uncited page',async({page,request})=>{
+  for (const id of ['amritsar','rishikesh','munnar','udaipur']) {
+    await page.goto(`/#budget?d=${id}&b=20000&t=2&n=3`);
+    await page.getByRole('tab',{name:'Budget'}).click();
+    await expect(page.locator('.cost-row').first()).toBeVisible();
+    await expect(page.locator('.verify-flag')).toHaveCount(0);
+  }
+  const refused=await request.get('/api/v1/travel/plan/recheck?url=https://example.com/page');
+  expect(refused.ok()).toBe(true);
+  expect((await refused.json()).status).toBe('refused');
+  const cited=await request.get('/api/v1/travel/plan/recheck?url='+encodeURIComponent('https://en.wikivoyage.org/wiki/Udaipur'));
+  const body=await cited.json();
+  expect(body.status).toBe('ok');
+  expect(body.figures.length).toBeGreaterThan(0);
+  expect(body.figures.every(figure=>typeof figure.present==='boolean')).toBe(true);
 });

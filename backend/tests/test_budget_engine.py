@@ -263,7 +263,7 @@ def test_dataset_records_all_declare_a_status_and_a_source():
     data = load_costs()
     for name, destination in data["destinations"].items():
         for record in list(destination["transport"]) + list(destination["stays"]) + list(destination["sightseeing"]):
-            assert record["status"] in {"official_published", "third_party_listed", "indicative"}, name
+            assert record["status"] in {"official_published", "third_party_listed", "indicative", "not_published"}, name
             assert record["source"]["url"].startswith("https://"), name
         for key in ("food_per_person_day", "local_transport_per_person_day"):
             record = destination.get(key)

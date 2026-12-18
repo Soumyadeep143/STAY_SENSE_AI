@@ -34,3 +34,10 @@ def test_every_cited_page_is_collected_with_its_own_figures():
     assert pages
     assert all(url.startswith("http") for url in pages)
     assert any("train-fare" in url for url in pages), "per-figure fare pages are not being verified"
+
+
+def test_a_line_with_no_published_figure_is_reported_unpriced_not_passed():
+    unpriced = verify_sources.unpriced_lines()
+    assert any(line["destination"] == "shimla" and line["section"] == "transport" for line in unpriced)
+    assert all(line["status"] == "unpriced" for line in unpriced)
+    assert all(line["reason"] for line in unpriced)
