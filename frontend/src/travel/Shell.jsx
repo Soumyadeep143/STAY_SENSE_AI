@@ -1,4 +1,5 @@
 import {Component,lazy,Suspense,useEffect,useState} from 'react';
+import Catalog from './Catalog';
 import Explore from './Explore';
 import {Icon} from './icons';
 import {featured,stayKey} from './places';
@@ -25,7 +26,7 @@ const readRoute=()=>{
   const [name,encoded]=path.split('/');
   if(name==='budget')return {name,query:query||''};
   if(name==='plan')return {name,encoded};
-  if(name==='itinerary' || name==='history' || name==='account')return {name};
+  if(name==='itinerary' || name==='history' || name==='account' || name==='catalog')return {name};
   if(name==='destination'&&encoded){try{const city=decodeURIComponent(encoded).trim().slice(0,100);if(city)return {name,place:featured.find(p=>p.city===city)||{city,country:''}};}catch{/* Malformed route falls through to Explore. */}}
   return {name:'explore'};
 };
@@ -64,10 +65,17 @@ export default function Shell() {
     return ()=>observer.disconnect();},[route]);
   useEffect(()=>{if(!toast)return;const timeout=setTimeout(()=>setToast(''),4200);return ()=>clearTimeout(timeout);},[toast]);
   const go=(hash)=>{if(window.location.hash===hash)setOpen(false);else window.location.hash=hash;};
+  const planLink=(entry)=>`#budget?d=${encodeURIComponent(entry.id)}${entry.budget?`&b=${entry.budget}`:''}`;
   const search=(place)=>{
-    const next=[{city:place.city},...history.filter(p=>p.city!==place.city)].slice(0,8);
+    const entry={
+      city:place.name||place.city,
+      id:place.destination_id||'',
+      budget:place.starting_price?.priced?Math.round(place.starting_price.floor_paise/100):null,
+    };
+    const next=[entry,...history.filter(p=>p.city!==entry.city)].slice(0,8);
     if(!setHistory(next))setToast('Search history couldn’t be saved on this device.');
-    go(`#destination/${encodeURIComponent(place.city)}`);
+    // A place with a city record opens the planner on it; anything else goes to the planner's own search.
+    if(entry.id)go(planLink(entry)); else go('#budget');
   };
   const setPlan=(value,message)=>{const saved=setItems(value);setToast(saved?message:'Added for this visit only. Browser storage is unavailable.');};
   const saveStay=(stay)=>{
@@ -87,10 +95,11 @@ export default function Shell() {
       {route.name==='budget' && <Budget/>}
       {route.name==='plan' && <Planner key={route.encoded || 'planner'} encoded={route.encoded}/>}
       {route.name==='explore' && <Explore onSearch={search} onHistory={()=>go('#history')}/>}
+      {route.name==='catalog' && <Catalog onSearch={search} onHistory={()=>go('#history')}/>}
       {route.name==='destination' && <Workspace key={route.place.city} destination={route.place} onSave={saveStay} saved={items.filter(i=>i.stay).map(i=>i.stay)}/>}
       {route.name==='itinerary' && <Itinerary items={items} onChange={setPlan} onExplore={()=>go('#explore')}/>}
       {route.name==='account' && <Account/>}
-      {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex={-1}>Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>search(entry)}><Icon name="pin" size={18}/>{entry.city}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
+      {route.name==='history' && <section className="workspace layout"><header className="workspace-top"><p className="eyebrow"><i/> PICK UP WHERE YOU LEFT OFF</p><h1 tabIndex={-1}>Recent searches</h1><p>Search history stays in this browser.</p></header>{history.length ? <div className="history-list"><ul>{history.map(entry=><li key={entry.city}><button className="button subtle" onClick={()=>{if(entry.id)go(planLink(entry));else search(entry);}}><Icon name="pin" size={18}/>{entry.city}{entry.budget?<span className="history-budget">budget ₹{Number(entry.budget).toLocaleString('en-IN')}</span>:null}<Icon name="arrow" size={18}/></button></li>)}</ul><button className="button subtle" onClick={()=>{const saved=setHistory([]);setToast(saved?'Search history cleared.':'Search history cleared for this visit only.');}}>Clear search history</button></div> : <div className="empty-box"><h2>No recent searches</h2><p>Destinations you search will show up here.</p><button className="button primary" onClick={()=>go('#explore')}>Explore destinations</button></div>}</section>}
     </Suspense></PanelBoundary></main>
     <footer className="site-footer"><div className="layout footer-inner"><div><strong>StaySense</strong><p>Travel research and personal trip planning. Photographs are licensed images shown under the licence printed with each one; none is presented as a property's own room or a restaurant's own plate.</p></div><DataSources/><details><summary>Photo credits</summary><ul>{featured.map(p=><li key={p.city}><a href={p.source}>{p.city}: {p.author}</a> · <a href={p.license}>CC BY-SA</a> (resized and displayed cropped)</li>)}</ul></details></div></footer>
     <div className="toast-container" role="status" aria-live="polite">{toast&&<div className="toast-copy"><Icon name="info" size={18}/>{toast}</div>}</div>

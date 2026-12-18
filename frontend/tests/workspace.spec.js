@@ -18,7 +18,7 @@ for(const [width,height] of sizes){
     page.on('requestfailed',r=>{if(r.failure().errorText!=='net::ERR_ABORTED')failures.push(r.url());});
     page.on('response',r=>{if(r.status()>=400)failures.push(`${r.status()} ${r.url()}`);});
     await page.setViewportSize({width,height});
-    await page.goto('/');
+    await page.goto('/#catalog');
     await expect(page.getByRole('heading',{name:'Find your kind of stay.'})).toBeVisible();
     await expect(page.locator('.hero-photo img')).toBeVisible();
     await expect.poll(()=>page.locator('.hero-photo img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
@@ -44,7 +44,7 @@ for(const [width,height] of sizes){
 test('search validation, filters, compare, save, history and persistent timeline',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/');
+  await page.goto('/#catalog');
   // Tab only reaches the document when the page owns keyboard focus. After a test
   // that aborts tile requests and closes a map, the new page can come up unfocused,
   // which looks identical to a broken skip link. Wait for focus instead of assuming it.
@@ -98,7 +98,7 @@ test('search validation, filters, compare, save, history and persistent timeline
 
 test('pending/error/retry and real interactive map controls',async({page})=>{
   await page.setViewportSize({width:1366,height:768});
-  await page.goto('/');
+  await page.goto('/#catalog');
   let release;
   const pending = new Promise(resolve=>release=resolve);
   let tries=0;
@@ -158,7 +158,7 @@ test('touch at 320px, neighborhood retry and blocked map tile fallback', async({
 
 
 test('HTTP 429 honors Retry-After without falling back to sample data from another source', async({page})=>{
-  await page.goto('/');
+  await page.goto('/#catalog');
   let calls=0;
   await page.route('**/api/v1/travel/search/advanced',async route=>{
     if(++calls===1)return route.fulfill({status:429,headers:{'Retry-After':'2'},body:'Rate limited'});
@@ -188,7 +188,7 @@ test('live status never returns sample records or claims connectivity',async({re
 
 test('featured destination card is one full-size control, not a decorative icon', async ({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
+  await page.goto('/#catalog');
   const card=page.locator('.destination-card').first();
   await card.scrollIntoViewIfNeeded();
   const button=card.locator('button.stretched');

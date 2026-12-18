@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:1440,height:1000}});
+p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,200));});
+p.on('pageerror',e=>console.log('PAGEERROR',e.message.slice(0,200)));
+await p.goto('http://127.0.0.1:4180/#explore',{waitUntil:'networkidle'});
+await p.getByLabel('Search a destination').fill('Jaipur');
+await p.waitForSelector('.explore-results li',{timeout:10000});
+console.log('ROW', (await p.locator('.explore-results li').first().innerText()).replace(/\n/g,' | '));
+await p.locator('.explore-results li').first().getByRole('button').click();
+await p.waitForTimeout(3000);
+console.log('URL',p.url());
+console.log('TEXT',(await p.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,500));
+await b.close();

@@ -321,3 +321,20 @@ test('a food band says how many published prices it rests on, in the same line a
   await page.getByRole('tab',{name:'Food'}).click();
   await expect(page.locator('.trip-panel')).toContainText('separately published price');
 });
+
+test('Explore searches the whole catalogue and Recent searches reopens the planner',async({page})=>{
+  await page.goto('/#explore');
+  await expect(page.getByRole('heading',{name:'Where do you want to go?'})).toBeVisible();
+  await page.getByLabel('Search a destination').fill('Jaipur');
+  const result=page.locator('.explore-results li').first();
+  await expect(result).toContainText('Jaipur');
+  await expect(result).toContainText('cheapest documented plan from ₹');
+  await result.getByRole('button').click();
+  await expect(page.locator('.budget-pin')).toContainText('Jaipur');
+
+  await page.goto('/#history');
+  const entry=page.locator('.history-list li').first();
+  await expect(entry).toContainText('Jaipur');
+  await entry.getByRole('button').click();
+  await expect(page.locator('.budget-pin')).toContainText('Jaipur');
+});
