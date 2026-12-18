@@ -129,6 +129,11 @@ export async function askTrip(text, signal) {
 }
 
 /** The world catalogue: every row carries the evidence tier behind it. */
+/** Read one cited page again. Read-only: the server writes nothing. */
+export async function recheckSource(url, signal) {
+  return request(`/plan/recheck?${new URLSearchParams({ url })}`, { signal });
+}
+
 export async function searchCities(query, signal) {
   const result = await request(`/plan/cities?${new URLSearchParams({q: query, limit: '8'})}`, {signal});
   if (!result || result.status !== 'success') throw new Error('The destination catalogue did not answer.');

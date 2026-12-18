@@ -318,6 +318,92 @@ async def budget_coverage():
     return {'status': 'success', **world_catalog.coverage()}
 
 
+@catalog.get('/api/v1/travel/plan/recheck')
+async def budget_recheck(url: str = ''):
+    """Read one cited page again and say what is on it now. Read-only: nothing is written.
+
+    Only a page the records already cite can be re-read, so this cannot be pointed at an
+    arbitrary address. It reports whether each recorded figure is still there and, when one
+    is not, the numbers that appear near its label now - offered as what the page says, not
+    as a replacement for the record.
+    """
+    from app.budget import verification as verification_provider
+    import json as _json
+    import re as _re
+    import urllib.request as _request
+
+    cited = set()
+    for record in budget_destinations().values():
+        raw = record.raw or {}
+        for section in ("transport", "stays", "sightseeing"):
+            for entry in raw.get(section, []) or []:
+                for item in entry.get("published", []) or []:
+                    source = item.get("source") or entry.get("source") or {}
+                    if source.get("url"):
+                        cited.add(source["url"])
+        for key in ("food_per_person_day", "local_transport_per_person_day"):
+            entry = raw.get(key) or {}
+            for item in entry.get("published", []) or []:
+                source = item.get("source") or entry.get("source") or {}
+                if source.get("url"):
+                    cited.add(source["url"])
+    if url not in cited:
+        return {"status": "refused", "reason": "this page is not cited by any record", "url": url}
+    quotes = []
+    for record in budget_destinations().values():
+        raw = record.raw or {}
+        for section in ("transport", "stays", "sightseeing"):
+            for entry in raw.get(section, []) or []:
+                for item in entry.get("published", []) or []:
+                    source = item.get("source") or entry.get("source") or {}
+                    if source.get("url") == url and item.get("text"):
+                        quotes.append({"label": item.get("label", ""), "text": item["text"]})
+        for key in ("food_per_person_day", "local_transport_per_person_day"):
+            entry = raw.get(key) or {}
+            for item in entry.get("published", []) or []:
+                source = item.get("source") or entry.get("source") or {}
+                if source.get("url") == url and item.get("text"):
+                    quotes.append({"label": item.get("label", ""), "text": item["text"]})
+    seen = set()
+    unique = []
+    for quote in quotes:
+        key = (quote["label"], quote["text"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(quote)
+    quotes = unique
+    try:
+        request = _request.Request(url, headers={"User-Agent": "StaySense/1.0 (source re-read)"})
+        with _request.urlopen(request, timeout=20) as response:
+            body = response.read().decode("utf-8", "ignore")
+    except Exception as error:
+        return {"status": "unreadable", "url": url, "reason": str(error), "checked_at": None, "figures": []}
+    flat = _re.sub(r"<[^>]+>", " ", body).replace(",", "")
+    figures = []
+    for quote in quotes:
+        digits = [token.replace(",", "") for token in _re.findall(r"[0-9][0-9,]*", quote["text"])]
+        present = bool(digits) and all(_re.search(r"(?<![0-9])" + _re.escape(token) + r"(?![0-9])", flat) for token in digits)
+        nearby = []
+        if not present:
+            label_words = [word for word in _re.findall(r"[A-Za-z]{4,}", quote["label"])][:3]
+            for word in label_words:
+                at = flat.lower().find(word.lower())
+                if at >= 0:
+                    window = flat[at:at + 160]
+                    nearby = _re.findall(r"(?<![0-9])([0-9]{2,5})(?![0-9])", window)[:4]
+                    if nearby:
+                        break
+        figures.append({"label": quote["label"], "text": quote["text"], "present": present, "nearby_numbers": nearby})
+    return {
+        "status": "ok",
+        "url": url,
+        "checked_at": verification_provider.load().get("checked_at"),
+        "figures": figures,
+        "note": "Read now, nothing written. Numbers listed as nearby are what the page shows near the label, not a confirmed replacement.",
+    }
+
+
 @catalog.get('/api/v1/travel/plan/sources')
 async def budget_sources():
     sources = cost_sources()

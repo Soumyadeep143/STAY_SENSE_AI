@@ -340,14 +340,28 @@ test('Explore searches the whole catalogue and Recent searches reopens the plann
 });
 
 test('a figure whose page changed is flagged on the figure itself, with the old value kept',async({page})=>{
-  await page.goto('/#budget?d=amritsar&b=20000&t=2&n=3');
+  await page.goto('/#budget?d=rishikesh&b=20000&t=2&n=3');
   await page.getByRole('tab',{name:'Budget'}).click();
   const transportRow=page.locator('.cost-row').filter({hasText:'Train'}).first();
   await expect(transportRow.locator('.verify-flag')).toContainText('Source changed since we read it');
   // The figure is not silently replaced: the published numbers and the read date stay as they were.
   await expect(transportRow).toContainText('Published');
-  await expect(transportRow).toContainText('read 2026-12-16');
+  await expect(transportRow).toContainText('read 2026-12-');
   // A page that re-read cleanly carries no flag.
   const sights=page.locator('.cost-row').filter({hasText:'Wikivoyage'}).first();
   await expect(sights.locator('.verify-flag')).toHaveCount(0);
+});
+
+test('re-reading a flagged page shows what it says now and changes nothing',async({page})=>{
+  await page.goto('/#budget?d=rishikesh&b=20000&t=2&n=3');
+  await page.getByRole('tab',{name:'Budget'}).click();
+  const row=page.locator('.cost-row').filter({hasText:'Train'}).first();
+  await expect(row.locator('.verify-flag')).toBeVisible();
+  const before=await row.innerText();
+  await row.getByRole('button',{name:'Re-read this page'}).click();
+  await expect(row.locator('.recheck-result')).toBeVisible({timeout:20000});
+  await expect(row.locator('.recheck-result')).toContainText('Nothing here changes the record');
+  // The record's own figures and read date are untouched by the re-read.
+  await expect(row).toContainText('read 2026-12-');
+  expect(await row.innerText()).toContain(before.split('\n')[0]);
 });

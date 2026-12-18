@@ -1,0 +1,58 @@
+{
+  "changes": [
+    {
+      "at": "2026-12-18",
+      "destination": "amritsar",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/12483?from=NDLS&to=ASR",
+      "old": "Rs 260",
+      "new": "Rs 315",
+      "note": "second leg re-read from the train's own fare page"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "amritsar",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/12483?from=NDLS&to=ASR",
+      "old": "Rs 710",
+      "new": "Rs 755",
+      "note": "second leg re-read from the train's own fare page"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "munnar",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/16315?from=SBC&to=ERS",
+      "old": "Rs 325",
+      "new": "Rs 380",
+      "note": "train leg re-read from the train's own fare page"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "munnar",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/16315?from=SBC&to=ERS",
+      "old": "Rs 895",
+      "new": "Rs 810",
+      "note": "train leg re-read from the train's own fare page"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "shimla",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
+      "old": "Rs 860",
+      "new": "Rs 2,140",
+      "note": "only train the reader returns on this pair; a seasonal special"
+    },
+    {
+      "at": "2026-12-18",
+      "destination": "shimla",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/22685?from=SBC&to=CDG",
+      "old": "Rs 2,275",
+      "new": "Rs 2,565",
+      "note": "only train the reader returns on this pair; a seasonal special"
+    }
+  ]
+}

@@ -78,16 +78,21 @@ def cited_pages() -> dict[str, set[str]]:
                 url = (entry.get("source") or {}).get("url")
                 if not url:
                     continue
-                pages.setdefault(url, set()).update(
-                    item.get("text", "") for item in entry.get("published", []) if item.get("text")
-                )
+                for item in entry.get("published", []):
+                    if not item.get("text"):
+                        continue
+                    # A figure read from its own page is verified against that page.
+                    figure_url = (item.get("source") or {}).get("url") or url
+                    pages.setdefault(figure_url, set()).add(item["text"])
         for key in ("food_per_person_day", "local_transport_per_person_day"):
             entry = record.get(key) or {}
             url = (entry.get("source") or {}).get("url")
-            if url:
-                pages.setdefault(url, set()).update(
-                    item.get("text", "") for item in entry.get("published", []) if item.get("text")
-                )
+            for item in entry.get("published", []):
+                if not item.get("text"):
+                    continue
+                figure_url = (item.get("source") or {}).get("url") or url
+                if figure_url:
+                    pages.setdefault(figure_url, set()).add(item["text"])
     if HOURS.exists():
         for entry in json.loads(HOURS.read_text()).get("hours", {}).values():
             url = (entry.get("source") or {}).get("url")

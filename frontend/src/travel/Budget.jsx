@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {CatalogRateLimit,accountMe,askTrip,estimateCountry,featuredDestinations,planBudget,planDestinations,saveTrip,searchCities} from './client';
+import {CatalogRateLimit,accountMe,askTrip,estimateCountry,featuredDestinations,planBudget,planDestinations,saveTrip,recheckSource,searchCities} from './client';
 import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
@@ -109,7 +109,10 @@ function CostLines({plan}) {
             <p className="cost-range">{span(line.amount_low_paise,line.amount_high_paise)}</p>
             {line.published?.length>0&&<p className="cost-published">Published {line.published.map(item=>item.text).join(' + ')}</p>}
             <p className="cost-source"><a href={line.source.url} target="_blank" rel="noreferrer">{line.source.publisher}</a> <span className="src-date">read {line.source.retrieved_at}</span></p>
-            {line.verification && !['unchanged','not_checked'].includes(line.verification.status) && <p className="verify-flag" data-status={line.verification.status}>{line.verification.label}{line.verification.changed_figures?.length ? `: ${line.verification.changed_figures.join(', ')}` : ''}</p>}
+            {line.verification && !['unchanged','not_checked'].includes(line.verification.status) && <>
+              <p className="verify-flag" data-status={line.verification.status}>{line.verification.label}{line.verification.changed_figures?.length ? `: ${line.verification.changed_figures.join(', ')}` : ''}</p>
+              <Recheck url={line.source.url}/>
+            </>}
           </div>
         </li>;
       })}
@@ -722,6 +725,36 @@ function ItineraryPanel({plan}) {
     </div>}
     <p className="cost-basis">{itinerary.cost_note}</p>
   </section>;
+}
+
+/** Re-read a cited page: shows what it says now beside the record, and changes nothing. */
+function Recheck({url}) {
+  const [state,setState]=useState({status:'idle'});
+  async function run() {
+    setState({status:'loading'});
+    try { setState({status:'done',data:await recheckSource(url)}); }
+    catch (error) { setState({status:'error',message:error.message}); }
+  }
+  return <div className="recheck">
+    <button className="button subtle" type="button" onClick={run} disabled={state.status==='loading'}>
+      {state.status==='loading'?'Reading the page…':'Re-read this page'}
+    </button>
+    {state.status==='error'&&<p className="field-error" role="alert">{state.message}</p>}
+    {state.status==='done'&&<div className="recheck-result" role="status">
+      {state.data.status!=='ok'
+        ? <p>{state.data.reason || 'The page could not be read.'}</p>
+        : <>
+          <p className="cost-basis">Read now. Nothing here changes the record.</p>
+          <ul>{state.data.figures.map(figure=><li key={`${figure.label}-${figure.text}`}>
+            <strong>{figure.text}</strong>{' '}
+            {figure.present
+              ? 'is still on the page'
+              : <>is no longer on the page{ figure.nearby_numbers.length ? <>; numbers near “{figure.label}” now: {figure.nearby_numbers.join(', ')}</> : null}</>}
+          </li>)}</ul>
+          <p className="cost-basis">{state.data.note}</p>
+        </>}
+    </div>}
+  </div>;
 }
 
 /** The printable plan. Text only: a printed page carries the numbers and their sources, not photographs. */

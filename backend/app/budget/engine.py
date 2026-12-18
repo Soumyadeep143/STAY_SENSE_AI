@@ -195,6 +195,38 @@ def food_evidence(published_count: int) -> str:
             "read it as a starting point rather than a city's range.")
 
 
+RANK = {"changed": 3, "withdrawn": 2, "unreadable": 2, "not_checked": 1, "unchanged": 0}
+
+
+def _line_verification(line: dict[str, Any]) -> dict[str, Any]:
+    """Worst status among the figures this line actually cites, and only those figures."""
+    figures = line.get("published") or []
+    own = {item.get("text") for item in figures if item.get("text")}
+    line_url = (line.get("source") or {}).get("url")
+    statuses: list[str] = []
+    changed: list[str] = []
+    for text in own:
+        pages = {line_url}
+        for item in figures:
+            if item.get("text") == text and (item.get("source") or {}).get("url"):
+                pages.add(item["source"]["url"])
+        for url in pages:
+            check = verification_provider.for_url(url)
+            statuses.append(check["status"])
+            if check["status"] == "changed" and text in check.get("changed_figures", []):
+                changed.append(text)
+    status = max(statuses, key=lambda value: RANK.get(value, 0)) if statuses else "not_checked"
+    if status == "changed" and not changed:
+        status = "unchanged"
+    base = verification_provider.for_url(line_url)
+    return {
+        "status": status,
+        "checked_at": base.get("checked_at"),
+        "label": verification_provider.LABELS.get(status, status),
+        "changed_figures": changed,
+    }
+
+
 def _sentence_join(*parts: str) -> str:
     out = ""
     for part in parts:
@@ -308,7 +340,9 @@ def trip_lines(
     # Licensed photographs only. A stay card shows the area, never a property;
     # a food card carries no photograph at all and says why.
     for line in lines:
-        line["verification"] = verification_provider.for_url((line.get("source") or {}).get("url"))
+        # A line's status comes from its own figures: a page can change for another record's
+        # figure without touching this one, and that must not flag this line.
+        line["verification"] = _line_verification(line)
         if line["category"] == "accommodation":
             line["image"] = imagery_provider.stay_category_image(destination.id)
             line["area_image"] = imagery_provider.area_image(destination.id)
