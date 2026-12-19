@@ -2048,7 +2048,7 @@
     },
     "kochi": {
       "name": "Kochi",
-      "region": "",
+      "region": "Kerala",
       "country": "India",
       "transport": [
         {
@@ -2230,7 +2230,7 @@
     },
     "kolkata": {
       "name": "Kolkata",
-      "region": "",
+      "region": "West Bengal",
       "country": "India",
       "transport": [
         {
@@ -2507,7 +2507,7 @@
     },
     "pune": {
       "name": "Pune",
-      "region": "",
+      "region": "Maharashtra",
       "country": "India",
       "transport": [
         {
@@ -2698,7 +2698,7 @@
     },
     "ahmedabad": {
       "name": "Ahmedabad",
-      "region": "",
+      "region": "Gujarat",
       "country": "India",
       "transport": [
         {
