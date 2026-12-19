@@ -57,33 +57,33 @@
     "country": "India",
     "transport": [
       {
-        "id": "collected-train-22305",
+        "id": "collected-train-12864",
         "mode": "train",
-        "label": "Train 22305, Bengaluru to Kolkata",
+        "label": "Train 12864, Bengaluru to Kolkata",
         "per_person_one_way": {
-          "low": 45500,
-          "high": 91500
+          "low": 82800,
+          "high": 210000
         },
-        "duration_hours": 39,
+        "duration_hours": 34,
         "legs": [
-          "Bengaluru to Kolkata by train 22305, about 39 hours"
+          "Bengaluru to Kolkata by train 12864, about 34 hours"
         ],
-        "distance_km": 2310,
-        "basis": "Published fare table for train 22305 over 2310 km: sleeper Rs 455 and 3AC Rs 915 per adult, one way. Read from the train's own fare page.",
+        "distance_km": 1945,
+        "basis": "Published fare table for train 12864 over 1945 km: sleeper Rs 828 and 3AC Rs 2100 per adult, one way. Read from the train's own fare page.",
         "status": "third_party_listed",
         "source": {
           "publisher": "erail.in, IRCTC fare table",
-          "url": "https://erail.in/train-fare/22305?from=SBC&to=HWH",
+          "url": "https://erail.in/train-fare/12864?from=SBC&to=HWH",
           "retrieved_at": "2026-12-19"
         },
         "published": [
           {
             "label": "Sleeper (SL), per adult, one way",
-            "text": "Rs 455"
+            "text": "Rs 828"
           },
           {
             "label": "3AC (3A), per adult, one way",
-            "text": "Rs 915"
+            "text": "Rs 2100"
           }
         ],
         "other_trains_read": [
@@ -94,10 +94,10 @@
             "three_a": 2365
           },
           {
-            "train": "12864",
-            "url": "https://erail.in/train-fare/12864?from=SBC&to=HWH",
-            "sl": 828,
-            "three_a": 2100
+            "train": "22305",
+            "url": "https://erail.in/train-fare/22305?from=SBC&to=HWH",
+            "sl": 915,
+            "three_a": 2295
           },
           {
             "train": "12246",

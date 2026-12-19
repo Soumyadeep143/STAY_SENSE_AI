@@ -57,33 +57,33 @@
     "country": "India",
     "transport": [
       {
-        "id": "collected-train-16587",
+        "id": "collected-train-16210",
         "mode": "train",
-        "label": "Train 16587, Bengaluru to Ahmedabad",
+        "label": "Train 16210, Bengaluru to Ahmedabad",
         "per_person_one_way": {
-          "low": 73500,
-          "high": 155000
+          "low": 71600,
+          "high": 184500
         },
-        "duration_hours": 32,
+        "duration_hours": 30,
         "legs": [
-          "Bengaluru to Ahmedabad by train 16587, about 32 hours"
+          "Bengaluru to Ahmedabad by train 16210, about 30 hours"
         ],
-        "distance_km": 1719,
-        "basis": "Published fare table for train 16587 over 1719 km: sleeper Rs 735 and 3AC Rs 1550 per adult, one way. Read from the train's own fare page.",
+        "distance_km": 1661,
+        "basis": "Published fare table for train 16210 over 1661 km: sleeper Rs 716 and 3AC Rs 1845 per adult, one way. Read from the train's own fare page.",
         "status": "third_party_listed",
         "source": {
           "publisher": "erail.in, IRCTC fare table",
-          "url": "https://erail.in/train-fare/16587?from=SBC&to=ADI",
+          "url": "https://erail.in/train-fare/16210?from=SBC&to=ADI",
           "retrieved_at": "2026-12-19"
         },
         "published": [
           {
             "label": "Sleeper (SL), per adult, one way",
-            "text": "Rs 735"
+            "text": "Rs 716"
           },
           {
             "label": "3AC (3A), per adult, one way",
-            "text": "Rs 1550"
+            "text": "Rs 1845"
           }
         ],
         "other_trains_read": [
@@ -92,6 +92,12 @@
             "url": "https://erail.in/train-fare/20686?from=SBC&to=ADI",
             "sl": 746,
             "three_a": 1895
+          },
+          {
+            "train": "16587",
+            "url": "https://erail.in/train-fare/16587?from=SBC&to=ADI",
+            "sl": 735,
+            "three_a": 1885
           },
           {
             "train": "22690",
@@ -108,20 +114,14 @@
           {
             "train": "19567",
             "url": "https://erail.in/train-fare/19567?from=SBC&to=ADI",
-            "sl": 2100,
-            "three_a": 870
+            "sl": 870,
+            "three_a": 2205
           },
           {
             "train": "20694",
             "url": "https://erail.in/train-fare/20694?from=SBC&to=ADI",
             "sl": 750,
             "three_a": 1895
-          },
-          {
-            "train": "16210",
-            "url": "https://erail.in/train-fare/16210?from=SBC&to=ADI",
-            "sl": 1520,
-            "three_a": 1845
           }
         ]
       }

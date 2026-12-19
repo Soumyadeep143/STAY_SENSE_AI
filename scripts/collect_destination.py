@@ -112,13 +112,17 @@ def train_fare(train: str, from_code: str, to_code: str, expect_km: int | None =
     table = html.find("Individual passenger fare")
     if table < 0:
         return None, f"train {train}'s page carries no fare table"
-    row = re.search(r"<td>\s*Adult\s*</td>(.*?)</tr>", html[table:], re.S)
+    table_html = html[table:]
+    header = re.search(r"<tr>(.*?)</tr>", table_html, re.S)
+    names = re.findall(r"<th>\s*([0-9A-Z]{2})\s*</th>", header.group(1)) if header else []
+    row = re.search(r"<td>\s*Adult\s*</td>(.*?)</tr>", table_html, re.S)
     if not row:
         return None, f"train {train}'s fare table has no adult row"
     cells = re.findall(r"<td>\s*(?:<b>)?\s*([0-9,]+|-)\s*(?:</b>)?\s*</td>", row.group(1))
-    if len(cells) < 4:
-        return None, f"train {train}'s adult row is incomplete"
-    classes = dict(zip(("1A", "2A", "3A", "SL", "GN"), cells))
+    if not names or len(cells) != len(names):
+        return None, f"train {train}'s fare table headers and adult row do not line up"
+    # Columns are whatever the page's own header says: a train without 1A does not shift the rest.
+    classes = dict(zip(names, cells))
     if classes.get("SL") in (None, "-") or classes.get("3A") in (None, "-"):
         return None, f"train {train} publishes no sleeper and 3AC fare for this segment"
     km = re.search(r"([0-9,]+)\s*km", html)

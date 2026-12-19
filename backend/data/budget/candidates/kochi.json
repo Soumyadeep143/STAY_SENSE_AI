@@ -61,14 +61,14 @@
         "label": "Train 16315, Bengaluru to Kochi",
         "per_person_one_way": {
           "low": 38000,
-          "high": 81000
+          "high": 100000
         },
         "duration_hours": 12,
         "legs": [
           "Bengaluru to Kochi by train 16315, about 12 hours"
         ],
         "distance_km": 637,
-        "basis": "Published fare table for train 16315 over 637 km: sleeper Rs 380 and 3AC Rs 810 per adult, one way. Read from the train's own fare page.",
+        "basis": "Published fare table for train 16315 over 637 km: sleeper Rs 380 and 3AC Rs 1000 per adult, one way. Read from the train's own fare page.",
         "status": "third_party_listed",
         "source": {
           "publisher": "erail.in, IRCTC fare table",
@@ -82,7 +82,7 @@
           },
           {
             "label": "3AC (3A), per adult, one way",
-            "text": "Rs 810"
+            "text": "Rs 1000"
           }
         ],
         "other_trains_read": []

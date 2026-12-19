@@ -71,6 +71,15 @@
       "old": "Rs 170 / Rs 495 (New Delhi to Haridwar)",
       "new": "not published",
       "note": "figures are not on the cited page and no per-train page carries the segment"
+    },
+    {
+      "at": "2026-12-19",
+      "destination": "munnar",
+      "category": "transport",
+      "page": "https://erail.in/train-fare/16315?from=SBC&to=ERS",
+      "old": "Rs 810",
+      "new": "Rs 1,000",
+      "note": "the page has no 1A column; the earlier read shifted every class by one. 3AC is Rs 1,000"
     }
   ]
 }

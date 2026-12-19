@@ -1828,14 +1828,14 @@
           "label": "Train to Ernakulam, then the KSRTC bus to Munnar",
           "per_person_one_way": {
             "low": 38000,
-            "high": 81000
+            "high": 100000
           },
           "duration_hours": 18,
           "legs": [
             "Bengaluru to Ernakulam Jn by train, about 9 to 11 hours",
             "Ernakulam KSRTC bus stand to Munnar, about 130 km by road, 4 to 5 hours"
           ],
-          "basis": "Bengaluru to Ernakulam Jn on train 16315's own fare page: sleeper Rs 380, 3AC Rs 810, 637 km. The Ernakulam to Munnar bus leg has no readable published fare, so it is not priced and the figure covers the train only. Return for 2 travellers: per-person one-way fare x 2 journeys.",
+          "basis": "Bengaluru to Ernakulam Jn on train 16315's own fare page: sleeper Rs 380, 3AC Rs 1,000, 637 km. The Ernakulam to Munnar bus leg has no readable published fare, so it is not priced and the figure covers the train only. Return for 2 travellers: per-person one-way fare x 2 journeys.",
           "status": "third_party_listed",
           "source": {
             "publisher": "erail.in, IRCTC fare table",
@@ -1856,13 +1856,13 @@
             },
             {
               "label": "3AC, Bengaluru to Ernakulam Jn",
-              "text": "Rs 810",
-              "accepted_from": "Rs 895",
-              "accepted_at": "2026-12-18",
+              "text": "Rs 1,000",
+              "accepted_from": "Rs 810",
+              "accepted_at": "2026-12-19",
               "source": {
                 "publisher": "erail.in, IRCTC fare table",
                 "url": "https://erail.in/train-fare/16315?from=SBC&to=ERS",
-                "retrieved_at": "2026-12-18"
+                "retrieved_at": "2026-12-19"
               }
             }
           ],

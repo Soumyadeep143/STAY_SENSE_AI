@@ -210,3 +210,15 @@ def test_the_rishikesh_fare_is_refused_because_11449_quotes_its_whole_route():
         pytest.skip(f"erail unreachable: {error}")
     assert line is None
     assert "11449" in why and "whole route" in why
+
+
+def test_a_city_whose_station_has_another_name_is_still_matched(monkeypatch):
+    import collect_batch as batch
+    monkeypatch.setattr(batch, "station_name", lambda code: {"ERS": "Ernakulam Jn Station Live Status of trains",
+                                                             "HWH": "Howrah Jn Station Live Status of trains",
+                                                             "MAQ": "Mangalore Central Station Live Status of trains"}[code])
+    assert batch.station_matches("Kochi", "ERS")[0] is True
+    assert batch.station_matches("Kolkata", "HWH")[0] is True
+    assert batch.station_matches("Mangalore", "MAQ")[0] is True
+    # A wrong code is still refused: the alias list widens the name, not the match.
+    assert batch.station_matches("Kochi", "HWH")[0] is False
