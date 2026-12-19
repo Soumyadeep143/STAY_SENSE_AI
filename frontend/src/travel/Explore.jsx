@@ -26,7 +26,8 @@ export default function Explore({onSearch,onHistory}) {
       planDestinations(controller.signal).catch(()=>[]),
       partialDestinations(controller.signal).catch(()=>[]),
     ]).then(([destinations,parts])=>{
-      const priced=(destinations||[])
+      const list=Array.isArray(destinations)?destinations:(destinations?.destinations||[]);
+      const priced=list
         .filter(row=>row.starting_price?.priced)
         .map(row=>({...row,floor:row.starting_price.floor_paise}))
         .sort((a,b)=>a.floor-b.floor);
