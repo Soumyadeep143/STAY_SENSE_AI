@@ -4,6 +4,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import collect_destination as collector
@@ -56,7 +58,8 @@ def test_transport_takes_the_cheapest_documented_sleeper_and_keeps_the_3ac_as_th
         "22222": {"train": "22222", "url": "https://erail.in/train-fare/22222?from=SBC&to=MAQ", "km": 503,
                   "time": "12:05", "sl": 275, "three_a": 725, "classes": {}},
     }
-    monkeypatch.setattr(collector, "train_fare", lambda train, a, b: (fares[train], ""))
+    monkeypatch.setattr(collector, "pair_km", lambda a, b: {"11111": 424, "22222": 503})
+    monkeypatch.setattr(collector, "train_fare", lambda train, a, b, expect_km=None: (fares[train], ""))
     line, why = collector.transport_line(["11111", "22222"], "MAQ", "SBC", "bengaluru", "Mangalore")
     assert line["id"] == "collected-train-22222"
     assert line["per_person_one_way"] == {"low": 27500, "high": 72500}
@@ -69,7 +72,8 @@ def test_transport_takes_the_cheapest_documented_sleeper_and_keeps_the_3ac_as_th
 
 
 def test_a_fare_page_without_a_sleeper_fare_is_refused(monkeypatch):
-    monkeypatch.setattr(collector, "train_fare", lambda train, a, b: (None, "publishes no sleeper and 3AC fare"))
+    monkeypatch.setattr(collector, "pair_km", lambda a, b: {"16511": 424})
+    monkeypatch.setattr(collector, "train_fare", lambda train, a, b, expect_km=None: (None, "publishes no sleeper and 3AC fare"))
     line, why = collector.transport_line(["16511"], "MAQ", "SBC", "bengaluru", "Mangalore")
     assert line is None and "no sleeper and 3AC fare" in why
 
@@ -179,3 +183,30 @@ def test_the_count_sentence_warns_when_the_band_rests_on_one_or_two():
     assert "fewer than three" in collector.evidence_sentence(2)
     assert "one listing rather than" in collector.evidence_sentence(1)
     assert "fewer than three" not in collector.evidence_sentence(4)
+
+
+def test_the_distance_gate_refuses_a_page_quoting_the_whole_route():
+    ok, why = collector.distance_gate(670, 250)
+    assert ok is False
+    assert "2.7x" in why and "whole route" in why
+
+
+def test_the_distance_gate_accepts_a_page_close_to_the_leg():
+    ok, _ = collector.distance_gate(448, 448)
+    assert ok is True
+    ok, _ = collector.distance_gate(637, 613)  # a little longer than the median, still the segment
+    assert ok is True
+
+
+def test_the_distance_gate_refuses_when_there_is_no_documented_distance():
+    ok, why = collector.distance_gate(400, None)
+    assert ok is False and "cannot be tied to the segment" in why
+
+
+def test_the_rishikesh_fare_is_refused_because_11449_quotes_its_whole_route():
+    try:
+        line, why = collector.transport_line(["11449"], "HW", "NDLS", "delhi", "Rishikesh")
+    except Exception as error:  # network unavailable: the gate itself is covered above
+        pytest.skip(f"erail unreachable: {error}")
+    assert line is None
+    assert "11449" in why and "whole route" in why

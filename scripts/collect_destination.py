@@ -67,7 +67,42 @@ def pair_trains(from_code: str, to_code: str) -> tuple[list[dict], str]:
     return trains, url
 
 
-def train_fare(train: str, from_code: str, to_code: str) -> tuple[dict | None, str]:
+DISTANCE_GATE = 1.35  # a fare page may report up to 35% more distance than the leg and still be the segment
+
+
+def pair_km(from_code: str, to_code: str) -> dict[str, int]:
+    """The distance each train on a pair is documented as running between those two stations."""
+    try:
+        html = http(f"{ERAIL}/trains-between-stations/{from_code}/{to_code}")
+    except Exception:
+        return {}
+    found: dict[str, int] = {}
+    for chunk in re.split(r"(?=data-train=)", html):
+        train = re.search(r"data-train='([0-9]{4,5})_", chunk)
+        km = re.search(r"([0-9]{2,4})\s*km", chunk)
+        if train and km:
+            found.setdefault(train.group(1), int(km.group(1)))
+    return found
+
+
+def distance_gate(page_km: int | None, leg_km: int | None) -> tuple[bool, str]:
+    """A fare page that reports far more distance than the leg is quoting the whole route.
+
+    The gate is hard: a fare that fails it is refused, because a warning nobody reads is the
+    same failure as no check once the collector runs unattended.
+    """
+    if page_km is None or leg_km is None:
+        return False, "no documented distance for this leg, so the fare cannot be tied to the segment"
+    ratio = page_km / leg_km if leg_km else 0
+    if ratio > DISTANCE_GATE:
+        return False, (
+            f"the page reports {page_km} km for this train but the leg is {leg_km} km ({ratio:.1f}x), "
+            "so it is quoting the train's whole route rather than this segment"
+        )
+    return True, ""
+
+
+def train_fare(train: str, from_code: str, to_code: str, expect_km: int | None = None) -> tuple[dict | None, str]:
     """The published fare table for one train over one segment, read from its own page."""
     url = f"{ERAIL}/train-fare/{train}?from={from_code}&to={to_code}"
     try:
@@ -88,10 +123,15 @@ def train_fare(train: str, from_code: str, to_code: str) -> tuple[dict | None, s
         return None, f"train {train} publishes no sleeper and 3AC fare for this segment"
     km = re.search(r"([0-9,]+)\s*km", html)
     hours = re.search(r"([0-9]{1,2}:[0-9]{2})\s*hr", html)
+    page_km = int(km.group(1).replace(",", "")) if km else None
+    if expect_km is not None:
+        ok, why = distance_gate(page_km, expect_km)
+        if not ok:
+            return None, f"train {train}: {why}"
     return {
         "train": train,
         "url": url,
-        "km": int(km.group(1).replace(",", "")) if km else None,
+        "km": page_km,
         "time": hours.group(1) if hours else None,
         "sl": rupees(classes["SL"]),
         "three_a": rupees(classes["3A"]),
@@ -184,8 +224,15 @@ def transport_line(trains: list[str], station: str, origin_code: str, origin: st
         )
     fares = []
     reasons = []
+    # The leg's documented distance is what the pair's own page says, taken as the median of the
+    # trains it lists, so a fare page can be checked against the segment rather than trusted.
+    documented = pair_km(origin_code, station)
+    leg_km = int(statistics.median(documented.values())) if documented else None
+    if leg_km is None:
+        return None, f"no documented distance for this leg ({origin_code} to {station}), so no fare can be tied to it"
     for train in trains:
-        fare, why = train_fare(train.strip(), origin_code, station)
+        number = train.strip()
+        fare, why = train_fare(number, origin_code, station, expect_km=leg_km)
         if fare:
             fares.append(fare)
         else:
