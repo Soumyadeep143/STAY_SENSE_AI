@@ -71,7 +71,7 @@ export default function Explore({onSearch,onHistory}) {
       {board.status==='error'&&<p className="ask-error" role="alert">The catalogue did not answer. The search below still works.</p>}
       {board.status==='done'&&<>
         <p className="board-summary">{inside.length
-          ? `${inside.length} ${inside.length===1?'city prices':'cities price'} the whole trip inside ${rupees(amount*100)}. ${outside.length?`${outside.length} more are priced but start above it.`:''}`
+          ? `${inside.length} ${inside.length===1?'city prices':'cities price'} the whole trip inside ${rupees(amount*100)}.${outside.length?` ${outside.length===1?'One more is priced but starts':`${outside.length} more are priced but start`} above it.`:''}`
           : `No city prices a whole trip inside ${rupees(amount*100)}. The partly read cities below are the nearest to complete.`}</p>
         <h2 className="board-group">Priced end to end</h2>
         <ul className="city-results board-rows">

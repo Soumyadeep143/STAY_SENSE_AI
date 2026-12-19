@@ -49,7 +49,7 @@
       "sightseeing"
     ]
   },
-  "status": "candidate",
+  "status": "published",
   "missing": [],
   "record": {
     "name": "Kolkata",
@@ -122,7 +122,7 @@
           "low": 190000,
           "high": 358000
         },
-        "basis": "The cheapest published room price on the page is \u20b91,900-\u20b92,800 at FabHotel Shivangan; the band runs from that listing to the median of the 4 priced listings.",
+        "basis": "The cheapest published room price on the page is ₹1,900-₹2,800 at FabHotel Shivangan; the band runs from that listing to the median of the 4 priced listings.",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -132,7 +132,7 @@
         "published": [
           {
             "label": "FabHotel Shivangan",
-            "text": "\u20b91,900-2,800"
+            "text": "₹1,900-2,800"
           }
         ]
       }
@@ -153,7 +153,7 @@
           "retrieved_at": "2026-12-19"
         }
       ],
-      "basis": "Two budget meals a day from the 10 separately published per-meal prices: the cheapest is \u20b979 at Just, the median \u20b9300. This band rests on 10 separately published prices. Room rates and group platters are not counted.",
+      "basis": "Two budget meals a day from the 10 separately published per-meal prices: the cheapest is ₹79 at Just, the median ₹300. This band rests on 10 separately published prices. Room rates and group platters are not counted.",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -163,14 +163,14 @@
       "published": [
         {
           "label": "Just",
-          "text": "Just \u20b979"
+          "text": "Just ₹79"
         }
       ]
     },
     "local_transport_per_person_day": {
       "low": 1000,
       "high": 2000,
-      "basis": "Two local trips a day at the fare the page publishes: In most car parks, day parking costs \u20b910 per hour and night parking costs \u20b930 per hour.",
+      "basis": "Two local trips a day at the fare the page publishes: In most car parks, day parking costs ₹10 per hour and night parking costs ₹30 per hour.",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -180,7 +180,7 @@
       "published": [
         {
           "label": "Local fare, as published",
-          "text": "In most car parks, day parking costs \u20b910 per hour and night parking costs \u20b930 per hour."
+          "text": "In most car parks, day parking costs ₹10 per hour and night parking costs ₹30 per hour."
         }
       ]
     },
@@ -192,7 +192,7 @@
           "low": 20000,
           "high": 20000
         },
-        "basis": "Solar Dome entry as the page publishes it: \u20b9200 for adults, \u20b9100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg",
+        "basis": "Solar Dome entry as the page publishes it: ₹200 for adults, ₹100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -202,7 +202,7 @@
         "published": [
           {
             "label": "Solar Dome",
-            "text": "\u20b9200 for adults, \u20b9100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg"
+            "text": "₹200 for adults, ₹100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg"
           }
         ]
       },
@@ -213,7 +213,7 @@
           "low": 10000,
           "high": 10000
         },
-        "basis": "Museum of Astronomy and Space Science entry as the page publishes it: \u20b9100",
+        "basis": "Museum of Astronomy and Space Science entry as the page publishes it: ₹100",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -223,10 +223,10 @@
         "published": [
           {
             "label": "Museum of Astronomy and Space Science",
-            "text": "\u20b9100"
+            "text": "₹100"
           }
         ],
-        "hours_listed": "9AM\u20136PM (closed Wed)"
+        "hours_listed": "9AM–6PM (closed Wed)"
       },
       {
         "id": "natya-shodh-sansthan-archives-theatre-mu",
@@ -235,7 +235,7 @@
           "low": 2000,
           "high": 2000
         },
-        "basis": "Natya Shodh Sansthan Archives & Theatre Museum entry as the page publishes it: \u20b920, on spot or through Integrated Tourist Pass of WB Tourism",
+        "basis": "Natya Shodh Sansthan Archives & Theatre Museum entry as the page publishes it: ₹20, on spot or through Integrated Tourist Pass of WB Tourism",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -245,10 +245,10 @@
         "published": [
           {
             "label": "Natya Shodh Sansthan Archives & Theatre Museum",
-            "text": "\u20b920, on spot or through Integrated Tourist Pass of WB Tourism"
+            "text": "₹20, on spot or through Integrated Tourist Pass of WB Tourism"
           }
         ],
-        "hours_listed": "11AM\u20135PM (closed Sun)"
+        "hours_listed": "11AM–5PM (closed Sun)"
       },
       {
         "id": "tribal-museum",
@@ -257,7 +257,7 @@
           "low": 1000,
           "high": 1000
         },
-        "basis": "Tribal Museum entry as the page publishes it: \u20b910",
+        "basis": "Tribal Museum entry as the page publishes it: ₹10",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -267,10 +267,10 @@
         "published": [
           {
             "label": "Tribal Museum",
-            "text": "\u20b910"
+            "text": "₹10"
           }
         ],
-        "hours_listed": "9AM\u20135:30PM"
+        "hours_listed": "9AM–5:30PM"
       },
       {
         "id": "harinalaya",
@@ -279,7 +279,7 @@
           "low": 5000,
           "high": 5000
         },
-        "basis": "Harinalaya entry as the page publishes it: \u20b950 for people above 5, both cash and UPI accepted",
+        "basis": "Harinalaya entry as the page publishes it: ₹50 for people above 5, both cash and UPI accepted",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -289,7 +289,7 @@
         "published": [
           {
             "label": "Harinalaya",
-            "text": "\u20b950 for people above 5, both cash and UPI accepted"
+            "text": "₹50 for people above 5, both cash and UPI accepted"
           }
         ],
         "hours_listed": "10AM&mdash;6PM (closed at sunsets in winter)"
@@ -301,7 +301,7 @@
           "low": 65000,
           "high": 65000
         },
-        "basis": "Snowpark Kolkata entry as the page publishes it: \u20b9650 per head, including jackets, boots and gloves. Online booking available",
+        "basis": "Snowpark Kolkata entry as the page publishes it: ₹650 per head, including jackets, boots and gloves. Online booking available",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -311,11 +311,16 @@
         "published": [
           {
             "label": "Snowpark Kolkata",
-            "text": "\u20b9650 per head, including jackets, boots and gloves. Online booking available"
+            "text": "₹650 per head, including jackets, boots and gloves. Online booking available"
           }
         ],
         "hours_listed": "11AM-8PM"
       }
     ]
+  },
+  "published_as": {
+    "record": "backend/data/budget/india-trip-costs.json",
+    "published_at": "2026-12-19",
+    "note": "Published after the imagery run; kept here so the collection audit trail stays with the city."
   }
 }

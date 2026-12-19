@@ -324,7 +324,7 @@ test('a food band says how many published prices it rests on, in the same line a
 
 test('Explore searches the whole catalogue and Recent searches reopens the planner',async({page})=>{
   await page.goto('/#explore');
-  await expect(page.getByRole('heading',{name:'Where do you want to go?'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Where can you actually go?'})).toBeVisible();
   await page.getByLabel('Search a destination').fill('Jaipur');
   const result=page.locator('.explore-results li').first();
   await expect(result).toContainText('Jaipur');
@@ -363,4 +363,22 @@ test('a city the collector only partly read says what is missing and what would 
   await expect(row).toContainText('Udupi');
   await expect(row.locator('.partial-note')).toContainText('Missing: food');
   await expect(row.locator('.partial-note')).toContainText('What would price it');
+});
+
+test('Explore ranks priced cities first and says what the partials are missing',async({page})=>{
+  await page.goto('/#explore');
+  const board=page.locator('.budget-board');
+  await expect(board).toBeVisible();
+  await expect(board.locator('.board-summary')).toContainText('whole trip inside ₹15,000');
+  const priced=board.locator('.board-rows').first().locator('li');
+  await expect(priced.first()).toContainText('inside your budget');
+  await expect(priced.first()).toContainText('from ₹');
+  const groups=board.locator('.board-group');
+  await expect(groups.first()).toContainText('Priced end to end');
+  await expect(groups.nth(1)).toContainText('Partly read');
+  const partial=board.locator('.board-rows').nth(1).locator('li').first();
+  await expect(partial).toContainText('of 5 lines priced');
+  // a smaller budget drops cities out of the priced group rather than re-ranking them into it
+  await board.getByLabel('Your budget').fill('4000');
+  await expect(board.locator('.board-summary')).toContainText('₹4,000');
 });

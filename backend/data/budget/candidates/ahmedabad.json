@@ -49,7 +49,7 @@
       "sightseeing"
     ]
   },
-  "status": "candidate",
+  "status": "published",
   "missing": [],
   "record": {
     "name": "Ahmedabad",
@@ -134,7 +134,7 @@
           "low": 320000,
           "high": 320000
         },
-        "basis": "The cheapest published room price on the page is \u20b93,200 at The Cama, A Sabarmati Riverfront Hotel; the band runs from that listing to the median of the 1 priced listings.",
+        "basis": "The cheapest published room price on the page is ₹3,200 at The Cama, A Sabarmati Riverfront Hotel; the band runs from that listing to the median of the 1 priced listings.",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -144,7 +144,7 @@
         "published": [
           {
             "label": "The Cama, A Sabarmati Riverfront Hotel",
-            "text": "From \u20b93200"
+            "text": "From ₹3200"
           }
         ]
       }
@@ -165,7 +165,7 @@
           "retrieved_at": "2026-12-19"
         }
       ],
-      "basis": "Two budget meals a day from the 7 separately published per-meal prices: the cheapest is \u20b920 at Lakhs, the median \u20b930. This band rests on 7 separately published prices. Room rates and group platters are not counted.",
+      "basis": "Two budget meals a day from the 7 separately published per-meal prices: the cheapest is ₹20 at Lakhs, the median ₹30. This band rests on 7 separately published prices. Room rates and group platters are not counted.",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -175,14 +175,14 @@
       "published": [
         {
           "label": "Lakhs",
-          "text": "Lakhs \u20b920"
+          "text": "Lakhs ₹20"
         }
       ]
     },
     "local_transport_per_person_day": {
       "low": 300,
       "high": 600,
-      "basis": "Two local trips a day at the fare the page publishes: A ''pay - per - ride'' fare will cost you a minimum fare of \u20b9 3, while the maximum fare is only '''\u20b9 25''').",
+      "basis": "Two local trips a day at the fare the page publishes: A ''pay - per - ride'' fare will cost you a minimum fare of ₹ 3, while the maximum fare is only '''₹ 25''').",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -192,7 +192,7 @@
       "published": [
         {
           "label": "Local fare, as published",
-          "text": "A ''pay - per - ride'' fare will cost you a minimum fare of \u20b9 3, while the maximum fare is only '''\u20b9 25''')."
+          "text": "A ''pay - per - ride'' fare will cost you a minimum fare of ₹ 3, while the maximum fare is only '''₹ 25''')."
         }
       ]
     },
@@ -204,7 +204,7 @@
           "low": 3000,
           "high": 3000
         },
-        "basis": "Heritage Walk entry as the page publishes it: \u20b930 for Indian. $10 for foreigners",
+        "basis": "Heritage Walk entry as the page publishes it: ₹30 for Indian. $10 for foreigners",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -214,11 +214,16 @@
         "published": [
           {
             "label": "Heritage Walk",
-            "text": "\u20b930 for Indian. $10 for foreigners"
+            "text": "₹30 for Indian. $10 for foreigners"
           }
         ],
         "hours_listed": "Starts at 8AM"
       }
     ]
+  },
+  "published_as": {
+    "record": "backend/data/budget/india-trip-costs.json",
+    "published_at": "2026-12-19",
+    "note": "Published after the imagery run; kept here so the collection audit trail stays with the city."
   }
 }

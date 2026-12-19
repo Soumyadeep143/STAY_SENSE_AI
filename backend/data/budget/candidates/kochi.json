@@ -48,7 +48,7 @@
       "sightseeing"
     ]
   },
-  "status": "candidate",
+  "status": "published",
   "missing": [],
   "record": {
     "name": "Kochi",
@@ -96,7 +96,7 @@
           "low": 30000,
           "high": 135000
         },
-        "basis": "The cheapest published room price on the page is \u20b9300-\u20b9600 at Green House Home Stay; the band runs from that listing to the median of the 15 priced listings.",
+        "basis": "The cheapest published room price on the page is ₹300-₹600 at Green House Home Stay; the band runs from that listing to the median of the 15 priced listings.",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -106,7 +106,7 @@
         "published": [
           {
             "label": "Green House Home Stay",
-            "text": "High season doubles are around \u20b91,000 non A/C or \u20b91,500 A/C, \u20b9300-600 during the low season, extra charge for A/C rooms"
+            "text": "High season doubles are around ₹1,000 non A/C or ₹1,500 A/C, ₹300-600 during the low season, extra charge for A/C rooms"
           }
         ]
       }
@@ -122,7 +122,7 @@
           "retrieved_at": "2026-12-19"
         }
       ],
-      "basis": "Two budget meals a day from the 3 separately published per-meal prices: the cheapest is \u20b940-\u20b950 at A meal as the page describes it, the median \u20b950. This band rests on 3 separately published prices. Room rates and group platters are not counted.",
+      "basis": "Two budget meals a day from the 3 separately published per-meal prices: the cheapest is ₹40-₹50 at A meal as the page describes it, the median ₹50. This band rests on 3 separately published prices. Room rates and group platters are not counted.",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -132,14 +132,14 @@
       "published": [
         {
           "label": "A meal as the page describes it",
-          "text": "Food stalls will charge you \u20b940-50 per person to cook your fish (grilled, curry, whatever) and provide you with a serve of chips and salad."
+          "text": "Food stalls will charge you ₹40-50 per person to cook your fish (grilled, curry, whatever) and provide you with a serve of chips and salad."
         }
       ]
     },
     "local_transport_per_person_day": {
       "low": 200,
       "high": 400,
-      "basis": "Two local trips a day at the fare the page publishes: Rates are \u20b910 for first 5 km, \u20b92 for every km thereafter.",
+      "basis": "Two local trips a day at the fare the page publishes: Rates are ₹10 for first 5 km, ₹2 for every km thereafter.",
       "status": "third_party_listed",
       "source": {
         "publisher": "Wikivoyage",
@@ -149,7 +149,7 @@
       "published": [
         {
           "label": "Local fare, as published",
-          "text": "Rates are \u20b910 for first 5 km, \u20b92 for every km thereafter."
+          "text": "Rates are ₹10 for first 5 km, ₹2 for every km thereafter."
         }
       ]
     },
@@ -161,7 +161,7 @@
           "low": 500,
           "high": 500
         },
-        "basis": "Dutch Palace entry as the page publishes it: \u20b95",
+        "basis": "Dutch Palace entry as the page publishes it: ₹5",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -171,7 +171,7 @@
         "published": [
           {
             "label": "Dutch Palace",
-            "text": "\u20b95"
+            "text": "₹5"
           }
         ],
         "hours_listed": "Sat-Thu 10AM-5PM"
@@ -183,7 +183,7 @@
           "low": 20000,
           "high": 20000
         },
-        "basis": "Indian Naval Maritime Museum entry as the page publishes it: \u20b9200 for foreign adults, \u20b950 for Indians",
+        "basis": "Indian Naval Maritime Museum entry as the page publishes it: ₹200 for foreign adults, ₹50 for Indians",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -193,7 +193,7 @@
         "published": [
           {
             "label": "Indian Naval Maritime Museum",
-            "text": "\u20b9200 for foreign adults, \u20b950 for Indians"
+            "text": "₹200 for foreign adults, ₹50 for Indians"
           }
         ],
         "hours_listed": "Tue-Fri 9:30AM-1:30PM, 2:30-5:30PM; Sat Sun 9:30AM-1:30PM, 2:30-8PM"
@@ -205,7 +205,7 @@
           "low": 10000,
           "high": 10000
         },
-        "basis": "Jew Street and Paradesi Synagogue entry as the page publishes it: \u20b9100",
+        "basis": "Jew Street and Paradesi Synagogue entry as the page publishes it: ₹100",
         "status": "third_party_listed",
         "source": {
           "publisher": "Wikivoyage",
@@ -215,11 +215,16 @@
         "published": [
           {
             "label": "Jew Street and Paradesi Synagogue",
-            "text": "\u20b9100"
+            "text": "₹100"
           }
         ],
         "hours_listed": "Synagogue Sun-Fri 10AM-5PM, Fri afternoon and Sat only open to Jews"
       }
     ]
+  },
+  "published_as": {
+    "record": "backend/data/budget/india-trip-costs.json",
+    "published_at": "2026-12-19",
+    "note": "Published after the imagery run; kept here so the collection audit trail stays with the city."
   }
 }
