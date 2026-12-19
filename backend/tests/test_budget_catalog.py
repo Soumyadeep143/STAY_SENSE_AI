@@ -59,7 +59,8 @@ def test_search_finds_by_city_and_by_country_biggest_first():
 def test_coverage_reports_the_numbers_the_product_promises():
     coverage = catalog.coverage()
     assert coverage['searchable_destinations'] == coverage['tier_one_cities'] + coverage['tier_two_cities'] + coverage['tier_three_cities']
-    assert coverage['tier_one_cities'] == 11
+    # Fifteen destinations carry their own dated cost record; a same-named city abroad does not.
+    assert coverage['tier_one_cities'] == 15
     assert coverage['countries_with_a_price_index'] >= 150
     assert len(coverage['non_indian_sample']) == 20
     for city in coverage['non_indian_sample']:
@@ -88,3 +89,15 @@ def test_an_indian_city_without_a_record_is_named_unpriced_rather_than_scaled_by
     assert row['evidence_label'] == 'Not priced yet'
     assert 'cannot stand in for a city inside the same country' in row['evidence_note']
     assert 'country_price_index' not in row
+
+
+def test_a_same_named_city_abroad_never_inherits_an_indian_record():
+    """GeoNames carries a Kochi in Japan as well as the one in Kerala."""
+    rows = [city for city in catalog.search('kochi', limit=10)]
+    assert rows, 'Kochi is searchable'
+    for row in rows:
+        if row['country_code'] != 'IN':
+            assert row['evidence_tier'] != 1, row
+            assert not row.get('starting_price', {}).get('priced'), row
+    indian = [row for row in rows if row['country_code'] == 'IN']
+    assert indian and indian[0]['evidence_tier'] == 1

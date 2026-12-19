@@ -1,19 +1,40 @@
 import {useEffect,useState} from 'react';
-import {partialDestinations, searchCities} from './client';
+import {partialDestinations,planDestinations,searchCities} from './client';
 import {Icon} from './icons';
 
 const TIER_TONE = {1:'good',2:'warn',3:'plain'};
+const GATES = 5;
+const rupees = paise => `₹${Math.round(paise/100).toLocaleString('en-IN')}`;
 
 /** Search the whole catalogue. Every row says which evidence stands behind it. */
 export default function Explore({onSearch,onHistory}) {
   const [query,setQuery]=useState('');
   const [state,setState]=useState({status:'idle',cities:[]});
   const [partials,setPartials]=useState({});
+  const [board,setBoard]=useState({status:'loading',priced:[],partials:[]});
+  const [budget,setBudget]=useState(15000);
   useEffect(()=>{
     const controller=new AbortController();
     partialDestinations(controller.signal)
       .then(rows=>setPartials(Object.fromEntries(rows.map(row=>[String(row.name).toLowerCase(),row]))))
       .catch(()=>setPartials({}));
+    return ()=>controller.abort();
+  },[]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    Promise.all([
+      planDestinations(controller.signal).catch(()=>[]),
+      partialDestinations(controller.signal).catch(()=>[]),
+    ]).then(([destinations,parts])=>{
+      const priced=(destinations||[])
+        .filter(row=>row.starting_price?.priced)
+        .map(row=>({...row,floor:row.starting_price.floor_paise}))
+        .sort((a,b)=>a.floor-b.floor);
+      const ranked=(parts||[])
+        .map(row=>({...row,passed:(row.gates_passed||[]).length}))
+        .sort((a,b)=>b.passed-a.passed||(a.missing_parts||[]).length-(b.missing_parts||[]).length||String(a.name).localeCompare(String(b.name)));
+      setBoard({status:'done',priced,partials:ranked});
+    }).catch(()=>setBoard({status:'error',priced:[],partials:[]}));
     return ()=>controller.abort();
   },[]);
   useEffect(()=>{
@@ -28,14 +49,58 @@ export default function Explore({onSearch,onHistory}) {
     },220);
     return ()=>{clearTimeout(timer);controller.abort();};
   },[query]);
+  const amount=Number(budget)||0;
+  const inside=board.priced.filter(row=>row.floor<=amount*100);
+  const outside=board.priced.filter(row=>row.floor>amount*100);
   return <section className="workspace layout" aria-labelledby="explore-heading">
     <header className="workspace-top">
       <p className="eyebrow"><i/> EXPLORE THE CATALOGUE</p>
-      <h1 id="explore-heading" tabIndex={-1}>Where do you want to go?</h1>
-      <p>Search every place the dataset holds. Each result says what the evidence behind it is: a city record prices a whole trip, a country estimate is labelled as an estimate, and where neither exists the row says a provider is needed.</p>
+      <h1 id="explore-heading" tabIndex={-1}>Where can you actually go?</h1>
+      <p>Every place the dataset holds, ranked by what it can price for your money. A city in the first group prices the whole trip end to end. A city below it is partly read: it says how much of the trip has a dated source, and it is not priced as a destination until the rest is read.</p>
     </header>
+    <div className="budget-board">
+      <div className="board-head">
+        <label htmlFor="board-budget">Your budget</label>
+        <span className="board-amount">₹</span>
+        <input id="board-budget" type="number" min="1000" step="500" inputMode="numeric" value={budget}
+          onChange={event=>setBudget(event.target.value)}/>
+        <span className="board-for">for 2 travellers over 3 days</span>
+      </div>
+      {board.status==='loading'&&<p className="catalog-pending" role="status">Reading what the catalogue can price…</p>}
+      {board.status==='error'&&<p className="ask-error" role="alert">The catalogue did not answer. The search below still works.</p>}
+      {board.status==='done'&&<>
+        <p className="board-summary">{inside.length
+          ? `${inside.length} ${inside.length===1?'city prices':'cities price'} the whole trip inside ${rupees(amount*100)}. ${outside.length?`${outside.length} more are priced but start above it.`:''}`
+          : `No city prices a whole trip inside ${rupees(amount*100)}. The partly read cities below are the nearest to complete.`}</p>
+        <h2 className="board-group">Priced end to end</h2>
+        <ul className="city-results board-rows">
+          {[...inside,...outside].map(row=><li key={row.id}>
+            <button type="button" onClick={()=>onSearch({name:row.name,country:row.country})}>
+              <span className="city-name">{row.name}</span>
+              <span className="city-country">{row.region||row.country}</span>
+              <span className="chip" data-tone={row.floor<=amount*100?'good':'plain'}>{row.floor<=amount*100?'inside your budget':`${rupees(row.floor-amount*100)} over`}</span>
+              <span className="city-price">from {rupees(row.floor)}</span>
+              <Icon name="arrow" size={18}/>
+            </button>
+            {row.missing_data?.length>0&&<p className="partial-note">Priced with a gap: {row.missing_data.join(', ').replaceAll('_',' ')} is unpriced, and the total says so.</p>}
+          </li>)}
+        </ul>
+        <h2 className="board-group">Partly read, not priced as a destination</h2>
+        <ul className="city-results board-rows">
+          {board.partials.map(row=><li key={row.id}>
+            <div className="board-row">
+              <span className="city-name">{row.name}</span>
+              <span className="chip" data-tone={row.passed>=4?'warn':'plain'}>{row.passed} of {GATES} lines priced</span>
+              <span className="city-price">{row.missing_parts?.length?`missing ${row.missing_parts.map(part=>String(part).replaceAll('_',' ')).join(', ')}`:'awaiting publication'}</span>
+            </div>
+            {row.missing_parts?.[0]&&row.next_steps?.[row.missing_parts[0]]&&<p className="partial-note">{row.next_steps[row.missing_parts[0]]}</p>}
+          </li>)}
+          {board.partials.length===0&&<li className="city-empty">Every city the collector has read is now priced end to end.</li>}
+        </ul>
+      </>}
+    </div>
     <label className="visually-hidden" htmlFor="explore-query">Search a destination</label>
-    <input id="explore-query" type="search" value={query} placeholder="Search a city or a country" autoComplete="off"
+    <input id="explore-query" type="search" value={query} placeholder="Search any city or country in the catalogue" autoComplete="off"
       onChange={event=>setQuery(event.target.value)}/>
     {state.status==='loading'&&<p className="catalog-pending" role="status">Searching the catalogue…</p>}
     {state.status==='error'&&<p className="ask-error" role="alert">{state.message}</p>}

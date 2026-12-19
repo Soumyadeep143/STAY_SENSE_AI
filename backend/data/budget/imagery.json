@@ -1,968 +1,1236 @@
 {
- "version": 1,
- "retrieved_at": "2026-12-15",
- "licence_policy": "Only CC BY, CC BY-SA, CC0 or public-domain files on Wikimedia Commons. Every entry carries its author, licence name, licence URL and the Commons file page. Photographs are resized and centre-cropped; nothing is retouched.",
- "images": {
-  "manali-hero": {
-   "file": "manali-hero",
-   "kind": "hero",
-   "subject": "Manali, Himachal Pradesh",
-   "caption": "Snow peaks above the deodar forest at Manali",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Ganesh Mohan T",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Manali_8.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "version": 1,
+  "retrieved_at": "2026-12-15",
+  "licence_policy": "Only CC BY, CC BY-SA, CC0 or public-domain files on Wikimedia Commons. Every entry carries its author, licence name, licence URL and the Commons file page. Photographs are resized and centre-cropped; nothing is retouched.",
+  "images": {
+    "manali-hero": {
+      "file": "manali-hero",
+      "kind": "hero",
+      "subject": "Manali, Himachal Pradesh",
+      "caption": "Snow peaks above the deodar forest at Manali",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Ganesh Mohan T",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Manali_8.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "manali-hadimba": {
+      "file": "manali-hadimba",
+      "kind": "card",
+      "subject": "Hadimba Devi Temple, Manali",
+      "caption": "The cedar-wood Hadimba Devi temple",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Itsarti",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hadimba_Devi_Temple_Manali.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "manali-rohtang": {
+      "file": "manali-rohtang",
+      "kind": "card",
+      "subject": "Rohtang Pass road",
+      "caption": "A rainbow over the Rohtang pass road",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Yann Forget",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Rainbow_from_Rohtang_pass_road,_1.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "mysuru-palace": {
+      "file": "mysuru-palace",
+      "kind": "hero",
+      "subject": "Mysuru Palace, Karnataka",
+      "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Rubina Vincy",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "mysuru-palace-card": {
+      "file": "mysuru-palace-card",
+      "kind": "card",
+      "subject": "Mysuru Palace, Karnataka",
+      "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Rubina Vincy",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "hampi-hero": {
+      "file": "hampi-hero",
+      "kind": "hero",
+      "subject": "Hampi, Karnataka",
+      "caption": "The prayer hall at the Vittala Temple, Hampi",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Ingo Mehling",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Prayer_Hall.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "hampi-vittala": {
+      "file": "hampi-vittala",
+      "kind": "card",
+      "subject": "Vittala Temple, Hampi",
+      "caption": "The Vittala Temple entrance gopuram",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Ingo Mehling",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Entrance_Gopuram.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "coorg-hero": {
+      "file": "coorg-hero",
+      "kind": "hero",
+      "subject": "Coorg, Karnataka",
+      "caption": "Abbey Falls near Madikeri in Coorg",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Reshmamohamed",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Abbey_falls,_coorg.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "mode-train": {
+      "file": "mode-train",
+      "kind": "card",
+      "subject": "A train on the approach to a junction",
+      "caption": "A train on the approach to a junction",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Ravi Dwivedi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Howrah_Barmer_Express_with_WAP-7_entering_Ghaziabad_Junction.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mode-bus": {
+      "file": "mode-bus",
+      "kind": "card",
+      "subject": "A state-run coach on a mountain road",
+      "caption": "A state-run coach on a mountain road",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Gannu03",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:HRTC_Bus_at_Parashar_01.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "mode-flight": {
+      "file": "mode-flight",
+      "kind": "card",
+      "subject": "A narrow-body airliner",
+      "caption": "A narrow-body airliner",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Md Shaifuzzaman",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Airbus_A320-232_VT-IEZ_IndiGo_Airlines.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-manali": {
+      "file": "dish-manali",
+      "kind": "card",
+      "subject": "Siddu, a steamed Himachali bread, served with ghee",
+      "caption": "Siddu, a steamed Himachali bread, served with ghee",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Jagriti Zinta",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Siddu_and_ghee.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-mysore": {
+      "file": "dish-mysore",
+      "kind": "card",
+      "subject": "Masala dosa with chutney on a banana leaf",
+      "caption": "Masala dosa with chutney on a banana leaf",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "ideowl",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-hampi": {
+      "file": "dish-hampi",
+      "kind": "card",
+      "subject": "Jolada rotti, a jowar flatbread from the Hampi region",
+      "caption": "Jolada rotti, a jowar flatbread from the Hampi region",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Reema Jalihal",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Jolada_rotti_making_-_Stage04.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "dish-coorg": {
+      "file": "dish-coorg",
+      "kind": "card",
+      "subject": "Pandi curry, the Kodava pork dish of Coorg",
+      "caption": "Pandi curry, the Kodava pork dish of Coorg",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Rupak76",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pandi_Curry.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "stay-budget": {
+      "file": "stay-budget",
+      "kind": "card",
+      "subject": "A simple budget room, of the kind the nightly rate pays for",
+      "caption": "A simple budget room, of the kind the nightly rate pays for",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "McKay Savage from London, UK",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:India_-_Delhi_-_001_-_my_room_in_Paharganj_(2086441460).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15"
+    },
+    "manali-area": {
+      "file": "manali-area",
+      "kind": "hero",
+      "subject": "Kullu Valley near Manali",
+      "caption": "The Kullu valley below Manali, Himachal Pradesh",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "UnpetitproleX",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "file_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
+        "source": "Wikimedia Commons, found through Openverse"
+      },
+      "licence_verified_at": "2026-12-15",
+      "landing_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
+      "found_via": "Openverse"
+    },
+    "madikeri-area": {
+      "file": "madikeri-area",
+      "kind": "hero",
+      "subject": "The view from Raja's Seat over Madikeri, Coorg",
+      "caption": "The valley below Raja's Seat, Madikeri",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "avinashbhat",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "file_page": "https://www.flickr.com/photos/68177867@N00/303181772",
+        "source": "Flickr, found through Openverse"
+      },
+      "licence_verified_at": "2026-12-15",
+      "landing_page": "https://www.flickr.com/photos/68177867@N00/303181772",
+      "found_via": "Openverse"
+    },
+    "stay-himachal": {
+      "file": "stay-himachal",
+      "kind": "card",
+      "subject": "A hillside guesthouse in Himachal Pradesh",
+      "caption": "A hillside guesthouse in Himachal Pradesh",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Writetobharatbalalido",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hail_Himalayas.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "stay-karnataka": {
+      "file": "stay-karnataka",
+      "kind": "card",
+      "subject": "A small hotel front in Karnataka",
+      "caption": "A small hotel front in Karnataka",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Deepak Patil",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Front_View_of_Hotel_Panchamukhi_(or_Kshema_Inns_)_-_panoramio.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    "city-kathmandu": {
+      "file": "city-kathmandu",
+      "kind": "card",
+      "subject": "Kathmandu, Nepal",
+      "caption": "The Swayambhunath stupa above the Kathmandu valley",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Nabin K. Sapkota",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Swayambhunath_2018.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "city-lisbon": {
+      "file": "city-lisbon",
+      "kind": "card",
+      "subject": "Lisbon, Portugal",
+      "caption": "Rooftops of Alfama towards the Tagus from the castle hill",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Scott Edmunds",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Lisbon_panorama_(21085574609).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "city-tokyo": {
+      "file": "city-tokyo",
+      "kind": "card",
+      "subject": "Tokyo, Japan",
+      "caption": "The Shinjuku skyline from the Tokyo Metropolitan Government Building",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Ajay Suresh from New York, NY, USA",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_(40791984045).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "city-bangkok": {
+      "file": "city-bangkok",
+      "kind": "card",
+      "subject": "Bangkok, Thailand",
+      "caption": "The Bangkok skyline seen from Wat Saket",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Radek Kucharski",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Bangkok_Cityscape.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "city-istanbul": {
+      "file": "city-istanbul",
+      "kind": "card",
+      "subject": "Istanbul, Turkey",
+      "caption": "The historic peninsula and the Bosphorus from above",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Hunanuk",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "city-hanoi": {
+      "file": "city-hanoi",
+      "kind": "card",
+      "subject": "Hanoi, Vietnam",
+      "caption": "The Hanoi skyline at dusk with Ba Vi mountain behind",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Quangnlnhe182394",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-15",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "jaipur-hero": {
+      "file": "jaipur-hero",
+      "kind": "hero",
+      "subject": "Jaipur, Rajasthan",
+      "caption": "The pink city seen from Hawa Mahal",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Pratihas Sharma",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:View_of_Jaipur_city_from_Hawa_Mahal.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "dish-jaipur": {
+      "file": "dish-jaipur",
+      "kind": "card",
+      "subject": "A Rajasthani thali",
+      "caption": "A Rajasthani thali, the everyday plate of the region",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Farosid",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Rajasthan_ki_thaal.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "udaipur-area": {
+      "file": "udaipur-area",
+      "kind": "card",
+      "subject": "Lake Pichola ghats, Udaipur",
+      "caption": "The ghats and boats on Lake Pichola",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Arian Zwegers from Brussels, Belgium",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Udaipur,_Lal_ghat_(9710319787).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "udaipur-hero": {
+      "file": "udaipur-hero",
+      "kind": "hero",
+      "subject": "Udaipur, Rajasthan",
+      "caption": "The City Palace above Lake Pichola",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "stay-india-budget": {
+      "file": "stay-india-budget",
+      "kind": "card",
+      "subject": "A small budget hotel room in India",
+      "caption": "A small budget room of the kind the low end of the range buys",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "shankar s. from Poona (pune), India, India",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tiny_hotel_rooms_(7937963592).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "varanasi-hero": {
+      "file": "varanasi-hero",
+      "kind": "hero",
+      "subject": "Varanasi, Uttar Pradesh",
+      "caption": "The ghats on the Ganges at Varanasi",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Marcin Białek",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Varanasi_2010_ghats3.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "dish-varanasi": {
+      "file": "dish-varanasi",
+      "kind": "card",
+      "subject": "Kachori with aloo ki sabzi",
+      "caption": "The kachori and potato breakfast of the region",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Shobhit Dwivedi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Aloo_ki_sabji_with_Kachori.JPG",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "amritsar-hero": {
+      "file": "amritsar-hero",
+      "kind": "hero",
+      "subject": "Amritsar, Punjab",
+      "caption": "The Golden Temple and its tank",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Jasleen Kaur",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Akal_Takht_and_Harmandir_Sahib,_Amritsar,_Punjab,_India.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "amritsar-area": {
+      "file": "amritsar-area",
+      "kind": "card",
+      "subject": "The tank at the Golden Temple",
+      "caption": "The sacred tank beside the Golden Temple",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Bohumil Čáp",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Amritsar_-_Golden_Temple.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "dish-amritsar": {
+      "file": "dish-amritsar",
+      "kind": "card",
+      "subject": "Amritsari kulcha with chole",
+      "caption": "The stuffed kulcha of Amritsar, served with chickpeas",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Vipul7229",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Amritsari_kulcha_with_cholle.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "rishikesh-hero": {
+      "file": "rishikesh-hero",
+      "kind": "hero",
+      "subject": "Rishikesh, Uttarakhand",
+      "caption": "The Ganges at Rishikesh",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "RoomBrothers",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:GangaRiver.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "dish-rishikesh": {
+      "file": "dish-rishikesh",
+      "kind": "card",
+      "subject": "A vegetarian thali",
+      "caption": "The thali the town eats on",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Devika",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "shimla-hero": {
+      "file": "shimla-hero",
+      "kind": "hero",
+      "subject": "Shimla, Himachal Pradesh",
+      "caption": "The Ridge and the Mall at Shimla",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Satyamrai7777",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mall_Road_Shimla.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "shimla-area": {
+      "file": "shimla-area",
+      "kind": "card",
+      "subject": "Shimla town",
+      "caption": "The town stacked down the hillside",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Shyamal",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Shimla_panorama_town.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "munnar-hero": {
+      "file": "munnar-hero",
+      "kind": "hero",
+      "subject": "Mattupetty lake near Munnar, Kerala",
+      "caption": "The Mattupetty lake above Munnar",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.6,
+      "credit": {
+        "author": "Ingo Mehling",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mattupetty_Lake_View.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "munnar-area": {
+      "file": "munnar-area",
+      "kind": "card",
+      "subject": "Tea picking near Munnar",
+      "caption": "Tea picking on the Munnar slopes",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "shankar s. from Dubai, united arab emirates",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Baskets_of_fresh_tea_leaves_(28656058492).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "dish-munnar": {
+      "file": "dish-munnar",
+      "kind": "card",
+      "subject": "Appam with egg curry",
+      "caption": "The Kerala breakfast of appam and curry",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.3333,
+      "credit": {
+        "author": "Dr. Chinchu C.",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Appam_and_Egg_curry.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "found_via": "Wikimedia Commons API",
+      "licence_verified_at": "2026-12-16",
+      "subject_checked": true,
+      "changes": "Resized and centre-cropped"
+    },
+    "kochi-area": {
+      "file": "kochi-area",
+      "kind": "hero",
+      "subject": "Marine Drive and the water metro terminal, Kochi",
+      "caption": "Kochi's Marine Drive waterfront and the High Court water metro terminal",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.416,
+      "credit": {
+        "author": "Galib Tufan",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:High_Court_Water_Metro_Terminal_and_Marine_Drive_Skyline_Kochi_2026-09-06.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:High_Court_Water_Metro_Terminal_and_Marine_Drive_Skyline_Kochi_2026-09-06.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "kolkata-area": {
+      "file": "kolkata-area",
+      "kind": "hero",
+      "subject": "Kolkata's skyline from Howrah",
+      "caption": "Kolkata seen across the Hooghly from Howrah",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 3.78,
+      "credit": {
+        "author": "Rangan Datta Wiki",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Howrah_Pano_3.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Howrah_Pano_3.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "pune-area": {
+      "file": "pune-area",
+      "kind": "hero",
+      "subject": "Pune at dusk",
+      "caption": "Pune's city lights at dusk",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.784,
+      "credit": {
+        "author": "cell105 from Pune, India",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pune_City_(2777746631).jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Pune_City_(2777746631).jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "ahmedabad-area": {
+      "file": "ahmedabad-area",
+      "kind": "hero",
+      "subject": "The Sabarmati riverfront, Ahmedabad",
+      "caption": "The Sabarmati riverfront at Ahmedabad",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 6.957,
+      "credit": {
+        "author": "Chintan Varma",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Sabarmati_Riverfront_Ahmedabad.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Sabarmati_Riverfront_Ahmedabad.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "kochi-dish": {
+      "file": "kochi-dish",
+      "kind": "dish",
+      "subject": "Kerala fish curry",
+      "caption": "A Kerala fish curry, the state's everyday dish",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.5,
+      "credit": {
+        "author": "Samphotography",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Fish_Curry_Kerala.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Fish_Curry_Kerala.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "kolkata-dish": {
+      "file": "kolkata-dish",
+      "kind": "dish",
+      "subject": "Macher jhol",
+      "caption": "Macher jhol, Bengali fish curry",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.333,
+      "credit": {
+        "author": "Rajeeb Dutta",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Bata_macher_jhol-MB03.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Bata_macher_jhol-MB03.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "pune-dish": {
+      "file": "pune-dish",
+      "kind": "dish",
+      "subject": "Misal pav",
+      "caption": "Misal pav, a Pune breakfast",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.595,
+      "credit": {
+        "author": "Ishanya 1507",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:*Misal_Pav*.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:*Misal_Pav*.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "ahmedabad-dish": {
+      "file": "ahmedabad-dish",
+      "kind": "dish",
+      "subject": "Dhokla",
+      "caption": "Dhokla, a Gujarati snack",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 0.75,
+      "credit": {
+        "author": "Yakshitha",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dhokla_2.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Dhokla_2.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "stay-kerala": {
+      "file": "stay-kerala",
+      "kind": "category",
+      "subject": "A hotel building in Kerala",
+      "caption": "A hotel building in Kerala, of the kind the budget rate buys",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.778,
+      "credit": {
+        "author": "Ramjchandran",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:A_building_in_alapuzha,_kerala.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:A_building_in_alapuzha,_kerala.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "stay-west-bengal": {
+      "file": "stay-west-bengal",
+      "kind": "category",
+      "subject": "Chowringhee Road, Kolkata",
+      "caption": "Chowringhee Road in Kolkata, where the city's hotels stand",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.505,
+      "credit": {
+        "author": "Biswarup Ganguly",
+        "licence": "CC BY 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:2_Chowringhee_Road_-_Esplanade_-_Kolkata_2016-06-23_5133.JPG",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:2_Chowringhee_Road_-_Esplanade_-_Kolkata_2016-06-23_5133.JPG",
+      "found_via": "Wikimedia Commons search"
+    },
+    "stay-maharashtra": {
+      "file": "stay-maharashtra",
+      "kind": "category",
+      "subject": "A lodge building in Pune",
+      "caption": "A lodge building in Pune, of the kind the budget rate buys",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.333,
+      "credit": {
+        "author": "Yogesa",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Agarwal_Lodge,_Pune.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:Agarwal_Lodge,_Pune.jpg",
+      "found_via": "Wikimedia Commons search"
+    },
+    "stay-gujarat": {
+      "file": "stay-gujarat",
+      "kind": "category",
+      "subject": "A hotel building in Ahmedabad",
+      "caption": "A hotel building in Ahmedabad, of the kind the budget rate buys",
+      "widths": [
+        960,
+        480
+      ],
+      "aspect": 1.333,
+      "credit": {
+        "author": "Yohaan",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:AHMEDABAD_THE_FERN_yohaan.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "licence_verified_at": "2026-12-19",
+      "landing_page": "https://commons.wikimedia.org/wiki/File:AHMEDABAD_THE_FERN_yohaan.jpg",
+      "found_via": "Wikimedia Commons search"
+    }
   },
-  "manali-hadimba": {
-   "file": "manali-hadimba",
-   "kind": "card",
-   "subject": "Hadimba Devi Temple, Manali",
-   "caption": "The cedar-wood Hadimba Devi temple",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Itsarti",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Hadimba_Devi_Temple_Manali.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_destination": {
+    "manali": "manali-hero",
+    "mysore": "mysuru-palace",
+    "hampi": "hampi-hero",
+    "coorg": "coorg-hero",
+    "jaipur": "jaipur-hero",
+    "udaipur": "udaipur-hero",
+    "varanasi": "varanasi-hero",
+    "amritsar": "amritsar-hero",
+    "rishikesh": "rishikesh-hero",
+    "shimla": "shimla-hero",
+    "munnar": "munnar-hero",
+    "kochi": "kochi-area",
+    "kolkata": "kolkata-area",
+    "pune": "pune-area",
+    "ahmedabad": "ahmedabad-area"
   },
-  "manali-rohtang": {
-   "file": "manali-rohtang",
-   "kind": "card",
-   "subject": "Rohtang Pass road",
-   "caption": "A rainbow over the Rohtang pass road",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Yann Forget",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Rainbow_from_Rohtang_pass_road,_1.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_sightseeing": {
+    "manali-hadimba": "manali-hadimba",
+    "manali-rohtang-permit": "manali-rohtang",
+    "mysore-palace": "mysuru-palace-card",
+    "hampi-asi-ticket": "hampi-vittala"
   },
-  "mysuru-palace": {
-   "file": "mysuru-palace",
-   "kind": "hero",
-   "subject": "Mysuru Palace, Karnataka",
-   "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Rubina Vincy",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_area": {
+    "manali": "manali-area",
+    "mysore": "mysuru-palace-card",
+    "hampi": "hampi-vittala",
+    "coorg": "madikeri-area",
+    "jaipur": "jaipur-hero",
+    "udaipur": "udaipur-area",
+    "varanasi": "varanasi-hero",
+    "amritsar": "amritsar-area",
+    "rishikesh": "rishikesh-hero",
+    "shimla": "shimla-area",
+    "munnar": "munnar-area",
+    "kochi": "kochi-area",
+    "kolkata": "kolkata-area",
+    "pune": "pune-area",
+    "ahmedabad": "ahmedabad-area"
   },
-  "mysuru-palace-card": {
-   "file": "mysuru-palace-card",
-   "kind": "card",
-   "subject": "Mysuru Palace, Karnataka",
-   "caption": "Mysuru Palace, the Amba Vilas durbar hall exterior",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Rubina Vincy",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_mode": {
+    "train": "mode-train",
+    "bus": "mode-bus",
+    "flight": "mode-flight"
   },
-  "hampi-hero": {
-   "file": "hampi-hero",
-   "kind": "hero",
-   "subject": "Hampi, Karnataka",
-   "caption": "The prayer hall at the Vittala Temple, Hampi",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Ingo Mehling",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Prayer_Hall.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_dish": {
+    "manali": "dish-manali",
+    "mysore": "dish-mysore",
+    "hampi": "dish-hampi",
+    "coorg": "dish-coorg",
+    "jaipur": "dish-jaipur",
+    "udaipur": "dish-jaipur",
+    "varanasi": "dish-varanasi",
+    "amritsar": "dish-amritsar",
+    "rishikesh": "dish-rishikesh",
+    "shimla": "dish-manali",
+    "munnar": "dish-munnar",
+    "kochi": "kochi-dish",
+    "kolkata": "kolkata-dish",
+    "pune": "pune-dish",
+    "ahmedabad": "ahmedabad-dish"
   },
-  "hampi-vittala": {
-   "file": "hampi-vittala",
-   "kind": "card",
-   "subject": "Vittala Temple, Hampi",
-   "caption": "The Vittala Temple entrance gopuram",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Ingo Mehling",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Entrance_Gopuram.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
+  "by_stay": {
+    "manali": "stay-himachal",
+    "mysore": "stay-karnataka",
+    "hampi": "stay-karnataka",
+    "coorg": "stay-karnataka",
+    "jaipur": "stay-india-budget",
+    "udaipur": "stay-india-budget",
+    "varanasi": "stay-india-budget",
+    "amritsar": "stay-india-budget",
+    "rishikesh": "stay-india-budget",
+    "shimla": "stay-himachal",
+    "munnar": "stay-india-budget",
+    "kochi": "stay-kerala",
+    "kolkata": "stay-west-bengal",
+    "pune": "stay-maharashtra",
+    "ahmedabad": "stay-gujarat"
   },
-  "coorg-hero": {
-   "file": "coorg-hero",
-   "kind": "hero",
-   "subject": "Coorg, Karnataka",
-   "caption": "Abbey Falls near Madikeri in Coorg",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Reshmamohamed",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Abbey_falls,_coorg.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
-  },
-  "mode-train": {
-   "file": "mode-train",
-   "kind": "card",
-   "subject": "A train on the approach to a junction",
-   "caption": "A train on the approach to a junction",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Ravi Dwivedi",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Howrah_Barmer_Express_with_WAP-7_entering_Ghaziabad_Junction.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "mode-bus": {
-   "file": "mode-bus",
-   "kind": "card",
-   "subject": "A state-run coach on a mountain road",
-   "caption": "A state-run coach on a mountain road",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Gannu03",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:HRTC_Bus_at_Parashar_01.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "mode-flight": {
-   "file": "mode-flight",
-   "kind": "card",
-   "subject": "A narrow-body airliner",
-   "caption": "A narrow-body airliner",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Md Shaifuzzaman",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Airbus_A320-232_VT-IEZ_IndiGo_Airlines.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "dish-manali": {
-   "file": "dish-manali",
-   "kind": "card",
-   "subject": "Siddu, a steamed Himachali bread, served with ghee",
-   "caption": "Siddu, a steamed Himachali bread, served with ghee",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Jagriti Zinta",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Siddu_and_ghee.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "dish-mysore": {
-   "file": "dish-mysore",
-   "kind": "card",
-   "subject": "Masala dosa with chutney on a banana leaf",
-   "caption": "Masala dosa with chutney on a banana leaf",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "ideowl",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "dish-hampi": {
-   "file": "dish-hampi",
-   "kind": "card",
-   "subject": "Jolada rotti, a jowar flatbread from the Hampi region",
-   "caption": "Jolada rotti, a jowar flatbread from the Hampi region",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Reema Jalihal",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Jolada_rotti_making_-_Stage04.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "dish-coorg": {
-   "file": "dish-coorg",
-   "kind": "card",
-   "subject": "Pandi curry, the Kodava pork dish of Coorg",
-   "caption": "Pandi curry, the Kodava pork dish of Coorg",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Rupak76",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Pandi_Curry.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "stay-budget": {
-   "file": "stay-budget",
-   "kind": "card",
-   "subject": "A simple budget room, of the kind the nightly rate pays for",
-   "caption": "A simple budget room, of the kind the nightly rate pays for",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "McKay Savage from London, UK",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:India_-_Delhi_-_001_-_my_room_in_Paharganj_(2086441460).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15"
-  },
-  "manali-area": {
-   "file": "manali-area",
-   "kind": "hero",
-   "subject": "Kullu Valley near Manali",
-   "caption": "The Kullu valley below Manali, Himachal Pradesh",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "UnpetitproleX",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "file_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
-    "source": "Wikimedia Commons, found through Openverse"
-   },
-   "licence_verified_at": "2026-12-15",
-   "landing_page": "https://commons.wikimedia.org/w/index.php?curid=133053848",
-   "found_via": "Openverse"
-  },
-  "madikeri-area": {
-   "file": "madikeri-area",
-   "kind": "hero",
-   "subject": "The view from Raja's Seat over Madikeri, Coorg",
-   "caption": "The valley below Raja's Seat, Madikeri",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "avinashbhat",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "file_page": "https://www.flickr.com/photos/68177867@N00/303181772",
-    "source": "Flickr, found through Openverse"
-   },
-   "licence_verified_at": "2026-12-15",
-   "landing_page": "https://www.flickr.com/photos/68177867@N00/303181772",
-   "found_via": "Openverse"
-  },
-  "stay-himachal": {
-   "file": "stay-himachal",
-   "kind": "card",
-   "subject": "A hillside guesthouse in Himachal Pradesh",
-   "caption": "A hillside guesthouse in Himachal Pradesh",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Writetobharatbalalido",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Hail_Himalayas.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "stay-karnataka": {
-   "file": "stay-karnataka",
-   "kind": "card",
-   "subject": "A small hotel front in Karnataka",
-   "caption": "A small hotel front in Karnataka",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Deepak Patil",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Front_View_of_Hotel_Panchamukhi_(or_Kshema_Inns_)_-_panoramio.jpg",
-    "source": "Wikimedia Commons"
-   }
-  },
-  "city-kathmandu": {
-   "file": "city-kathmandu",
-   "kind": "card",
-   "subject": "Kathmandu, Nepal",
-   "caption": "The Swayambhunath stupa above the Kathmandu valley",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Nabin K. Sapkota",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Swayambhunath_2018.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "city-lisbon": {
-   "file": "city-lisbon",
-   "kind": "card",
-   "subject": "Lisbon, Portugal",
-   "caption": "Rooftops of Alfama towards the Tagus from the castle hill",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Scott Edmunds",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Lisbon_panorama_(21085574609).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "city-tokyo": {
-   "file": "city-tokyo",
-   "kind": "card",
-   "subject": "Tokyo, Japan",
-   "caption": "The Shinjuku skyline from the Tokyo Metropolitan Government Building",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Ajay Suresh from New York, NY, USA",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Shinjuku_Skyline_(40791984045).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "city-bangkok": {
-   "file": "city-bangkok",
-   "kind": "card",
-   "subject": "Bangkok, Thailand",
-   "caption": "The Bangkok skyline seen from Wat Saket",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Radek Kucharski",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Bangkok_Cityscape.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "city-istanbul": {
-   "file": "city-istanbul",
-   "kind": "card",
-   "subject": "Istanbul, Turkey",
-   "caption": "The historic peninsula and the Bosphorus from above",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Hunanuk",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "city-hanoi": {
-   "file": "city-hanoi",
-   "kind": "card",
-   "subject": "Hanoi, Vietnam",
-   "caption": "The Hanoi skyline at dusk with Ba Vi mountain behind",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.5,
-   "credit": {
-    "author": "Quangnlnhe182394",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-15",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "jaipur-hero": {
-   "file": "jaipur-hero",
-   "kind": "hero",
-   "subject": "Jaipur, Rajasthan",
-   "caption": "The pink city seen from Hawa Mahal",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Pratihas Sharma",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:View_of_Jaipur_city_from_Hawa_Mahal.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "dish-jaipur": {
-   "file": "dish-jaipur",
-   "kind": "card",
-   "subject": "A Rajasthani thali",
-   "caption": "A Rajasthani thali, the everyday plate of the region",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Farosid",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Rajasthan_ki_thaal.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "udaipur-area": {
-   "file": "udaipur-area",
-   "kind": "card",
-   "subject": "Lake Pichola ghats, Udaipur",
-   "caption": "The ghats and boats on Lake Pichola",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Arian Zwegers from Brussels, Belgium",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Udaipur,_Lal_ghat_(9710319787).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "udaipur-hero": {
-   "file": "udaipur-hero",
-   "kind": "hero",
-   "subject": "Udaipur, Rajasthan",
-   "caption": "The City Palace above Lake Pichola",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Jakub Hałun",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "stay-india-budget": {
-   "file": "stay-india-budget",
-   "kind": "card",
-   "subject": "A small budget hotel room in India",
-   "caption": "A small budget room of the kind the low end of the range buys",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "shankar s. from Poona (pune), India, India",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Tiny_hotel_rooms_(7937963592).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "varanasi-hero": {
-   "file": "varanasi-hero",
-   "kind": "hero",
-   "subject": "Varanasi, Uttar Pradesh",
-   "caption": "The ghats on the Ganges at Varanasi",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Marcin Białek",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Varanasi_2010_ghats3.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "dish-varanasi": {
-   "file": "dish-varanasi",
-   "kind": "card",
-   "subject": "Kachori with aloo ki sabzi",
-   "caption": "The kachori and potato breakfast of the region",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Shobhit Dwivedi",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Aloo_ki_sabji_with_Kachori.JPG",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "amritsar-hero": {
-   "file": "amritsar-hero",
-   "kind": "hero",
-   "subject": "Amritsar, Punjab",
-   "caption": "The Golden Temple and its tank",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Jasleen Kaur",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Akal_Takht_and_Harmandir_Sahib,_Amritsar,_Punjab,_India.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "amritsar-area": {
-   "file": "amritsar-area",
-   "kind": "card",
-   "subject": "The tank at the Golden Temple",
-   "caption": "The sacred tank beside the Golden Temple",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Bohumil Čáp",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Amritsar_-_Golden_Temple.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "dish-amritsar": {
-   "file": "dish-amritsar",
-   "kind": "card",
-   "subject": "Amritsari kulcha with chole",
-   "caption": "The stuffed kulcha of Amritsar, served with chickpeas",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Vipul7229",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Amritsari_kulcha_with_cholle.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "rishikesh-hero": {
-   "file": "rishikesh-hero",
-   "kind": "hero",
-   "subject": "Rishikesh, Uttarakhand",
-   "caption": "The Ganges at Rishikesh",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "RoomBrothers",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:GangaRiver.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "dish-rishikesh": {
-   "file": "dish-rishikesh",
-   "kind": "card",
-   "subject": "A vegetarian thali",
-   "caption": "The thali the town eats on",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Devika",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:A_thali_with_daal_roti_bhindi_ki_sabzi_and_mango_pickle.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "shimla-hero": {
-   "file": "shimla-hero",
-   "kind": "hero",
-   "subject": "Shimla, Himachal Pradesh",
-   "caption": "The Ridge and the Mall at Shimla",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Satyamrai7777",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Mall_Road_Shimla.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "shimla-area": {
-   "file": "shimla-area",
-   "kind": "card",
-   "subject": "Shimla town",
-   "caption": "The town stacked down the hillside",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Shyamal",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Shimla_panorama_town.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "munnar-hero": {
-   "file": "munnar-hero",
-   "kind": "hero",
-   "subject": "Mattupetty lake near Munnar, Kerala",
-   "caption": "The Mattupetty lake above Munnar",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.6,
-   "credit": {
-    "author": "Ingo Mehling",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Mattupetty_Lake_View.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "munnar-area": {
-   "file": "munnar-area",
-   "kind": "card",
-   "subject": "Tea picking near Munnar",
-   "caption": "Tea picking on the Munnar slopes",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "shankar s. from Dubai, united arab emirates",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Baskets_of_fresh_tea_leaves_(28656058492).jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
-  },
-  "dish-munnar": {
-   "file": "dish-munnar",
-   "kind": "card",
-   "subject": "Appam with egg curry",
-   "caption": "The Kerala breakfast of appam and curry",
-   "widths": [
-    960,
-    480
-   ],
-   "aspect": 1.3333,
-   "credit": {
-    "author": "Dr. Chinchu C.",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "file_page": "https://commons.wikimedia.org/wiki/File:Appam_and_Egg_curry.jpg",
-    "source": "Wikimedia Commons"
-   },
-   "found_via": "Wikimedia Commons API",
-   "licence_verified_at": "2026-12-16",
-   "subject_checked": true,
-   "changes": "Resized and centre-cropped"
+  "by_city": {
+    "kathmandu": "city-kathmandu",
+    "lisbon": "city-lisbon",
+    "tokyo": "city-tokyo",
+    "bangkok": "city-bangkok",
+    "istanbul": "city-istanbul",
+    "hanoi": "city-hanoi"
   }
- },
- "by_destination": {
-  "manali": "manali-hero",
-  "mysore": "mysuru-palace",
-  "hampi": "hampi-hero",
-  "coorg": "coorg-hero",
-  "jaipur": "jaipur-hero",
-  "udaipur": "udaipur-hero",
-  "varanasi": "varanasi-hero",
-  "amritsar": "amritsar-hero",
-  "rishikesh": "rishikesh-hero",
-  "shimla": "shimla-hero",
-  "munnar": "munnar-hero"
- },
- "by_sightseeing": {
-  "manali-hadimba": "manali-hadimba",
-  "manali-rohtang-permit": "manali-rohtang",
-  "mysore-palace": "mysuru-palace-card",
-  "hampi-asi-ticket": "hampi-vittala"
- },
- "by_area": {
-  "manali": "manali-area",
-  "mysore": "mysuru-palace-card",
-  "hampi": "hampi-vittala",
-  "coorg": "madikeri-area",
-  "jaipur": "jaipur-hero",
-  "udaipur": "udaipur-area",
-  "varanasi": "varanasi-hero",
-  "amritsar": "amritsar-area",
-  "rishikesh": "rishikesh-hero",
-  "shimla": "shimla-area",
-  "munnar": "munnar-area"
- },
- "by_mode": {
-  "train": "mode-train",
-  "bus": "mode-bus",
-  "flight": "mode-flight"
- },
- "by_dish": {
-  "manali": "dish-manali",
-  "mysore": "dish-mysore",
-  "hampi": "dish-hampi",
-  "coorg": "dish-coorg",
-  "jaipur": "dish-jaipur",
-  "udaipur": "dish-jaipur",
-  "varanasi": "dish-varanasi",
-  "amritsar": "dish-amritsar",
-  "rishikesh": "dish-rishikesh",
-  "shimla": "dish-manali",
-  "munnar": "dish-munnar"
- },
- "by_stay": {
-  "manali": "stay-himachal",
-  "mysore": "stay-karnataka",
-  "hampi": "stay-karnataka",
-  "coorg": "stay-karnataka",
-  "jaipur": "stay-india-budget",
-  "udaipur": "stay-india-budget",
-  "varanasi": "stay-india-budget",
-  "amritsar": "stay-india-budget",
-  "rishikesh": "stay-india-budget",
-  "shimla": "stay-himachal",
-  "munnar": "stay-india-budget"
- },
- "by_city": {
-  "kathmandu": "city-kathmandu",
-  "lisbon": "city-lisbon",
-  "tokyo": "city-tokyo",
-  "bangkok": "city-bangkok",
-  "istanbul": "city-istanbul",
-  "hanoi": "city-hanoi"
- }
 }

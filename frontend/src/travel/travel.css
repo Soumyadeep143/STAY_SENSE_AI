@@ -365,3 +365,16 @@
   .print-plan .budget-block,.print-plan .day{break-inside:avoid}
   a{color:#111;text-decoration:none}
 }
+
+/* Budget-first Explore: what the money buys, priced cities first, partials ranked by how much is read. */
+.budget-board{margin-top:14px;padding:15px;border:1px solid var(--border);border-radius:16px;background:var(--white)}
+.board-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.board-head label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.board-amount{font-weight:700;color:var(--green);margin-left:2px}
+.board-head input[type=number]{width:120px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--paper);font:inherit;font-size:.92rem;min-height:44px;font-variant-numeric:tabular-nums}
+.board-for{font-size:.8rem;color:var(--muted)}
+.board-summary{margin:11px 0 0;font-size:.88rem;line-height:1.5}
+.board-group{margin:15px 0 0;font:400 1.05rem/1.2 var(--serif);color:var(--green)}
+.board-rows li{display:grid;gap:4px}
+.board-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--border);border-radius:11px;background:var(--paper);font-size:.86rem}
+.board-row .city-price{margin-left:auto;font-weight:600;color:var(--muted)}

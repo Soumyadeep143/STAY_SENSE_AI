@@ -120,8 +120,10 @@ def _indexed() -> list[dict]:
     seen = {city["name"].lower() for city in indexed}
     for destination in priced_cities().values():
         if destination.name.lower() in seen:
+            # A name is not an identity: GeoNames carries a Kōchi in Japan as well as Kochi in
+            # India. Only a city in the record's own country may inherit its prices.
             for city in indexed:
-                if city["name"].lower() == destination.name.lower():
+                if city["name"].lower() == destination.name.lower() and city.get("country") == "IN":
                     city["priced_destination"] = destination
             continue
         coordinates = destination.raw.get("coords") or {}
