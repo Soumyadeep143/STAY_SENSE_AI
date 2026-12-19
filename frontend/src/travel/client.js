@@ -129,6 +129,13 @@ export async function askTrip(text, signal) {
 }
 
 /** The world catalogue: every row carries the evidence tier behind it. */
+/** Cities the collector read but could not complete, with what is missing and why. */
+export async function partialDestinations(signal) {
+  const result = await request('/plan/partials', { signal });
+  if (!result || result.status !== 'success') throw new Error('The partial records did not answer.');
+  return result.partials;
+}
+
 /** Read one cited page again. Read-only: the server writes nothing. */
 export async function recheckSource(url, signal) {
   return request(`/plan/recheck?${new URLSearchParams({ url })}`, { signal });

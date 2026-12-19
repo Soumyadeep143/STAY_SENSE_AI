@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {searchCities} from './client';
+import {partialDestinations, searchCities} from './client';
 import {Icon} from './icons';
 
 const TIER_TONE = {1:'good',2:'warn',3:'plain'};
@@ -8,6 +8,14 @@ const TIER_TONE = {1:'good',2:'warn',3:'plain'};
 export default function Explore({onSearch,onHistory}) {
   const [query,setQuery]=useState('');
   const [state,setState]=useState({status:'idle',cities:[]});
+  const [partials,setPartials]=useState({});
+  useEffect(()=>{
+    const controller=new AbortController();
+    partialDestinations(controller.signal)
+      .then(rows=>setPartials(Object.fromEntries(rows.map(row=>[String(row.name).toLowerCase(),row]))))
+      .catch(()=>setPartials({}));
+    return ()=>controller.abort();
+  },[]);
   useEffect(()=>{
     const text=query.trim();
     if(text.length<2){setState({status:'idle',cities:[]});return;}
@@ -43,6 +51,11 @@ export default function Explore({onSearch,onHistory}) {
             : <span className="city-price">no city record yet</span>}
           <Icon name="arrow" size={18}/>
         </button>
+        {partials[String(city.name).toLowerCase()]&&(()=>{const part=partials[String(city.name).toLowerCase()];return <p className="partial-note">
+          {part.status==='candidate'
+            ? 'Every line the engine needs is read for this city, but it is not in the priced catalogue yet.'
+            : <><strong>Partly read.</strong> Priced: {part.gates_passed.join(', ')||'nothing yet'}. Missing: {part.missing_parts.join(', ')}.{part.missing_parts[0]&&part.next_steps?.[part.missing_parts[0]]?` What would price it: ${part.next_steps[part.missing_parts[0]]}.`:''}</>}
+        </p>;})()}
       </li>)}
     </ul>}
     {state.status==='done'&&state.cities.length>0&&<p className="help-copy explore-note">Choosing a place opens the budget planner with it filled in. The planner starts from its own default budget of ₹5,000 for 2 travellers over 3 days, and you change it there before anything is priced.</p>}

@@ -1,0 +1,172 @@
+{
+  "checked_at": "2026-12-19",
+  "counts": {
+    "partial": 21,
+    "candidate": 4
+  },
+  "gate_refusals": 0,
+  "cities": 25,
+  "candidates": [
+    "Kochi",
+    "Kolkata",
+    "Pune",
+    "Ahmedabad"
+  ],
+  "partials": [
+    {
+      "city": "Mangalore",
+      "missing": [
+        "food",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Udupi",
+      "missing": [
+        "food"
+      ]
+    },
+    {
+      "city": "Hassan",
+      "missing": [
+        "food",
+        "local_transport",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Hubballi",
+      "missing": [
+        "food",
+        "local_transport",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Belagavi",
+      "missing": [
+        "stays",
+        "food",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Tirupati",
+      "missing": [
+        "stays",
+        "food",
+        "local_transport",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Vijayawada",
+      "missing": [
+        "stays",
+        "food",
+        "local_transport",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Visakhapatnam",
+      "missing": [
+        "food"
+      ]
+    },
+    {
+      "city": "Bhubaneswar",
+      "missing": [
+        "food"
+      ]
+    },
+    {
+      "city": "Puri",
+      "missing": [
+        "transport",
+        "food",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Patna",
+      "missing": [
+        "stays",
+        "food"
+      ]
+    },
+    {
+      "city": "Lucknow",
+      "missing": [
+        "food",
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Agra",
+      "missing": [
+        "food"
+      ]
+    },
+    {
+      "city": "Gwalior",
+      "missing": [
+        "stays",
+        "food",
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Bhopal",
+      "missing": [
+        "food",
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Nagpur",
+      "missing": [
+        "food",
+        "local_transport",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Jodhpur",
+      "missing": [
+        "food",
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Dehradun",
+      "missing": [
+        "transport",
+        "food",
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Haridwar",
+      "missing": [
+        "transport",
+        "food",
+        "sightseeing"
+      ]
+    },
+    {
+      "city": "Coimbatore",
+      "missing": [
+        "local_transport"
+      ]
+    },
+    {
+      "city": "Madurai",
+      "missing": [
+        "food",
+        "sightseeing"
+      ]
+    }
+  ],
+  "refused": []
+}

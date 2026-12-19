@@ -1,0 +1,58 @@
+{
+  "id": "puri",
+  "name": "Puri",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "PURI",
+    "page": "https://en.wikivoyage.org/wiki/Puri",
+    "pages_followed": [],
+    "gates": {
+      "transport": {
+        "ok": false,
+        "reason": "train 22884's adult row is incomplete; train 18430's adult row is incomplete",
+        "station": "PURI"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": false,
+        "reason": "the page carries 0 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city"
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": false,
+        "reason": "the page carries no see or do listing with a published entry fee",
+        "count": 0
+      }
+    },
+    "station_name": "Puri Station Live Status of  trains",
+    "gates_passed": [
+      "stays",
+      "local_transport"
+    ]
+  },
+  "status": "partial",
+  "missing": [
+    "transport: train 22884's adult row is incomplete; train 18430's adult row is incomplete",
+    "food: the page carries 0 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city",
+    "sightseeing: the page carries no see or do listing with a published entry fee"
+  ],
+  "missing_parts": [
+    "transport",
+    "food",
+    "sightseeing"
+  ],
+  "next_steps": {
+    "transport": "a readable published fare for the leg from Bengaluru, from a fare table or the train's own fare page",
+    "food": "three separately published per-meal prices, from the city page or a restaurant's own menu",
+    "sightseeing": "a published entry fee for at least one sight"
+  }
+}

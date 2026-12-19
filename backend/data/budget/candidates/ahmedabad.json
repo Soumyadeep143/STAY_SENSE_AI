@@ -1,0 +1,224 @@
+{
+  "id": "ahmedabad",
+  "name": "Ahmedabad",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "ADI",
+    "page": "https://en.wikivoyage.org/wiki/Ahmedabad",
+    "pages_followed": [
+      "https://en.wikivoyage.org/wiki/Ahmedabad/Central_Zone",
+      "https://en.wikivoyage.org/wiki/Ahmedabad/North_Zone",
+      "https://en.wikivoyage.org/wiki/Ahmedabad/South_Zone",
+      "https://en.wikivoyage.org/wiki/Ahmedabad/East_Zone",
+      "https://en.wikivoyage.org/wiki/Ahmedabad/West_Zone",
+      "https://en.wikivoyage.org/wiki/Gandhinagar"
+    ],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "ADI"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 1
+      }
+    },
+    "station_name": "Ahmedabad Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "food",
+      "local_transport",
+      "sightseeing"
+    ]
+  },
+  "status": "candidate",
+  "missing": [],
+  "record": {
+    "name": "Ahmedabad",
+    "region": "",
+    "country": "India",
+    "transport": [
+      {
+        "id": "collected-train-16587",
+        "mode": "train",
+        "label": "Train 16587, Bengaluru to Ahmedabad",
+        "per_person_one_way": {
+          "low": 73500,
+          "high": 155000
+        },
+        "duration_hours": 32,
+        "legs": [
+          "Bengaluru to Ahmedabad by train 16587, about 32 hours"
+        ],
+        "distance_km": 1719,
+        "basis": "Published fare table for train 16587 over 1719 km: sleeper Rs 735 and 3AC Rs 1550 per adult, one way. Read from the train's own fare page.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "erail.in, IRCTC fare table",
+          "url": "https://erail.in/train-fare/16587?from=SBC&to=ADI",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Sleeper (SL), per adult, one way",
+            "text": "Rs 735"
+          },
+          {
+            "label": "3AC (3A), per adult, one way",
+            "text": "Rs 1550"
+          }
+        ],
+        "other_trains_read": [
+          {
+            "train": "20686",
+            "url": "https://erail.in/train-fare/20686?from=SBC&to=ADI",
+            "sl": 746,
+            "three_a": 1895
+          },
+          {
+            "train": "22690",
+            "url": "https://erail.in/train-fare/22690?from=SBC&to=ADI",
+            "sl": 982,
+            "three_a": 2405
+          },
+          {
+            "train": "16534",
+            "url": "https://erail.in/train-fare/16534?from=SBC&to=ADI",
+            "sl": 740,
+            "three_a": 2325
+          },
+          {
+            "train": "19567",
+            "url": "https://erail.in/train-fare/19567?from=SBC&to=ADI",
+            "sl": 2100,
+            "three_a": 870
+          },
+          {
+            "train": "20694",
+            "url": "https://erail.in/train-fare/20694?from=SBC&to=ADI",
+            "sl": 750,
+            "three_a": 1895
+          },
+          {
+            "train": "16210",
+            "url": "https://erail.in/train-fare/16210?from=SBC&to=ADI",
+            "sl": 1520,
+            "three_a": 1845
+          }
+        ]
+      }
+    ],
+    "stays": [
+      {
+        "id": "collected-stay",
+        "label": "Budget room band from 1 priced sleep listings",
+        "per_room_night": {
+          "low": 320000,
+          "high": 320000
+        },
+        "basis": "The cheapest published room price on the page is \u20b93,200 at The Cama, A Sabarmati Riverfront Hotel; the band runs from that listing to the median of the 1 priced listings.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Ahmedabad/Central_Zone",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "The Cama, A Sabarmati Riverfront Hotel",
+            "text": "From \u20b93200"
+          }
+        ]
+      }
+    ],
+    "food_per_person_day": {
+      "low": 4000,
+      "high": 6000,
+      "priced_items": 7,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Ahmedabad/West_Zone",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "publisher": "sankalponline.com",
+          "url": "http://www.sankalponline.com",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "basis": "Two budget meals a day from the 7 separately published per-meal prices: the cheapest is \u20b920 at Lakhs, the median \u20b930. This band rests on 7 separately published prices. Room rates and group platters are not counted.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Ahmedabad/West_Zone",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Lakhs",
+          "text": "Lakhs \u20b920"
+        }
+      ]
+    },
+    "local_transport_per_person_day": {
+      "low": 300,
+      "high": 600,
+      "basis": "Two local trips a day at the fare the page publishes: A ''pay - per - ride'' fare will cost you a minimum fare of \u20b9 3, while the maximum fare is only '''\u20b9 25''').",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Ahmedabad",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Local fare, as published",
+          "text": "A ''pay - per - ride'' fare will cost you a minimum fare of \u20b9 3, while the maximum fare is only '''\u20b9 25''')."
+        }
+      ]
+    },
+    "sightseeing": [
+      {
+        "id": "heritage-walk",
+        "label": "Heritage Walk",
+        "fee_per_person": {
+          "low": 3000,
+          "high": 3000
+        },
+        "basis": "Heritage Walk entry as the page publishes it: \u20b930 for Indian. $10 for foreigners",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Ahmedabad/Central_Zone",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Heritage Walk",
+            "text": "\u20b930 for Indian. $10 for foreigners"
+          }
+        ],
+        "hours_listed": "Starts at 8AM"
+      }
+    ]
+  }
+}

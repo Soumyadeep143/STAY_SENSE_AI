@@ -1,0 +1,58 @@
+{
+  "id": "hassan",
+  "name": "Hassan",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "HAS",
+    "page": "https://en.wikivoyage.org/wiki/Hassan",
+    "pages_followed": [],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "HAS"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": false,
+        "reason": "the page carries 1 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city"
+      },
+      "local_transport": {
+        "ok": false,
+        "reason": "the page's Get around section publishes no local fare"
+      },
+      "sightseeing": {
+        "ok": false,
+        "reason": "the page carries no see or do listing with a published entry fee",
+        "count": 0
+      }
+    },
+    "station_name": "Hassan Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays"
+    ]
+  },
+  "status": "partial",
+  "missing": [
+    "food: the page carries 1 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city",
+    "local_transport: the page's Get around section publishes no local fare",
+    "sightseeing: the page carries no see or do listing with a published entry fee"
+  ],
+  "missing_parts": [
+    "food",
+    "local_transport",
+    "sightseeing"
+  ],
+  "next_steps": {
+    "food": "three separately published per-meal prices, from the city page or a restaurant's own menu",
+    "local_transport": "a published local fare, such as an auto or bus rate on the city page",
+    "sightseeing": "a published entry fee for at least one sight"
+  }
+}

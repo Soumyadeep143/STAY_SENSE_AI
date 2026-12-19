@@ -1,0 +1,54 @@
+{
+  "id": "coimbatore",
+  "name": "Coimbatore",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "CBE",
+    "page": "https://en.wikivoyage.org/wiki/Coimbatore",
+    "pages_followed": [],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "CBE"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": false,
+        "reason": "the page's Get around section publishes no local fare"
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 5
+      }
+    },
+    "station_name": "Coimbatore Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "food",
+      "sightseeing"
+    ]
+  },
+  "status": "partial",
+  "missing": [
+    "local_transport: the page's Get around section publishes no local fare"
+  ],
+  "missing_parts": [
+    "local_transport"
+  ],
+  "next_steps": {
+    "local_transport": "a published local fare, such as an auto or bus rate on the city page"
+  }
+}

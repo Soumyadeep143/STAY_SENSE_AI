@@ -4,7 +4,7 @@
   "country": "India",
   "collector": {
     "version": "1.1.0",
-    "collected_at": "2026-12-17",
+    "collected_at": "2026-12-19",
     "origin": "bengaluru",
     "station": "MAQ",
     "page": "https://en.wikivoyage.org/wiki/Mangalore",
@@ -21,7 +21,7 @@
       },
       "food": {
         "ok": false,
-        "reason": "the page carries 1 eat listing(s) with a per-meal price; a daily band needs at least three, because one or two listings is one restaurant, not a city"
+        "reason": "the page carries 1 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city"
       },
       "local_transport": {
         "ok": true,
@@ -32,11 +32,25 @@
         "reason": "the page carries no see or do listing with a published entry fee",
         "count": 0
       }
-    }
+    },
+    "station_name": "Mangalore Central Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "local_transport"
+    ]
   },
-  "status": "refused",
+  "status": "partial",
   "missing": [
-    "food: the page carries 1 eat listing(s) with a per-meal price; a daily band needs at least three, because one or two listings is one restaurant, not a city",
+    "food: the page carries 1 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city",
     "sightseeing: the page carries no see or do listing with a published entry fee"
-  ]
+  ],
+  "missing_parts": [
+    "food",
+    "sightseeing"
+  ],
+  "next_steps": {
+    "food": "three separately published per-meal prices, from the city page or a restaurant's own menu",
+    "sightseeing": "a published entry fee for at least one sight"
+  }
 }

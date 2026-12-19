@@ -355,3 +355,12 @@ test('with every page re-reading clean, no figure carries a flag and a re-read r
   expect(body.figures.length).toBeGreaterThan(0);
   expect(body.figures.every(figure=>typeof figure.present==='boolean')).toBe(true);
 });
+
+test('a city the collector only partly read says what is missing and what would price it',async({page})=>{
+  await page.goto('/#explore');
+  await page.getByLabel('Search a destination').fill('Udupi');
+  const row=page.locator('.explore-results li').first();
+  await expect(row).toContainText('Udupi');
+  await expect(row.locator('.partial-note')).toContainText('Missing: food');
+  await expect(row.locator('.partial-note')).toContainText('What would price it');
+});

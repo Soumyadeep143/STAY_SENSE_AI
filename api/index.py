@@ -318,6 +318,39 @@ async def budget_coverage():
     return {'status': 'success', **world_catalog.coverage()}
 
 
+@catalog.get('/api/v1/travel/plan/partials')
+async def budget_partials():
+    """Cities the collector read but could not complete: what is priced, what is missing, and what would price it.
+
+    Read-only, and deliberately separate from the catalogue: a partial is not a destination the
+    site prices end to end, and it says so wherever it appears.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+
+    folder = _Path(__file__).resolve().parents[1] / "backend/data/budget/candidates"
+    rows = []
+    for path in sorted(folder.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        try:
+            record = _json.loads(path.read_text())
+        except Exception:
+            continue
+        if record.get("status") not in ("partial", "candidate"):
+            continue
+        rows.append({
+            "id": record.get("id"),
+            "name": record.get("name"),
+            "status": record.get("status"),
+            "station": (record.get("collector") or {}).get("station"),
+            "gates_passed": (record.get("collector") or {}).get("gates_passed", []),
+            "missing_parts": record.get("missing_parts", []),
+            "next_steps": record.get("next_steps", {}),
+        })
+    return {"status": "success", "count": len(rows), "partials": rows}
+
+
 @catalog.get('/api/v1/travel/plan/recheck')
 async def budget_recheck(url: str = ''):
     """Read one cited page again and say what is on it now. Read-only: nothing is written.

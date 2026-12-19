@@ -1,0 +1,234 @@
+{
+  "id": "pune",
+  "name": "Pune",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "PUNE",
+    "page": "https://en.wikivoyage.org/wiki/Pune",
+    "pages_followed": [
+      "https://en.wikivoyage.org/wiki/Pune/Central",
+      "https://en.wikivoyage.org/wiki/Pune/North",
+      "https://en.wikivoyage.org/wiki/Pune/East",
+      "https://en.wikivoyage.org/wiki/Pune/South",
+      "https://en.wikivoyage.org/wiki/Pune/West"
+    ],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "PUNE"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 2
+      }
+    },
+    "station_name": "Pune Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "food",
+      "local_transport",
+      "sightseeing"
+    ]
+  },
+  "status": "candidate",
+  "missing": [],
+  "record": {
+    "name": "Pune",
+    "region": "",
+    "country": "India",
+    "transport": [
+      {
+        "id": "collected-train-16553",
+        "mode": "train",
+        "label": "Train 16553, Bengaluru to Pune",
+        "per_person_one_way": {
+          "low": 15500,
+          "high": 53000
+        },
+        "duration_hours": 20,
+        "legs": [
+          "Bengaluru to Pune by train 16553, about 20 hours"
+        ],
+        "distance_km": 1034,
+        "basis": "Published fare table for train 16553 over 1034 km: sleeper Rs 155 and 3AC Rs 530 per adult, one way. Read from the train's own fare page.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "erail.in, IRCTC fare table",
+          "url": "https://erail.in/train-fare/16553?from=SBC&to=PUNE",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Sleeper (SL), per adult, one way",
+            "text": "Rs 155"
+          },
+          {
+            "label": "3AC (3A), per adult, one way",
+            "text": "Rs 530"
+          }
+        ],
+        "other_trains_read": [
+          {
+            "train": "22685",
+            "url": "https://erail.in/train-fare/22685?from=SBC&to=PUNE",
+            "sl": 1155,
+            "three_a": 1410
+          },
+          {
+            "train": "11014",
+            "url": "https://erail.in/train-fare/11014?from=SBC&to=PUNE",
+            "sl": 494,
+            "three_a": 1295
+          },
+          {
+            "train": "11302",
+            "url": "https://erail.in/train-fare/11302?from=SBC&to=PUNE",
+            "sl": 500,
+            "three_a": 1315
+          },
+          {
+            "train": "20686",
+            "url": "https://erail.in/train-fare/20686?from=SBC&to=PUNE",
+            "sl": 556,
+            "three_a": 1425
+          },
+          {
+            "train": "16587",
+            "url": "https://erail.in/train-fare/16587?from=SBC&to=PUNE",
+            "sl": 540,
+            "three_a": 1155
+          }
+        ]
+      }
+    ],
+    "stays": [
+      {
+        "id": "collected-stay",
+        "label": "Budget room band from 2 priced sleep listings",
+        "per_room_night": {
+          "low": 220000,
+          "high": 310000
+        },
+        "basis": "The cheapest published room price on the page is \u20b92,200 at Shreyas Hotel; the band runs from that listing to the median of the 2 priced listings.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Pune/Central",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Shreyas Hotel",
+            "text": "\u20b92200"
+          }
+        ]
+      }
+    ],
+    "food_per_person_day": {
+      "low": 2000,
+      "high": 10000,
+      "priced_items": 3,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Pune/Central",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "basis": "Two budget meals a day from the 3 separately published per-meal prices: the cheapest is \u20b910-\u20b975 at Tilak, the median \u20b950. This band rests on 3 separately published prices. Room rates and group platters are not counted.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Pune/Central",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Tilak",
+          "text": "\u20b910-75"
+        }
+      ]
+    },
+    "local_transport_per_person_day": {
+      "low": 500,
+      "high": 3000,
+      "basis": "Two local trips a day at the fare the page publishes: The fare is calculated by distance, and ranges from \u20b95 to 30.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Pune",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Local fare, as published",
+          "text": "The fare is calculated by distance, and ranges from \u20b95 to 30."
+        }
+      ]
+    },
+    "sightseeing": [
+      {
+        "id": "aga-khan-palace",
+        "label": "Aga Khan Palace",
+        "fee_per_person": {
+          "low": 2500,
+          "high": 2500
+        },
+        "basis": "Aga Khan Palace entry as the page publishes it: \u20b925 for Indians, \u20b9100 for foreigners. Extra for photos",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Pune/North",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Aga Khan Palace",
+            "text": "\u20b925 for Indians, \u20b9100 for foreigners. Extra for photos"
+          }
+        ],
+        "hours_listed": "9:00AM-5:30PM"
+      },
+      {
+        "id": "pimpri-chinchwad-science-park",
+        "label": "Pimpri Chinchwad Science Park",
+        "fee_per_person": {
+          "low": 5000,
+          "high": 5000
+        },
+        "basis": "Pimpri Chinchwad Science Park entry as the page publishes it: Adults: \u20b950 for museum and \u20b930 for shows. Children below 15: \u20b930 for museum and \u20b920 for shows",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Pune/North",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Pimpri Chinchwad Science Park",
+            "text": "Adults: \u20b950 for museum and \u20b930 for shows. Children below 15: \u20b930 for museum and \u20b920 for shows"
+          }
+        ],
+        "hours_listed": "10AM-5PM (closed S)"
+      }
+    ]
+  }
+}

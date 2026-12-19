@@ -1,0 +1,321 @@
+{
+  "id": "kolkata",
+  "name": "Kolkata",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "HWH",
+    "page": "https://en.wikivoyage.org/wiki/Kolkata",
+    "pages_followed": [
+      "https://en.wikivoyage.org/wiki/Delhi",
+      "https://en.wikivoyage.org/wiki/South_Bengal",
+      "https://en.wikivoyage.org/wiki/Kolkata/Northern_Suburbs",
+      "https://en.wikivoyage.org/wiki/Kolkata/Northern_Suburbs",
+      "https://en.wikivoyage.org/wiki/Kolkata/East",
+      "https://en.wikivoyage.org/wiki/Howrah"
+    ],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "HWH"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 6
+      }
+    },
+    "station_name": "Howrah Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "food",
+      "local_transport",
+      "sightseeing"
+    ]
+  },
+  "status": "candidate",
+  "missing": [],
+  "record": {
+    "name": "Kolkata",
+    "region": "",
+    "country": "India",
+    "transport": [
+      {
+        "id": "collected-train-22305",
+        "mode": "train",
+        "label": "Train 22305, Bengaluru to Kolkata",
+        "per_person_one_way": {
+          "low": 45500,
+          "high": 91500
+        },
+        "duration_hours": 39,
+        "legs": [
+          "Bengaluru to Kolkata by train 22305, about 39 hours"
+        ],
+        "distance_km": 2310,
+        "basis": "Published fare table for train 22305 over 2310 km: sleeper Rs 455 and 3AC Rs 915 per adult, one way. Read from the train's own fare page.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "erail.in, IRCTC fare table",
+          "url": "https://erail.in/train-fare/22305?from=SBC&to=HWH",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Sleeper (SL), per adult, one way",
+            "text": "Rs 455"
+          },
+          {
+            "label": "3AC (3A), per adult, one way",
+            "text": "Rs 915"
+          }
+        ],
+        "other_trains_read": [
+          {
+            "train": "12253",
+            "url": "https://erail.in/train-fare/12253?from=SBC&to=HWH",
+            "sl": 1150,
+            "three_a": 2365
+          },
+          {
+            "train": "12864",
+            "url": "https://erail.in/train-fare/12864?from=SBC&to=HWH",
+            "sl": 828,
+            "three_a": 2100
+          },
+          {
+            "train": "12246",
+            "url": "https://erail.in/train-fare/12246?from=SBC&to=HWH",
+            "sl": 1391,
+            "three_a": 3110
+          },
+          {
+            "train": "22818",
+            "url": "https://erail.in/train-fare/22818?from=SBC&to=HWH",
+            "sl": 836,
+            "three_a": 2125
+          }
+        ]
+      }
+    ],
+    "stays": [
+      {
+        "id": "collected-stay",
+        "label": "Budget room band from 4 priced sleep listings",
+        "per_room_night": {
+          "low": 190000,
+          "high": 358000
+        },
+        "basis": "The cheapest published room price on the page is \u20b91,900-\u20b92,800 at FabHotel Shivangan; the band runs from that listing to the median of the 4 priced listings.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/Northern_Suburbs",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "FabHotel Shivangan",
+            "text": "\u20b91,900-2,800"
+          }
+        ]
+      }
+    ],
+    "food_per_person_day": {
+      "low": 15800,
+      "high": 60000,
+      "priced_items": 10,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "publisher": "absolutebarbecues.com",
+          "url": "https://www.absolutebarbecues.com/best-bbq-grill-restaurant-near-me/kolkata/saltlake",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "basis": "Two budget meals a day from the 10 separately published per-meal prices: the cheapest is \u20b979 at Just, the median \u20b9300. This band rests on 10 separately published prices. Room rates and group platters are not counted.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Just",
+          "text": "Just \u20b979"
+        }
+      ]
+    },
+    "local_transport_per_person_day": {
+      "low": 1000,
+      "high": 2000,
+      "basis": "Two local trips a day at the fare the page publishes: In most car parks, day parking costs \u20b910 per hour and night parking costs \u20b930 per hour.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Kolkata",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Local fare, as published",
+          "text": "In most car parks, day parking costs \u20b910 per hour and night parking costs \u20b930 per hour."
+        }
+      ]
+    },
+    "sightseeing": [
+      {
+        "id": "solar-dome",
+        "label": "Solar Dome",
+        "fee_per_person": {
+          "low": 20000,
+          "high": 20000
+        },
+        "basis": "Solar Dome entry as the page publishes it: \u20b9200 for adults, \u20b9100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Solar Dome",
+            "text": "\u20b9200 for adults, \u20b9100 for group tours with over 30 students, free for children below 3\n| image=Solar Dome (25 February 2024).jpg"
+          }
+        ]
+      },
+      {
+        "id": "museum-of-astronomy-and-space-science",
+        "label": "Museum of Astronomy and Space Science",
+        "fee_per_person": {
+          "low": 10000,
+          "high": 10000
+        },
+        "basis": "Museum of Astronomy and Space Science entry as the page publishes it: \u20b9100",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Museum of Astronomy and Space Science",
+            "text": "\u20b9100"
+          }
+        ],
+        "hours_listed": "9AM\u20136PM (closed Wed)"
+      },
+      {
+        "id": "natya-shodh-sansthan-archives-theatre-mu",
+        "label": "Natya Shodh Sansthan Archives & Theatre Museum",
+        "fee_per_person": {
+          "low": 2000,
+          "high": 2000
+        },
+        "basis": "Natya Shodh Sansthan Archives & Theatre Museum entry as the page publishes it: \u20b920, on spot or through Integrated Tourist Pass of WB Tourism",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Natya Shodh Sansthan Archives & Theatre Museum",
+            "text": "\u20b920, on spot or through Integrated Tourist Pass of WB Tourism"
+          }
+        ],
+        "hours_listed": "11AM\u20135PM (closed Sun)"
+      },
+      {
+        "id": "tribal-museum",
+        "label": "Tribal Museum",
+        "fee_per_person": {
+          "low": 1000,
+          "high": 1000
+        },
+        "basis": "Tribal Museum entry as the page publishes it: \u20b910",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Tribal Museum",
+            "text": "\u20b910"
+          }
+        ],
+        "hours_listed": "9AM\u20135:30PM"
+      },
+      {
+        "id": "harinalaya",
+        "label": "Harinalaya",
+        "fee_per_person": {
+          "low": 5000,
+          "high": 5000
+        },
+        "basis": "Harinalaya entry as the page publishes it: \u20b950 for people above 5, both cash and UPI accepted",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Harinalaya",
+            "text": "\u20b950 for people above 5, both cash and UPI accepted"
+          }
+        ],
+        "hours_listed": "10AM&mdash;6PM (closed at sunsets in winter)"
+      },
+      {
+        "id": "snowpark-kolkata",
+        "label": "Snowpark Kolkata",
+        "fee_per_person": {
+          "low": 65000,
+          "high": 65000
+        },
+        "basis": "Snowpark Kolkata entry as the page publishes it: \u20b9650 per head, including jackets, boots and gloves. Online booking available",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata/East",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Snowpark Kolkata",
+            "text": "\u20b9650 per head, including jackets, boots and gloves. Online booking available"
+          }
+        ],
+        "hours_listed": "11AM-8PM"
+      }
+    ]
+  }
+}

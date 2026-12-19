@@ -1,0 +1,56 @@
+{
+  "id": "jodhpur",
+  "name": "Jodhpur",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "JU",
+    "page": "https://en.wikivoyage.org/wiki/Jodhpur",
+    "pages_followed": [],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "JU"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": false,
+        "reason": "the page carries 2 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city"
+      },
+      "local_transport": {
+        "ok": false,
+        "reason": "the page's Get around section publishes no local fare"
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 3
+      }
+    },
+    "station_name": "Jodhpur Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "sightseeing"
+    ]
+  },
+  "status": "partial",
+  "missing": [
+    "food: the page carries 2 separately published per-meal price(s); a daily band needs at least three, because one or two prices is one restaurant, not a city",
+    "local_transport: the page's Get around section publishes no local fare"
+  ],
+  "missing_parts": [
+    "food",
+    "local_transport"
+  ],
+  "next_steps": {
+    "food": "three separately published per-meal prices, from the city page or a restaurant's own menu",
+    "local_transport": "a published local fare, such as an auto or bus rate on the city page"
+  }
+}

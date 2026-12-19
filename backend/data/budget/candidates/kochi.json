@@ -1,0 +1,225 @@
+{
+  "id": "kochi",
+  "name": "Kochi",
+  "country": "India",
+  "collector": {
+    "version": "1.1.0",
+    "collected_at": "2026-12-19",
+    "origin": "bengaluru",
+    "station": "ERS",
+    "page": "https://en.wikivoyage.org/wiki/Kochi",
+    "pages_followed": [
+      "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+      "https://en.wikivoyage.org/wiki/Kochi/Goshree",
+      "https://en.wikivoyage.org/wiki/Kochi/Ernakulam",
+      "https://en.wikivoyage.org/wiki/Kochi/Kalamassery",
+      "https://en.wikivoyage.org/wiki/Kochi/Thrippunithura"
+    ],
+    "gates": {
+      "transport": {
+        "ok": true,
+        "reason": "",
+        "station": "ERS"
+      },
+      "stays": {
+        "ok": true,
+        "reason": ""
+      },
+      "food": {
+        "ok": true,
+        "reason": ""
+      },
+      "local_transport": {
+        "ok": true,
+        "reason": ""
+      },
+      "sightseeing": {
+        "ok": true,
+        "reason": "",
+        "count": 3
+      }
+    },
+    "station_name": "Ernakulam Jn Station Live Status of  trains",
+    "gates_passed": [
+      "transport",
+      "stays",
+      "food",
+      "local_transport",
+      "sightseeing"
+    ]
+  },
+  "status": "candidate",
+  "missing": [],
+  "record": {
+    "name": "Kochi",
+    "region": "",
+    "country": "India",
+    "transport": [
+      {
+        "id": "collected-train-16315",
+        "mode": "train",
+        "label": "Train 16315, Bengaluru to Kochi",
+        "per_person_one_way": {
+          "low": 38000,
+          "high": 81000
+        },
+        "duration_hours": 12,
+        "legs": [
+          "Bengaluru to Kochi by train 16315, about 12 hours"
+        ],
+        "distance_km": 637,
+        "basis": "Published fare table for train 16315 over 637 km: sleeper Rs 380 and 3AC Rs 810 per adult, one way. Read from the train's own fare page.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "erail.in, IRCTC fare table",
+          "url": "https://erail.in/train-fare/16315?from=SBC&to=ERS",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Sleeper (SL), per adult, one way",
+            "text": "Rs 380"
+          },
+          {
+            "label": "3AC (3A), per adult, one way",
+            "text": "Rs 810"
+          }
+        ],
+        "other_trains_read": []
+      }
+    ],
+    "stays": [
+      {
+        "id": "collected-stay",
+        "label": "Budget room band from 15 priced sleep listings",
+        "per_room_night": {
+          "low": 30000,
+          "high": 135000
+        },
+        "basis": "The cheapest published room price on the page is \u20b9300-\u20b9600 at Green House Home Stay; the band runs from that listing to the median of the 15 priced listings.",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Green House Home Stay",
+            "text": "High season doubles are around \u20b91,000 non A/C or \u20b91,500 A/C, \u20b9300-600 during the low season, extra charge for A/C rooms"
+          }
+        ]
+      }
+    ],
+    "food_per_person_day": {
+      "low": 8000,
+      "high": 10000,
+      "priced_items": 3,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kochi",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "basis": "Two budget meals a day from the 3 separately published per-meal prices: the cheapest is \u20b940-\u20b950 at A meal as the page describes it, the median \u20b950. This band rests on 3 separately published prices. Room rates and group platters are not counted.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Kochi",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "A meal as the page describes it",
+          "text": "Food stalls will charge you \u20b940-50 per person to cook your fish (grilled, curry, whatever) and provide you with a serve of chips and salad."
+        }
+      ]
+    },
+    "local_transport_per_person_day": {
+      "low": 200,
+      "high": 400,
+      "basis": "Two local trips a day at the fare the page publishes: Rates are \u20b910 for first 5 km, \u20b92 for every km thereafter.",
+      "status": "third_party_listed",
+      "source": {
+        "publisher": "Wikivoyage",
+        "url": "https://en.wikivoyage.org/wiki/Kochi",
+        "retrieved_at": "2026-12-19"
+      },
+      "published": [
+        {
+          "label": "Local fare, as published",
+          "text": "Rates are \u20b910 for first 5 km, \u20b92 for every km thereafter."
+        }
+      ]
+    },
+    "sightseeing": [
+      {
+        "id": "dutch-palace",
+        "label": "Dutch Palace",
+        "fee_per_person": {
+          "low": 500,
+          "high": 500
+        },
+        "basis": "Dutch Palace entry as the page publishes it: \u20b95",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Dutch Palace",
+            "text": "\u20b95"
+          }
+        ],
+        "hours_listed": "Sat-Thu 10AM-5PM"
+      },
+      {
+        "id": "indian-naval-maritime-museum",
+        "label": "Indian Naval Maritime Museum",
+        "fee_per_person": {
+          "low": 20000,
+          "high": 20000
+        },
+        "basis": "Indian Naval Maritime Museum entry as the page publishes it: \u20b9200 for foreign adults, \u20b950 for Indians",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Indian Naval Maritime Museum",
+            "text": "\u20b9200 for foreign adults, \u20b950 for Indians"
+          }
+        ],
+        "hours_listed": "Tue-Fri 9:30AM-1:30PM, 2:30-5:30PM; Sat Sun 9:30AM-1:30PM, 2:30-8PM"
+      },
+      {
+        "id": "jew-street-and-paradesi-synagogue",
+        "label": "Jew Street and Paradesi Synagogue",
+        "fee_per_person": {
+          "low": 10000,
+          "high": 10000
+        },
+        "basis": "Jew Street and Paradesi Synagogue entry as the page publishes it: \u20b9100",
+        "status": "third_party_listed",
+        "source": {
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+          "retrieved_at": "2026-12-19"
+        },
+        "published": [
+          {
+            "label": "Jew Street and Paradesi Synagogue",
+            "text": "\u20b9100"
+          }
+        ],
+        "hours_listed": "Synagogue Sun-Fri 10AM-5PM, Fri afternoon and Sat only open to Jews"
+      }
+    ]
+  }
+}

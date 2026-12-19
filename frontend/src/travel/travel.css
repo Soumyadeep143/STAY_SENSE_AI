@@ -331,6 +331,7 @@
 .trip-share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .share-link{flex:1 1 320px;min-width:0;font-size:.78rem;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:#33463d}
 .print-plan{display:none}
+.partial-note{margin:6px 0 0;font-size:.82rem;color:#42574c;border-left:3px solid #cfd8d2;padding-left:8px}
 .recheck{grid-column:1/-1;flex-basis:100%;width:100%;margin:8px 0 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .recheck-result{font-size:.85rem;color:#33463d}
 .recheck-result ul{margin:4px 0;padding-left:16px}
