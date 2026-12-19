@@ -4,7 +4,7 @@ import {Retry} from './Retry';
 import {Icon} from './icons';
 const BudgetMap=lazy(()=>import('./BudgetMap'));
 
-const money = paise => `₹${new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(paise/100)}`;
+const money = paise => `₹${new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(Math.round(paise/100))}`;
 const span = (low,high) => low===high ? money(low) : `${money(low)} – ${money(high)}`;
 const STATUS = {official_published:'Published tariff',third_party_listed:'Dated listing',indicative:'Estimate',country_estimate:'Country estimate',live:'Live price'};
 
