@@ -54,7 +54,7 @@ export default function Explore({onSearch,onHistory}) {
         {partials[String(city.name).toLowerCase()]&&(()=>{const part=partials[String(city.name).toLowerCase()];return <p className="partial-note">
           {part.status==='candidate'
             ? 'Every line the engine needs is read for this city, but it is not in the priced catalogue yet.'
-            : <><strong>Partly read.</strong> Priced: {part.gates_passed.join(', ')||'nothing yet'}. Missing: {part.missing_parts.join(', ')}.{part.missing_parts[0]&&part.next_steps?.[part.missing_parts[0]]?` What would price it: ${part.next_steps[part.missing_parts[0]]}.`:''}</>}
+            : <><strong>Partly read.</strong> Priced: {(part.gates_passed.join(', ')||'nothing yet').replaceAll('_',' ')}. Missing: {part.missing_parts.join(', ').replaceAll('_',' ')}.{part.missing_parts[0]&&part.next_steps?.[part.missing_parts[0]]?` What would price it: ${part.next_steps[part.missing_parts[0]]}.`:''}</>}
         </p>;})()}
       </li>)}
     </ul>}
